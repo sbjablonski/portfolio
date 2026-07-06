@@ -1,0 +1,110 @@
+[
+  {
+    "slug": "poster-grid",
+    "sourceId": "image0",
+    "file": "image-1.png",
+    "role": "Gradient strip texture",
+    "targetWidth": 580,
+    "targetHeight": 122,
+    "width": 492,
+    "height": 104,
+    "beforeBytes": 29762,
+    "afterBytes": 29762
+  },
+  {
+    "slug": "poster-grid",
+    "sourceId": "image1",
+    "file": "image-2.jpg",
+    "role": "Poster_8 column reveal",
+    "targetWidth": 220,
+    "targetHeight": 520,
+    "width": 220,
+    "height": 220,
+    "beforeBytes": 409246,
+    "afterBytes": 18884
+  },
+  {
+    "slug": "poster-grid",
+    "sourceId": "image2",
+    "file": "image-3.jpg",
+    "role": "Poster_8 column reveal",
+    "targetWidth": 220,
+    "targetHeight": 520,
+    "width": 220,
+    "height": 147,
+    "beforeBytes": 6284980,
+    "afterBytes": 23957
+  },
+  {
+    "slug": "poster-grid",
+    "sourceId": "image3",
+    "file": "image-4.jpg",
+    "role": "Poster_8 column reveal",
+    "targetWidth": 220,
+    "targetHeight": 520,
+    "width": 220,
+    "height": 330,
+    "beforeBytes": 473827,
+    "afterBytes": 18035
+  },
+  {
+    "slug": "poster-grid",
+    "sourceId": "image4",
+    "file": "image-5.jpg",
+    "role": "Poster_7 wipe slice",
+    "targetWidth": 220,
+    "targetHeight": 520,
+    "width": 220,
+    "height": 220,
+    "beforeBytes": 409179,
+    "afterBytes": 18878
+  },
+  {
+    "slug": "poster-grid",
+    "sourceId": "image5",
+    "file": "image-6.jpg",
+    "role": "Poster_7 main photo",
+    "targetWidth": 520,
+    "targetHeight": 520,
+    "width": 520,
+    "height": 394,
+    "beforeBytes": 253226,
+    "afterBytes": 41583
+  },
+  {
+    "slug": "poster-grid",
+    "sourceId": "image6",
+    "file": "image-7.jpg",
+    "role": "Poster_5 main photo",
+    "targetWidth": 520,
+    "targetHeight": 520,
+    "width": 347,
+    "height": 520,
+    "beforeBytes": 474523,
+    "afterBytes": 40904
+  },
+  {
+    "slug": "poster-grid",
+    "sourceId": "image7",
+    "file": "image-8.jpg",
+    "role": "Poster_4 main photo",
+    "targetWidth": 520,
+    "targetHeight": 520,
+    "width": 520,
+    "height": 416,
+    "beforeBytes": 88583,
+    "afterBytes": 38878
+  },
+  {
+    "slug": "poster-grid",
+    "sourceId": "image8",
+    "file": "image-9.jpg",
+    "role": "Poster_2 main photo",
+    "targetWidth": 520,
+    "targetHeight": 520,
+    "width": 372,
+    "height": 520,
+    "beforeBytes": 132189,
+    "afterBytes": 36697
+  }
+]

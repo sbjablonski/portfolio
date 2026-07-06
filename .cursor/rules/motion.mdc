@@ -1,0 +1,9 @@
+---
+description: Implementing scroll-triggered motion, Figma Motion exports, or video
+---
+- Reuse three wrappers, don't write per-element scroll code: <Reveal> (reveal-on-enter via IntersectionObserver or whileInView), useScrollProgress (scroll-linked progress), <ScrollScene> (scrubbed/pinned sections).
+- Motion should CREATE hierarchy, not evenly animate everything: reveal the hero/lead element with weight, let supporting tiles settle in quietly. Even motion on everything flattens the page.
+- Prefer native CSS scroll-driven animations (animation-timeline: view()/scroll()) for simple reveals and scrubs; wrap in @supports and @media (prefers-reduced-motion: no-preference). Reserve Motion JS for scrubbed/pinned sections CSS can't do.
+- Every animation needs a reduced-motion fallback that lands in the final/static state.
+- Lazy-load and decode media only near the viewport; pause animations and video off-screen; cap how many run at once.
+- Video only for motion that can't be code or Lottie. Host on Cloudflare R2, embed <video muted loop playsinline preload="none"> + poster. Encode H.264 MP4 + WebM/AV1, audio stripped, sized to display dimensions. Never a heavy autoplay video as the LCP hero.

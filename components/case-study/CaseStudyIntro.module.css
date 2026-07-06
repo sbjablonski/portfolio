@@ -1,0 +1,24 @@
+.intro {
+  width: 100%;
+  max-width: calc(var(--grid-width-thesis) + 2 * var(--grid-padding-x));
+  margin-inline: auto;
+  padding: var(--spacing-section-gap) var(--grid-padding-x)
+    var(--spacing-section-gap);
+  box-sizing: border-box;
+}
+
+.descriptionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-description-meta);
+  width: 100%;
+  max-width: var(--grid-width-thesis);
+  margin-inline: auto;
+}
+
+.description {
+  margin: 0;
+  font-size: var(--type-size-base);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-base);
+}

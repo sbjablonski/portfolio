@@ -1,0 +1,10 @@
+.viewport {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+
+.panel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}

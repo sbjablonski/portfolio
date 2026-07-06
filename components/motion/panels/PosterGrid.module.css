@@ -1,0 +1,76 @@
+.panel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.contentFade {
+  width: 100%;
+  opacity: 1;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .contentFade {
+      animation-name: poster-grid-exit-fade;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes poster-grid-exit-fade {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.vector {
+  display: block;
+  width: 100%;
+}
+
+.vector svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ARMED + HELD — paused at current frame */
+.vector svg * {
+  animation-play-state: paused;
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+}
+
+/* PLAY — started imperatively via .isPlaying */
+.isPlaying svg * {
+  animation-play-state: running !important;
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: forwards !important;
+}
+
+/* HELD — last frame committed after play */
+.isHeld svg * {
+  animation-play-state: paused !important;
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: forwards !important;
+}
+
+.reducedMotion svg * {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+}
+
+.media {
+  display: block;
+  width: 100%;
+  height: auto;
+}

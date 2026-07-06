@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" width="100%" height="100%" overflow="visible" style="display: block;" viewBox="0 0 16.0061 16.0061" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Clip path group">
+<mask id="mask0_0_125" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="17" height="17">
+<path id="Vector" d="M0 8.00303C0 12.421 3.58508 16.0061 8.00305 16.0061C12.421 16.0061 16.0061 12.421 16.0061 8.00303C16.0061 3.58506 12.421 0 8.00305 0C3.58508 0 0 3.58506 0 8.00303ZM0.905321 8.00303C0.905321 4.09204 4.09206 0.905321 8.00305 0.905321C11.914 0.905321 15.1008 4.09204 15.1008 8.00303C15.1008 11.914 11.914 15.1007 8.00305 15.1007C4.09206 15.1007 0.905321 11.914 0.905321 8.00303Z" fill="var(--fill-0, white)"/>
+</mask>
+<g mask="url(#mask0_0_125)">
+<path id="Vector_2" d="M-681.616 -57.2491L211.887 -885.195L1028.44 -3.98682L134.938 823.959L-681.616 -57.2491Z" fill="url(#paint0_linear_0_125)"/>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_125" x1="-0.890379" y1="16.2492" x2="26.9786" y2="-9.57509" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFDF7B"/>
+<stop offset="0.209524" stop-color="#FFB716"/>
+<stop offset="0.379762" stop-color="#FE3E73"/>
+<stop offset="0.528571" stop-color="#E51B95"/>
+<stop offset="0.747619" stop-color="#9832D6"/>
+<stop offset="1" stop-color="#5D4EF1"/>
+</linearGradient>
+</defs>
+</svg>

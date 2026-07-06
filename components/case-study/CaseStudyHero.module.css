@@ -1,0 +1,7 @@
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: min(48.6vw, 700px); /* 700/1440 of the design canvas */
+  padding: var(--spacing-section-gap) var(--grid-padding-x);
+}

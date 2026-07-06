@@ -1,0 +1,9 @@
+.body {
+  font-size: var(--type-size-base);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-base);
+}
+
+.body + .body {
+  margin-top: var(--spacing-section-gap);
+}

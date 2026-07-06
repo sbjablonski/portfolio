@@ -1,0 +1,15 @@
+.media {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.panel {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+}
+
+.content {
+  width: 100%;
+}

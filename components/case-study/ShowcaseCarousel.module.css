@@ -1,0 +1,53 @@
+.viewport {
+  overflow-x: auto;
+  overflow-y: hidden;
+  width: 100%;
+  height: calc(var(--carousel-viewport-height) / var(--grid-width-full) * 100vw);
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.viewport::-webkit-scrollbar {
+  display: none;
+}
+
+.viewport:focus-visible {
+  outline: 1px solid var(--color-text-primary);
+  outline-offset: calc(var(--spacing-tile-gap) / 2);
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+}
+
+.set {
+  display: flex;
+  flex-shrink: 0;
+  gap: calc(
+    var(--carousel-tile-gap, var(--spacing-tile-gap)) / var(--grid-width-full) *
+      100vw
+  );
+  height: 100%;
+}
+
+.slide {
+  flex: 0 0 auto;
+  width: calc(
+    var(--slide-design-width, var(--carousel-slide-width)) / var(--grid-width-full) *
+      100vw
+  );
+  height: 100%;
+  overflow: hidden;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+}

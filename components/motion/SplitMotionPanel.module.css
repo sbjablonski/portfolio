@@ -1,0 +1,66 @@
+.panel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.composite {
+  position: absolute;
+  inset: 0;
+}
+
+.photoLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.photo {
+  position: absolute;
+  overflow: hidden;
+}
+
+.photoImage {
+  object-fit: cover;
+  object-position: center;
+}
+
+.vectorLayer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.vector {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vector svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vector svg * {
+  animation-play-state: paused;
+}
+
+.vectorPlaying svg * {
+  animation-play-state: running !important;
+}
+
+.reducedMotion .vector svg * {
+  animation: none !important;
+  opacity: 1;
+  transform: none;
+}
+
+.reducedMotion .photoLayer {
+  opacity: 1;
+}

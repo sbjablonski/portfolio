@@ -1,0 +1,8 @@
+---
+description: Using the Figma MCP server to pull tokens, layout, or motion
+---
+- get_variable_defs → write/update CSS custom properties in the single tokens file. Match existing token names; don't invent a parallel system.
+- Site chrome + layout scale are tokens. Client brand colors inside case-study imagery are NOT — don't hoist them into the token file.
+- get_design_context / get_screenshot → reference for structure and visual intent only. Reconcile to the three layout primitives; don't restructure the layout system per page.
+- Figma Motion exports (CSS / JSON / React-Motion) come through MCP. Drop the animation values into our motion wrappers — Figma exports the animation, NOT the scroll trigger, so wire triggers ourselves.
+- Figma Motion is beta: verify exported motion in the browser. If an export imports `framer-motion`, switch it to `motion/react`.

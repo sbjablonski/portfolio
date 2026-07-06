@@ -1,0 +1,8 @@
+.column {
+  width: 100%;
+  /* content stays --grid-width-narrow wide; padding only bites below ~654px */
+  max-width: calc(var(--grid-width-narrow) + 2 * var(--grid-padding-x));
+  margin-inline: auto;
+  padding-inline: var(--grid-padding-x);
+  box-sizing: border-box;
+}

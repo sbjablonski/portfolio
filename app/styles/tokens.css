@@ -1,0 +1,70 @@
+/*
+ * Design tokens — mirrored 1:1 from the Figma variable collections in
+ * "bealls-case-study" (lyxyQYE3lm9jH9ikTCQxm7). One name per concept:
+ * Figma `color/text-primary` -> CSS `--color-text-primary`.
+ *
+ * Client brand colors (bealls red, Florida blue, Home Centric green, etc.)
+ * are intentionally NOT here — they belong to case-study content, scoped
+ * to each case study's own CSS module.
+ *
+ * Breakpoints are not expressible as custom properties (media queries can't
+ * read them); the canonical values live in lib/breakpoints.ts and are
+ * documented here:
+ *   --bp-md: 768px   (grids collapse)
+ *   --bp-lg: 1120px  (full desktop layout)
+ */
+
+:root {
+  /* Collection: Color */
+  --color-background: #1f1f1f;
+  --color-text-primary: #d9d9d9;
+  --color-link-hover: #faf6e9;
+
+  /* Collection: Spacing */
+  --spacing-section-gap: 80px;
+  --spacing-section-padding-y: 24px;
+  --spacing-tile-gap: 20px;
+  --grid-padding-x: 80px;
+  --grid-width-full: 1440px;
+  --grid-width-wide: 1280px;
+  --grid-width-panel: 1268px; /* Figma showcase panel frame width at 1440 canvas */
+  --grid-width-layout-guide: 754px; /* Figma layout guide width at 1440 canvas */
+  --grid-width-narrow: 494px;
+
+  /* Collection: Typography */
+  --type-size-xs: 10px;
+  --type-size-sm: 13px;
+  --type-size-base: 16px;
+  --type-size-lg: 20px;
+  --type-size-xl: 25px;
+
+  /*
+   * Gap-filling tokens derived from the design (not yet Figma variables —
+   * proposed back to the file so the systems stay mirrored).
+   * Chrome text weights carry the hierarchy; there is no second text color.
+   */
+  --font-family: "supria-sans", "Helvetica Neue", Arial, sans-serif;
+  --font-family-condensed: "supria-sans-condensed", "Helvetica Neue", Arial,
+    sans-serif;
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 700;
+  --line-height-base: 1.5; /* body copy: 16/24 */
+  --line-height-tight: 1.3; /* footer, compact labels */
+  --letter-spacing-caps: 0.02em; /* 0.2px on 10px caps labels (nav, meta) */
+  --letter-spacing-condensed: -0.01em; /* -0.2px on 20px condensed wordmark */
+  --grid-width-thesis: 752px; /* thesis + meta row block; propose as grid/width-thesis in Figma */
+  --spacing-description-meta: 32px; /* description paragraph to meta row in Case Study Description */
+  --carousel-slide-width: 752px; /* Figma carousel frame width at 1440 canvas */
+  --z-index-nav: 100;
+  --duration-nav-shy: 0.3s;
+  --ease-nav-shy: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@media (max-width: 768px) {
+  :root {
+    --grid-padding-x: 24px;
+    --spacing-section-gap: 56px;
+  }
+}

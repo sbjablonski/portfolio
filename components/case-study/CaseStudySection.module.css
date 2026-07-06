@@ -1,0 +1,10 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-section-gap);
+  padding-block: var(--spacing-section-gap);
+}
+
+.section:first-of-type {
+  padding-top: 0;
+}

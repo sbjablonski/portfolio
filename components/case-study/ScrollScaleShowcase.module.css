@@ -1,0 +1,15 @@
+.viewport {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+}
+
+.frame {
+  width: 100%;
+  overflow: hidden;
+}
+
+.image {
+  display: block;
+  width: 100%;
+  height: auto;
+}

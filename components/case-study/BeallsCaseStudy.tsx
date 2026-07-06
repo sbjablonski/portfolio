@@ -1,0 +1,131 @@
+import { BeallsBrandGridPanel } from "@/components/case-study/BeallsBrandGridPanel";
+import { BeallsEmailPanel } from "@/components/case-study/BeallsEmailPanel";
+import { BeallsFloridaBrandGridPanel } from "@/components/case-study/BeallsFloridaBrandGridPanel";
+import { BeallsFloridaEmailPanel } from "@/components/case-study/BeallsFloridaEmailPanel";
+import { BeallsFloridaMockupPanel } from "@/components/case-study/BeallsFloridaMockupPanel";
+import { BeallsFloridaSocialPanel } from "@/components/case-study/BeallsFloridaSocialPanel";
+import { BeallsHero } from "@/components/case-study/BeallsHero";
+import { BeallsPosterGridPanel } from "@/components/case-study/BeallsPosterGridPanel";
+import { BeallsSocialPanel } from "@/components/case-study/BeallsSocialPanel";
+import { BrandLogosPanel } from "@/components/case-study/BrandLogosPanel";
+import { CaseStudyBody } from "@/components/case-study/CaseStudyBody";
+import { CaseStudyIntro } from "@/components/case-study/CaseStudyIntro";
+import { CaseStudySection } from "@/components/case-study/CaseStudySection";
+import { ShowcaseCarousel } from "@/components/case-study/ShowcaseCarousel";
+import { ShowcaseImage } from "@/components/case-study/ShowcaseImage";
+import { beallsAssets, beallsMeta } from "@/lib/bealls/content";
+
+export function BeallsCaseStudy() {
+  const { bealls, florida, homeCentric } = beallsAssets;
+
+  return (
+    <article>
+      <BeallsHero />
+      <CaseStudyIntro
+        description="One gesture, three brands. An arch that lets a $2B retail group hold three genuinely distinct banners together in an off-price category that almost never earns the right to be distinct."
+        meta={beallsMeta}
+      />
+
+      <CaseStudySection>
+        <CaseStudyBody>
+          Bealls Inc. runs three retail banners—Bealls, Bealls Florida, and
+          Home Centric—that had drifted into looking like color swaps of one
+          store. Off-price retail leans on shared parent economics, but it rarely
+          earns the right to call its banners distinct. The job was to do both at
+          once: make the three read as genuinely different brands, and make the
+          parent that holds them finally read like a parent.
+        </CaseStudyBody>
+        <CaseStudyBody>
+          We defined each banner by a value—family, community, home—then needed
+          one device to carry all three without flattening them. The arch: a
+          single gesture that changes scale, rhythm, and its relationship to type
+          and image from banner to banner. One architecture, speaking as three
+          brands.
+        </CaseStudyBody>
+        <BrandLogosPanel />
+      </CaseStudySection>
+
+      <CaseStudySection>
+        <CaseStudyBody>
+          Bealls became the guest-centric, family-focused outlet; Bealls
+          Florida, a lifestyle clothier built for indoor and outdoor living.
+          Same parent, two clearly different reasons to walk in.
+        </CaseStudyBody>
+        <ShowcaseCarousel {...bealls.carousel} alt="Bealls brand carousel" />
+        <CaseStudyBody>
+          Bealls&apos; identity is built on eclecticism—two palettes, two
+          typefaces, textiles, and holding shapes that flex from brand message to
+          promotional shout without losing the thread.
+        </CaseStudyBody>
+        <BeallsBrandGridPanel />
+        <CaseStudyBody>
+          We showcased ths kit of parts in three messaging applications—organic
+          social, in-store signage and promotional e-mails—each showcasing how
+          that adapts depending on brand and promotional messaging.
+        </CaseStudyBody>
+        <BeallsSocialPanel />
+        <ShowcaseImage {...bealls.signage} alt="Bealls billboard mockup" emphasis />
+        <BeallsPosterGridPanel />
+        <ShowcaseImage {...bealls.store} alt="Bealls bus shelter mockup" />
+        <BeallsEmailPanel />
+        <CaseStudyBody>
+          Across stores, signage, promotions, and digital, each banner runs its
+          own register while the arch keeps the family recognizable. Three
+          storefronts, one parent — and no confusion about which is which, or
+          whose they are.
+        </CaseStudyBody>
+      </CaseStudySection>
+
+      <CaseStudySection>
+        <ShowcaseCarousel {...florida.carousel} alt="Bealls Florida brand carousel" />
+        <CaseStudyBody>
+          Bealls Florida, by contrast, needed to feel active yet elevated—and
+          wholly part of the Florida community. We drew on the state&apos;s Art
+          Deco influences and introduced a new brand typeface built around the
+          &ldquo;Florida&rdquo; line of the wordmark, keeping the structural
+          system from Bealls so the identity could flex from brand to event
+          messaging.
+        </CaseStudyBody>
+        <BeallsFloridaBrandGridPanel />
+        <CaseStudyBody>
+          The system leans on compositional restraint but lets color and
+          photography carry the expression, with patterned shapes doing the work
+          of coastal iconography.
+        </CaseStudyBody>
+        <BeallsFloridaMockupPanel />
+        <ShowcaseImage {...florida.store} alt="Bealls Florida billboard mockup" emphasis />
+        <BeallsFloridaSocialPanel />
+        <ShowcaseImage {...florida.mockup2} alt="Bealls Florida street kiosk mockup" />
+        <BeallsFloridaEmailPanel />
+      </CaseStudySection>
+
+      <CaseStudySection>
+        <CaseStudyBody>
+          Home Centric came after the Bealls and Bealls Florida guidelines were
+          complete. Because most Home Centric locations sit inside Bealls
+          stores, we built it to share that visual structure—borrowing the
+          texture and typography from Bealls, but trading the palette for a
+          tonal green with warmer accents and a calmer personality.
+        </CaseStudyBody>
+        <ShowcaseCarousel {...homeCentric.carousel} alt="Home Centric brand carousel" />
+        <CaseStudyBody>
+          The visual identity brings inspiration for the home to life, featuring
+          a photo direction that features quality home decor, housewares, and
+          gifts arranged in the home environments.
+        </CaseStudyBody>
+        <ShowcaseImage {...homeCentric.kop} alt="Home Centric kit of parts" />
+        <CaseStudyBody>
+          In application the brand reflects the Bealls layout structure,
+          layering textures, photography, and frames, but with more restraint,
+          more structure and less cropping or overlapping so messaging feels
+          curated and orderly.
+        </CaseStudyBody>
+        <ShowcaseImage {...homeCentric.social} alt="Home Centric social posts" />
+        <ShowcaseImage {...homeCentric.mockup1} alt="Home Centric billboard mockup" emphasis />
+        <ShowcaseImage {...homeCentric.mockup2} alt="Home Centric street kiosk mockup" />
+        <ShowcaseImage {...homeCentric.mockup3} alt="Home Centric environmental mockup" />
+        <ShowcaseImage {...homeCentric.email} alt="Home Centric email designs" />
+      </CaseStudySection>
+    </article>
+  );
+}

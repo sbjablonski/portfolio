@@ -1,0 +1,10 @@
+---
+alwaysApply: true
+---
+- Next.js App Router + TypeScript. Case-study content in MDX.
+- Styling: CSS Modules + CSS custom properties ONLY. No Tailwind, no CSS-in-JS, no component libraries.
+- Animation: Motion (motion.dev, import from `motion/react`) + native CSS scroll-driven animations. No other animation libs without asking.
+- All design values (color, spacing, type, breakpoints) come from CSS custom properties in the tokens file. Never hardcode them.
+- Pages and MDX are Server Components. Only interactive/animated pieces are Client Components (`'use client'`), kept as small leaf components.
+- Build layout by hand from Figma context; never generate full pages from frames.
+- Naming: one name per concept across Figma variable → CSS custom property → component. Name by role, not value.

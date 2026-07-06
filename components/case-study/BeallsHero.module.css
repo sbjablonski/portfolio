@@ -1,0 +1,24 @@
+.hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 700;
+  overflow: hidden;
+}
+
+.glyph {
+  position: absolute;
+}
+
+.glyphImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+}
+
+.fallback {
+  display: block;
+  width: 100%;
+  height: auto;
+}
