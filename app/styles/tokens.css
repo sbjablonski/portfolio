@@ -28,6 +28,7 @@
   --grid-width-full: 1440px;
   --grid-width-wide: 1280px;
   --grid-width-panel: 1268px; /* Figma showcase panel frame width at 1440 canvas */
+  --radius-panel: 4px; /* Figma showcase panel + grid cell corner radius */
   --grid-width-layout-guide: 754px; /* Figma layout guide width at 1440 canvas */
   --grid-width-narrow: 494px;
 

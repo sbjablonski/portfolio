@@ -50,7 +50,7 @@ export const beallsAssets = {
         { src: "/work/bealls/carousel/home-centric-1.jpg", width: 639, height: 856 },
       ],
     },
-    kop: { src: "/work/bealls/home-centric/kop.png", width: 2537, height: 1351 },
+    kop: { src: "/work/bealls/home-centric/kop.png", width: 2536, height: 1376 },
     social: { src: "/work/bealls/home-centric/social.png", width: 2536, height: 1400 },
     mockup1: { src: "/work/bealls/home-centric/mockup-1.png", width: 2536, height: 1400 },
     mockup2: { src: "/work/bealls/home-centric/mockup-2.png", width: 2536, height: 1400 },

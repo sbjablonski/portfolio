@@ -46,8 +46,17 @@ export function holdSvgAtEnd(
 ) {
   for (const anim of getSubtreeAnimations(root)) {
     try {
-      if (anim.playState !== "finished") {
+      const currentTime =
+        typeof anim.currentTime === "number" ? anim.currentTime : 0;
+      const effectDuration =
+        anim.effect && "duration" in anim.effect && anim.effect.duration > 0
+          ? anim.effect.duration
+          : 3000;
+
+      if (currentTime < effectDuration - 1) {
         anim.finish();
+      } else {
+        anim.pause();
       }
     } catch {
       anim.pause();
@@ -62,8 +71,7 @@ export function playSvgFromArmed(
   root: HTMLElement,
   classNames: SvgPlaybackClassNames,
 ) {
-  root.classList.remove(classNames.isHeld, classNames.isPlaying);
-  root.classList.add(classNames.isArmed);
+  root.classList.remove(classNames.isHeld, classNames.isPlaying, classNames.isArmed);
 
   const anims = getSubtreeAnimations(root);
 
@@ -84,22 +92,5 @@ export function playSvgFromArmed(
     }
   }
 
-  root.classList.remove(classNames.isArmed);
   root.classList.add(classNames.isPlaying);
-}
-
-export function countAnimationsByState(root: HTMLElement) {
-  let running = 0;
-  let paused = 0;
-  let finished = 0;
-  let idle = 0;
-  forEachDescendant(root, (el) => {
-    for (const anim of el.getAnimations()) {
-      if (anim.playState === "running") running += 1;
-      else if (anim.playState === "paused") paused += 1;
-      else if (anim.playState === "finished") finished += 1;
-      else idle += 1;
-    }
-  });
-  return { running, paused, finished, idle };
 }

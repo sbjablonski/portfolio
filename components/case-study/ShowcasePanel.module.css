@@ -2,6 +2,7 @@
   position: relative;
   aspect-ratio: 1268 / 700;
   overflow: hidden;
+  border-radius: var(--radius-panel);
   display: flex;
   align-items: center;
   justify-content: center;

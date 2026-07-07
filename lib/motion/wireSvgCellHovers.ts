@@ -49,6 +49,10 @@ export type WireSvgCellHoversConfig = {
   externalHideOnHoverIdsPerCell?: Record<string, readonly string[]>;
   /** Wrap the frame in an outer scale group so clip-path and background scale with content. */
   scaleOuterWrapper?: boolean;
+  /** Cells that replay frame pop-in only — skip additive CSS hover scale. */
+  skipHoverScaleFrameIds?: readonly string[];
+  /** Corner radius (px) for cell clip rects — 9-up brand grids. */
+  cellClipRadius?: number;
 };
 
 function hoverScale() {
@@ -235,7 +239,11 @@ function resolveReplayElements(
 
   const elements: (HTMLElement | SVGElement)[] = [];
   for (const localId of localIds) {
-    const el = frame.querySelector(`#${CSS.escape(scopedIdPrefix + localId)}`);
+    const scopedId = scopedIdPrefix + localId;
+    const el =
+      localElementId(frame.id, scopedIdPrefix) === localId
+        ? frame
+        : frame.querySelector(`#${CSS.escape(scopedId)}`);
     if (el instanceof HTMLElement || el instanceof SVGElement) {
       if (hasSvgAnimation(el)) elements.push(el);
     }
@@ -399,16 +407,38 @@ function holdFrameAnimations(
   for (const el of elements) {
     for (const anim of el.getAnimations()) {
       try {
-        if (anim.playState !== "finished") {
+        anim.finish();
+      } catch {
+        try {
+          anim.pause();
+        } catch {
+          /* not ready */
+        }
+      }
+    }
+    clearReplayAnimationStyles(el);
+    for (const anim of el.getAnimations()) {
+      try {
+        const currentTime =
+          typeof anim.currentTime === "number" ? anim.currentTime : 0;
+        const effectDuration =
+          anim.effect && "duration" in anim.effect && anim.effect.duration > 0
+            ? anim.effect.duration
+            : 3000;
+
+        if (currentTime < effectDuration - 1) {
           anim.finish();
         } else {
           anim.pause();
         }
       } catch {
-        anim.pause();
+        try {
+          anim.pause();
+        } catch {
+          /* not ready */
+        }
       }
     }
-    clearReplayAnimationStyles(el);
   }
 }
 
@@ -558,7 +588,37 @@ function ensureCellClip(
     defs.appendChild(clipPath);
   }
 
+  const clipEl = defs.querySelector(`#${CSS.escape(clipId)}`);
+  if (clipEl && config.cellClipRadius) {
+    const rect = clipEl.querySelector("rect");
+    if (rect instanceof SVGRectElement) {
+      rect.setAttribute("rx", String(config.cellClipRadius));
+      rect.setAttribute("ry", String(config.cellClipRadius));
+    }
+  }
+
   frame.setAttribute("clip-path", `url(#${clipId})`);
+}
+
+function applyCellClipRadius(
+  frame: SVGGraphicsElement,
+  root: HTMLElement,
+  radius: number,
+) {
+  const clipPathAttr = frame.getAttribute("clip-path");
+  if (!clipPathAttr) return;
+
+  const match = /url\(#([^)]+)\)/.exec(clipPathAttr);
+  if (!match) return;
+
+  const clipPath = root.querySelector(`#${CSS.escape(match[1])}`);
+  if (!(clipPath instanceof SVGClipPathElement)) return;
+
+  const rect = clipPath.querySelector("rect");
+  if (!(rect instanceof SVGRectElement)) return;
+
+  rect.setAttribute("rx", String(radius));
+  rect.setAttribute("ry", String(radius));
 }
 
 function ensureHitTarget(
@@ -652,6 +712,10 @@ export function wireSvgCellHovers(
       ensureCellClip(frame, root, frameId, config);
     }
 
+    if (config.cellClipRadius) {
+      applyCellClipRadius(frame, root, config.cellClipRadius);
+    }
+
     const center = resolveScaleCenter(frameId, cell, config);
 
     const hitTarget = (() => {
@@ -696,6 +760,7 @@ export function wireSvgCellHovers(
       config.scopedIdPrefix,
       hoverExcludedLocalIds,
     );
+    const skipHoverScale = config.skipHoverScaleFrameIds?.includes(frameId) ?? false;
 
     const onEnter = () => {
       if (isPlaying(root)) return;
@@ -713,7 +778,9 @@ export function wireSvgCellHovers(
         );
       }
 
-      animateCellScale(cell, hoverScale(), center);
+      if (!skipHoverScale) {
+        animateCellScale(cell, hoverScale(), center);
+      }
     };
 
     const onLeave = () => {
@@ -722,7 +789,9 @@ export function wireSvgCellHovers(
       }
       setHoverExcludedVisibility(hoverExcludedElements, true);
       setHoverExcludedVisibility(externalHideElements, true);
-      animateCellScale(cell, 1, center);
+      if (!skipHoverScale) {
+        animateCellScale(cell, 1, center);
+      }
     };
 
     hitTarget.addEventListener("mouseenter", onEnter, { signal });

@@ -41,6 +41,7 @@
   );
   height: 100%;
   overflow: hidden;
+  border-radius: var(--radius-panel);
 }
 
 .image {

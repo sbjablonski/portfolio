@@ -15,6 +15,18 @@ function rewriteUrlRefs(value: string, idMap: Map<string, string>) {
   });
 }
 
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/** Replace `#id` selectors without matching longer ids or scoped prefixes (`#home` vs `#home-centric-…`). */
+function replaceStyleIdSelector(text: string, oldId: string, newId: string) {
+  return text.replace(
+    new RegExp(`#${escapeRegExp(oldId)}(?![a-zA-Z0-9_-])`, "g"),
+    `#${newId}`,
+  );
+}
+
 /** Scope ids/keyframes per panel — duplicate ids across inline SVGs break CSS selectors. */
 export function scopeSvgIds(markup: string, slug: string) {
   if (typeof DOMParser === "undefined") return markup;
@@ -58,7 +70,7 @@ export function scopeSvgIds(markup: string, slug: string) {
     let text = style.textContent ?? "";
     const entries = [...idMap.entries()].sort((a, b) => b[0].length - a[0].length);
     for (const [oldId, newId] of entries) {
-      text = text.replaceAll(`#${oldId}`, `#${newId}`);
+      text = replaceStyleIdSelector(text, oldId, newId);
       text = text.replaceAll(`kf_${oldId}_`, `kf_${newId}_`);
     }
     style.textContent = text;

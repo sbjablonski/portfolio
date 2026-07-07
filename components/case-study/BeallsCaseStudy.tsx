@@ -2,11 +2,14 @@ import { BeallsBrandGridPanel } from "@/components/case-study/BeallsBrandGridPan
 import { BeallsEmailPanel } from "@/components/case-study/BeallsEmailPanel";
 import { BeallsFloridaBrandGridPanel } from "@/components/case-study/BeallsFloridaBrandGridPanel";
 import { BeallsFloridaEmailPanel } from "@/components/case-study/BeallsFloridaEmailPanel";
-import { BeallsFloridaMockupPanel } from "@/components/case-study/BeallsFloridaMockupPanel";
+import { BeallsFloridaPosterMockupsPanel } from "@/components/case-study/BeallsFloridaPosterMockupsPanel";
 import { BeallsFloridaSocialPanel } from "@/components/case-study/BeallsFloridaSocialPanel";
 import { BeallsHero } from "@/components/case-study/BeallsHero";
 import { BeallsPosterGridPanel } from "@/components/case-study/BeallsPosterGridPanel";
 import { BeallsSocialPanel } from "@/components/case-study/BeallsSocialPanel";
+import { BeallsHomeCentricBrandGridPanel } from "@/components/case-study/BeallsHomeCentricBrandGridPanel";
+import { BeallsHomeCentricDigitalPanel } from "@/components/case-study/BeallsHomeCentricDigitalPanel";
+import { BeallsHomeCentricSocialPanel } from "@/components/case-study/BeallsHomeCentricSocialPanel";
 import { BrandLogosPanel } from "@/components/case-study/BrandLogosPanel";
 import { CaseStudyBody } from "@/components/case-study/CaseStudyBody";
 import { CaseStudyIntro } from "@/components/case-study/CaseStudyIntro";
@@ -92,7 +95,7 @@ export function BeallsCaseStudy() {
           photography carry the expression, with patterned shapes doing the work
           of coastal iconography.
         </CaseStudyBody>
-        <BeallsFloridaMockupPanel />
+        <BeallsFloridaPosterMockupsPanel />
         <ShowcaseImage {...florida.store} alt="Bealls Florida billboard mockup" emphasis />
         <BeallsFloridaSocialPanel />
         <ShowcaseImage {...florida.mockup2} alt="Bealls Florida street kiosk mockup" />
@@ -113,16 +116,16 @@ export function BeallsCaseStudy() {
           a photo direction that features quality home decor, housewares, and
           gifts arranged in the home environments.
         </CaseStudyBody>
-        <ShowcaseImage {...homeCentric.kop} alt="Home Centric kit of parts" />
+        <BeallsHomeCentricBrandGridPanel />
         <CaseStudyBody>
           In application the brand reflects the Bealls layout structure,
           layering textures, photography, and frames, but with more restraint,
           more structure and less cropping or overlapping so messaging feels
           curated and orderly.
         </CaseStudyBody>
-        <ShowcaseImage {...homeCentric.social} alt="Home Centric social posts" />
+        <BeallsHomeCentricSocialPanel />
         <ShowcaseImage {...homeCentric.mockup1} alt="Home Centric billboard mockup" emphasis />
-        <ShowcaseImage {...homeCentric.mockup2} alt="Home Centric street kiosk mockup" />
+        <BeallsHomeCentricDigitalPanel />
         <ShowcaseImage {...homeCentric.mockup3} alt="Home Centric environmental mockup" />
         <ShowcaseImage {...homeCentric.email} alt="Home Centric email designs" />
       </CaseStudySection>
