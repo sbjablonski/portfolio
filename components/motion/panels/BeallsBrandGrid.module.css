@@ -1,0 +1,101 @@
+.panel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.contentFade {
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .contentFade {
+      animation-name: brand-grid-exit-fade;
+      animation-timing-function: linear;
+      animation-fill-mode: forwards;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@keyframes brand-grid-exit-fade {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 1px;
+}
+
+.brandGrid {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* Hide SVG until imperatively paused at frame 0 (prevents inject flash). */
+.brandGrid:not(.isPrimed) svg {
+  visibility: hidden;
+}
+
+.brandGrid svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Playback state markers (imperative control via scrollSvgPlayback). */
+.isPlaying {
+}
+
+.isArmed {
+}
+
+.isHeld {
+}
+
+/* Armed — paused at frame 0; `both` applies 0% keyframes before play starts */
+.brandGrid.isArmed svg [id] {
+  animation-play-state: paused !important;
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: both !important;
+}
+
+/* Held — last frame after play */
+.brandGrid.isHeld svg [id] {
+  animation-play-state: paused !important;
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: forwards !important;
+}
+
+.media {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brandGrid svg * {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+  }
+}
