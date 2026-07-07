@@ -63,6 +63,13 @@
   height: auto;
 }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .emailMockups:not(.isPlaying) svg [id*="E-mail_"],
+  .emailMockups:not(.isPlaying) svg [id*="Frame_2147226233"] {
+    cursor: pointer;
+  }
+}
+
 /* Playback state markers (imperative control via scrollSvgPlayback). */
 .isPlaying {
 }
@@ -85,6 +92,14 @@
   animation-play-state: paused !important;
   animation-iteration-count: 1 !important;
   animation-fill-mode: forwards !important;
+}
+
+/* Per-email hover replay overrides held pause for one email subtree. */
+.emailMockups.isHeld svg [data-cell-replay] [id],
+.emailMockups.isHeld svg [data-cell-replay][id] {
+  animation-play-state: running !important;
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: both !important;
 }
 
 .media {

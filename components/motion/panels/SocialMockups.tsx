@@ -2,6 +2,7 @@
 
 import { memo, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { WideColumn } from "@/components/layout/WideColumn";
+import { Reveal } from "@/components/motion/Reveal";
 import {
   BEALLS_SOCIAL_PANEL,
   SOCIAL_MOCKUPS_CENTER_IO,
@@ -362,11 +363,13 @@ export function SocialMockups() {
 
   return (
     <WideColumn>
-      <div ref={panelRef} className={styles.panel} style={panelStyle}>
-        <div className={styles.contentFade}>
-          <div className={styles.stage}>{media}</div>
+      <Reveal>
+        <div ref={panelRef} className={styles.panel} style={panelStyle}>
+          <div className={styles.contentFade}>
+            <div className={styles.stage}>{media}</div>
+          </div>
         </div>
-      </div>
+      </Reveal>
     </WideColumn>
   );
 }

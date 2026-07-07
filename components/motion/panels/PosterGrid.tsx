@@ -11,6 +11,7 @@ import {
 } from "react";
 import { useReducedMotion } from "motion/react";
 import { WideColumn } from "@/components/layout/WideColumn";
+import { Reveal } from "@/components/motion/Reveal";
 import {
   BEALLS_POSTER_GRID_PANEL,
   POSTER_GRID_CENTER_IO,
@@ -24,6 +25,7 @@ import {
   type SvgPlaybackClassNames,
 } from "@/lib/motion/scrollSvgPlayback";
 import { scopeSvgIds } from "@/lib/motion/scopeSvgIds";
+import { wirePosterCellHovers } from "@/lib/bealls/wirePosterCellHovers";
 import styles from "./PosterGrid.module.css";
 
 const SVG_SRC = "/motion/bealls-poster-grid.svg";
@@ -239,6 +241,16 @@ export function PosterGrid() {
     });
   }, [svgMarkup, reducedMotion]);
 
+  useLayoutEffect(() => {
+    const vector = vectorRef.current;
+    if (!vector || !svgMarkup || reducedMotion) return;
+
+    const controller = new AbortController();
+    wirePosterCellHovers(vector, controller.signal);
+
+    return () => controller.abort();
+  }, [svgMarkup, reducedMotion]);
+
   useEffect(() => {
     const panel = panelRef.current;
     if (!panel || !svgMarkup || reducedMotion) return;
@@ -380,9 +392,11 @@ export function PosterGrid() {
 
   return (
     <WideColumn>
-      <div ref={panelRef} className={styles.panel} style={panelStyle}>
-        <div className={styles.contentFade}>{media}</div>
-      </div>
+      <Reveal>
+        <div ref={panelRef} className={styles.panel} style={panelStyle}>
+          <div className={styles.contentFade}>{media}</div>
+        </div>
+      </Reveal>
     </WideColumn>
   );
 }

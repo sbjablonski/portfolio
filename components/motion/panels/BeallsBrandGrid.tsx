@@ -4,6 +4,7 @@ import Image from "next/image";
 import { memo, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { useReducedMotion } from "motion/react";
 import { WideColumn } from "@/components/layout/WideColumn";
+import { Reveal } from "@/components/motion/Reveal";
 import {
   BEALLS_BRAND_GRID_PANEL,
   BRAND_GRID_CENTER_IO,
@@ -380,11 +381,13 @@ export function BeallsBrandGrid() {
 
   return (
     <WideColumn>
-      <div ref={panelRef} className={styles.panel} style={panelStyle}>
-        <div className={styles.contentFade}>
-          <div className={styles.stage}>{media}</div>
+      <Reveal>
+        <div ref={panelRef} className={styles.panel} style={panelStyle}>
+          <div className={styles.contentFade}>
+            <div className={styles.stage}>{media}</div>
+          </div>
         </div>
-      </div>
+      </Reveal>
     </WideColumn>
   );
 }

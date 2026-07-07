@@ -11,6 +11,7 @@ import {
 } from "react";
 import { useReducedMotion } from "motion/react";
 import { WideColumn } from "@/components/layout/WideColumn";
+import { Reveal } from "@/components/motion/Reveal";
 import {
   INLINE_SVG_MOTION_CENTER_IO,
   type InlineSvgMotionPanelConfig,
@@ -406,9 +407,11 @@ export function InlineSvgMotionPanel({
 
   return (
     <WideColumn>
-      <div ref={panelRef} className={styles.panel} style={panelStyle}>
-        <div className={styles.contentFade}>{media}</div>
-      </div>
+      <Reveal>
+        <div ref={panelRef} className={styles.panel} style={panelStyle}>
+          <div className={styles.contentFade}>{media}</div>
+        </div>
+      </Reveal>
     </WideColumn>
   );
 }

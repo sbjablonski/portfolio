@@ -18,8 +18,15 @@ export type WireSvgCellHoversConfig = {
   clipFromBBox?: boolean;
   /** Fixed local rect for pointer hit target (avoids inflated getBBox from CSS transforms). */
   hitTargetSize?: { width: number; height: number; x?: number; y?: number };
+  /** Per-cell hit target size override. */
+  hitTargetSizePerCell?: Record<
+    string,
+    { width: number; height: number; x?: number; y?: number }
+  >;
   /** Scale pivot in frame local coords (defaults to hitTarget / cell bbox center). */
   scaleCenter?: { cx: number; cy: number };
+  /** Per-cell scale pivot override (frame local coords). */
+  scaleCenterPerCell?: Record<string, { cx: number; cy: number }>;
   /** Skip replay on the frame root (e.g. Post groups with scale-from-0 entrance). */
   skipFrameRootReplay?: boolean;
   /** Replay only these animated elements per cell (local ids, prefix applied at wire time). */
@@ -38,6 +45,10 @@ export type WireSvgCellHoversConfig = {
   disableFramePointerEvents?: boolean;
   /** Local element ids kept outside the scaled cell wrapper; hidden for hover duration (e.g. drop shadows). */
   scaleExcludeIdsPerCell?: Record<string, readonly string[]>;
+  /** Sibling elements hidden on hover — resolved from the SVG root, not the cell frame. */
+  externalHideOnHoverIdsPerCell?: Record<string, readonly string[]>;
+  /** Wrap the frame in an outer scale group so clip-path and background scale with content. */
+  scaleOuterWrapper?: boolean;
 };
 
 function hoverScale() {
@@ -352,7 +363,8 @@ function replayFrameAnimations(
       animStates.push({
         seekMs,
         playState: anim.playState,
-        currentTime: anim.currentTime,
+        currentTime:
+          typeof anim.currentTime === "number" ? anim.currentTime : null,
       });
     }
   }
@@ -423,6 +435,79 @@ function wrapCellContent(
 
   frame.appendChild(wrapper);
   return wrapper;
+}
+
+/** Outer scale wrapper — entire frame (clip + background + content) scales together. */
+function wrapFrameForScale(frame: SVGGraphicsElement) {
+  const parent = frame.parentElement;
+  if (parent instanceof SVGGraphicsElement && parent.hasAttribute(CELL_ATTR)) {
+    return parent;
+  }
+
+  const wrapper = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  wrapper.setAttribute(CELL_ATTR, "");
+  frame.parentNode?.insertBefore(wrapper, frame);
+  wrapper.appendChild(frame);
+  return wrapper;
+}
+
+function ensureScaleCell(
+  frame: SVGGraphicsElement,
+  frameId: string,
+  config: WireSvgCellHoversConfig,
+) {
+  if (config.scaleOuterWrapper) {
+    const inner = frame.querySelector(`[${CELL_ATTR}]`);
+    if (inner instanceof SVGGraphicsElement) {
+      while (inner.firstChild) {
+        frame.insertBefore(inner.firstChild, inner);
+      }
+      inner.remove();
+    }
+    return wrapFrameForScale(frame);
+  }
+
+  return (
+    wrapCellContent(frame, config.scopedIdPrefix, config.scaleExcludeIdsPerCell?.[frameId]) ??
+    frame.querySelector(`[${CELL_ATTR}]`)
+  );
+}
+
+function resolveScaleCenter(
+  frameId: string,
+  cell: SVGGraphicsElement,
+  config: WireSvgCellHoversConfig,
+) {
+  const scaleCenter =
+    config.scaleCenterPerCell?.[frameId] ?? config.scaleCenter;
+  const hitTargetSize =
+    config.hitTargetSizePerCell?.[frameId] ?? config.hitTargetSize;
+
+  if (
+    config.scaleOuterWrapper &&
+    scaleCenter &&
+    config.externalHitPositions?.[frameId]
+  ) {
+    const pos = config.externalHitPositions[frameId];
+    return {
+      cx: pos.x + scaleCenter.cx,
+      cy: pos.y + scaleCenter.cy,
+    };
+  }
+
+  if (scaleCenter) {
+    return scaleCenter;
+  }
+
+  if (hitTargetSize) {
+    return scaleCenterFromSize(hitTargetSize);
+  }
+
+  const cellBBox = cell.getBBox();
+  return {
+    cx: cellBBox.x + cellBBox.width / 2,
+    cy: cellBBox.y + cellBBox.height / 2,
+  };
 }
 
 function ensureCellClip(
@@ -554,44 +639,38 @@ export function wireSvgCellHovers(
   const skipFrameRoot = config.skipFrameRootReplay ?? false;
   const useHitTarget = config.useStableHitTarget ?? false;
   const hitLayer = config.hitLayerFrameId ? ensureHitLayer(root, config) : null;
+  const svgRoot = root.querySelector("svg") ?? root;
 
   for (const frameId of config.cellFrameIds) {
     const frame = root.querySelector(`#${CSS.escape(config.scopedIdPrefix + frameId)}`);
     if (!(frame instanceof SVGGraphicsElement)) continue;
 
-    const cell =
-      wrapCellContent(frame, config.scopedIdPrefix, config.scaleExcludeIdsPerCell?.[frameId]) ??
-      frame.querySelector(`[${CELL_ATTR}]`);
+    const cell = ensureScaleCell(frame, frameId, config);
     if (!(cell instanceof SVGGraphicsElement)) continue;
 
     if (shouldClipFrame(frameId, config)) {
       ensureCellClip(frame, root, frameId, config);
     }
 
-    const cellBBox = cell.getBBox();
-    const center = config.scaleCenter ??
-      (config.hitTargetSize
-        ? scaleCenterFromSize(config.hitTargetSize)
-        : {
-            cx: cellBBox.x + cellBBox.width / 2,
-            cy: cellBBox.y + cellBBox.height / 2,
-          });
+    const center = resolveScaleCenter(frameId, cell, config);
 
     const hitTarget = (() => {
-      if (!useHitTarget || !config.hitTargetSize) return frame;
+      const hitTargetSize =
+        config.hitTargetSizePerCell?.[frameId] ?? config.hitTargetSize;
+      if (!useHitTarget || !hitTargetSize) return frame;
 
       const externalPos = config.externalHitPositions?.[frameId];
       if (externalPos && hitLayer) {
         const size = {
-          x: externalPos.x + (config.hitTargetSize.x ?? 0),
-          y: externalPos.y + (config.hitTargetSize.y ?? 0),
-          width: config.hitTargetSize.width,
-          height: config.hitTargetSize.height,
+          x: externalPos.x + (hitTargetSize.x ?? 0),
+          y: externalPos.y + (hitTargetSize.y ?? 0),
+          width: hitTargetSize.width,
+          height: hitTargetSize.height,
         };
         return ensureHitTarget(hitLayer, size, frameId);
       }
 
-      return ensureHitTarget(frame, config.hitTargetSize);
+      return ensureHitTarget(frame, hitTargetSize);
     })();
 
     if (config.disableFramePointerEvents) {
@@ -606,6 +685,11 @@ export function wireSvgCellHovers(
       config.scopedIdPrefix,
       hoverExcludedLocalIds,
     );
+    const externalHideElements = resolveElementsByLocalIds(
+      svgRoot,
+      config.scopedIdPrefix,
+      config.externalHideOnHoverIdsPerCell?.[frameId],
+    );
 
     const replayElements = filterReplayElements(
       getReplayElementsForCell(frame, frameId, config, skipFrameRoot),
@@ -617,6 +701,7 @@ export function wireSvgCellHovers(
       if (isPlaying(root)) return;
 
       setHoverExcludedVisibility(hoverExcludedElements, false);
+      setHoverExcludedVisibility(externalHideElements, false);
 
       if (isHeld(root) && replayElements.length) {
         replayFrameAnimations(
@@ -636,6 +721,7 @@ export function wireSvgCellHovers(
         holdFrameAnimations(frame, replayElements);
       }
       setHoverExcludedVisibility(hoverExcludedElements, true);
+      setHoverExcludedVisibility(externalHideElements, true);
       animateCellScale(cell, 1, center);
     };
 

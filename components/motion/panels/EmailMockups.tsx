@@ -4,6 +4,7 @@ import Image from "next/image";
 import { memo, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
 import { useReducedMotion } from "motion/react";
 import { WideColumn } from "@/components/layout/WideColumn";
+import { Reveal } from "@/components/motion/Reveal";
 import {
   BEALLS_EMAIL_PANEL,
   EMAIL_MOCKUPS_CENTER_IO,
@@ -16,6 +17,7 @@ import {
   rearmFromHold,
   type SvgPlaybackClassNames,
 } from "@/lib/motion/scrollSvgPlayback";
+import { wireEmailCellHovers } from "@/lib/bealls/wireEmailCellHovers";
 import { scopeSvgIds } from "@/lib/motion/scopeSvgIds";
 import styles from "./EmailMockups.module.css";
 
@@ -233,6 +235,16 @@ export function EmailMockups() {
     });
   }, [svgMarkup, reducedMotion]);
 
+  useLayoutEffect(() => {
+    const vector = vectorRef.current;
+    if (!vector || !svgMarkup || reducedMotion) return;
+
+    const controller = new AbortController();
+    wireEmailCellHovers(vector, controller.signal);
+
+    return () => controller.abort();
+  }, [svgMarkup, reducedMotion]);
+
   useEffect(() => {
     const panel = panelRef.current;
     if (!panel || !svgMarkup || reducedMotion) return;
@@ -370,11 +382,13 @@ export function EmailMockups() {
 
   return (
     <WideColumn>
-      <div ref={panelRef} className={styles.panel} style={panelStyle}>
-        <div className={styles.contentFade}>
-          <div className={styles.stage}>{media}</div>
+      <Reveal>
+        <div ref={panelRef} className={styles.panel} style={panelStyle}>
+          <div className={styles.contentFade}>
+            <div className={styles.stage}>{media}</div>
+          </div>
         </div>
-      </div>
+      </Reveal>
     </WideColumn>
   );
 }

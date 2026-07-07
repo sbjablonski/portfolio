@@ -49,24 +49,39 @@
   height: auto;
 }
 
-/* ARMED — paused at frame 0; `both` applies 0% keyframes before play starts */
-.vector.isArmed svg * {
-  animation-play-state: paused;
-  animation-iteration-count: 1;
-  animation-fill-mode: both;
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .vector:not(.isPlaying) svg [id*="Poster_"] {
+    cursor: pointer;
+  }
 }
 
-/* HELD — last frame after play */
-.vector.isHeld svg * {
+/* Armed — paused at frame 0; `both` applies 0% keyframes before play starts */
+.vector.isArmed svg [id] {
+  animation-play-state: paused !important;
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: both !important;
+}
+
+/* Held — last frame after play */
+.vector.isHeld svg [id] {
   animation-play-state: paused !important;
   animation-iteration-count: 1 !important;
   animation-fill-mode: forwards !important;
 }
 
-.reducedMotion svg * {
-  animation: none !important;
-  opacity: 1;
-  transform: none;
+/* Per-poster hover replay overrides held pause for one poster subtree. */
+.vector.isHeld svg [data-cell-replay] [id],
+.vector.isHeld svg [data-cell-replay][id] {
+  animation-play-state: running !important;
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: both !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vector svg * {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+  }
 }
 
 .media {
