@@ -17,6 +17,7 @@ import {
   type SvgPlaybackClassNames,
 } from "@/lib/motion/scrollSvgPlayback";
 import { scopeSvgIds } from "@/lib/motion/scopeSvgIds";
+import { wireBrandGridCellHovers } from "@/lib/bealls/wireBrandGridCellHovers";
 import styles from "./BeallsBrandGrid.module.css";
 
 const PLAYBACK_CLASSES: SvgPlaybackClassNames = {
@@ -231,6 +232,16 @@ export function BeallsBrandGrid() {
         }
       });
     });
+  }, [svgMarkup, reducedMotion]);
+
+  useLayoutEffect(() => {
+    const vector = vectorRef.current;
+    if (!vector || !svgMarkup || reducedMotion) return;
+
+    const controller = new AbortController();
+    wireBrandGridCellHovers(vector, controller.signal);
+
+    return () => controller.abort();
   }, [svgMarkup, reducedMotion]);
 
   useEffect(() => {

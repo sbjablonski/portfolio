@@ -63,6 +63,12 @@
   height: auto;
 }
 
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .brandGrid:not(.isPlaying) svg [id*="Bealls_KOP_Frame_"] {
+    cursor: pointer;
+  }
+}
+
 /* Playback state markers (imperative control via scrollSvgPlayback). */
 .isPlaying {
 }
@@ -85,6 +91,14 @@
   animation-play-state: paused !important;
   animation-iteration-count: 1 !important;
   animation-fill-mode: forwards !important;
+}
+
+/* Per-cell hover replay overrides held pause for one frame subtree. */
+.brandGrid.isHeld svg [data-cell-replay] [id],
+.brandGrid.isHeld svg [data-cell-replay][id] {
+  animation-play-state: running !important;
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: both !important;
 }
 
 .media {

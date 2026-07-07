@@ -1,6 +1,6 @@
-import { SocialAnimation } from "@/components/motion/panels/SocialAnimation";
+import { SocialMockups } from "@/components/motion/panels/SocialMockups";
 
-/** Bealls social panel (154:14159). */
+/** Bealls social mockups panel (154:14159). */
 export function BeallsSocialPanel() {
-  return <SocialAnimation />;
+  return <SocialMockups />;
 }

@@ -21,3 +21,31 @@ export const BRAND_GRID_CENTER_IO = {
   rootMargin: "-40% 0px -40% 0px",
   threshold: 0,
 } as const;
+
+/** Scoped id prefix from `scopeSvgIds(..., "brand-grid")`. */
+export const BRAND_GRID_SCOPED_ID_PREFIX = "brand-grid--";
+
+/** Nine KOP frame groups — one per grid cell (row-major from top-left). */
+export const BRAND_GRID_CELL_FRAME_IDS = [
+  "Bealls_KOP_Frame_6",
+  "Bealls_KOP_Frame_9",
+  "Bealls_KOP_Frame_10",
+  "Bealls_KOP_Frame_1",
+  "Bealls_KOP_Frame_5",
+  "Bealls_KOP_Frame_7",
+  "Bealls_KOP_Frame_2",
+  "Bealls_KOP_Frame_4",
+  "Bealls_KOP_Frame_3",
+] as const;
+
+/** Cell canvas in the Figma export — matches clip rect on clipped frames. */
+export const BRAND_GRID_CELL_SIZE = {
+  width: 409,
+  height: 216,
+} as const;
+
+/** Frames exported without clip-path; others clip hover scale to the cell bounds. */
+export const BRAND_GRID_UNCLIPPED_FRAME_IDS = [
+  "Bealls_KOP_Frame_6",
+  "Bealls_KOP_Frame_9",
+] as const;

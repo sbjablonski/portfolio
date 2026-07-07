@@ -15,9 +15,24 @@ import {
   BEALLS_POSTER_GRID_PANEL,
   POSTER_GRID_CENTER_IO,
 } from "@/lib/bealls/posterGridPanel";
+import { isPanelVerticallyCentered } from "@/lib/motion/panelCenter";
+import {
+  holdSvgAtEnd,
+  pauseSvgAtFrameZero,
+  playSvgFromArmed,
+  rearmFromHold,
+  type SvgPlaybackClassNames,
+} from "@/lib/motion/scrollSvgPlayback";
+import { scopeSvgIds } from "@/lib/motion/scopeSvgIds";
 import styles from "./PosterGrid.module.css";
 
 const SVG_SRC = "/motion/bealls-poster-grid.svg";
+
+const PLAYBACK_CLASSES: SvgPlaybackClassNames = {
+  isArmed: styles.isArmed,
+  isPlaying: styles.isPlaying,
+  isHeld: styles.isHeld,
+};
 
 type PanelPhase = "armed" | "playing" | "held";
 
@@ -26,7 +41,11 @@ function forEachDescendant(root: ParentNode, fn: (el: Element) => void) {
 }
 
 function sanitizeSvgMarkup(markup: string) {
-  return markup.replace(/\binfinite\b/g, "1");
+  const patched = markup
+    .replace(/\binfinite\b/g, "1")
+    .replace(/svg\s*\{\s*overflow:\s*visible\s*;?\s*\}/gi, "svg { overflow: hidden; }")
+    .replace(/<svg /, '<svg overflow="hidden" ');
+  return scopeSvgIds(patched, "poster-grid");
 }
 
 function hasSvgAnimation(el: Element) {
@@ -40,7 +59,7 @@ function restartAnimationStyles(el: HTMLElement | SVGElement) {
   void el.getBoundingClientRect();
   el.style.removeProperty("animation");
   el.style.setProperty("animation-iteration-count", "1", "important");
-  el.style.setProperty("animation-fill-mode", "forwards", "important");
+  el.style.setProperty("animation-fill-mode", "both", "important");
 }
 
 function isFullyOffscreen(rect: DOMRect) {
@@ -66,12 +85,15 @@ function clearAllHoldCommits(root: HTMLElement) {
 }
 
 function primeSvgPaused(root: HTMLElement) {
-  root.classList.remove(styles.isPlaying, styles.isHeld);
+  root.classList.remove(
+    styles.isPlaying,
+    styles.isHeld,
+    styles.isArmed,
+  );
 }
 
 function clearHeldStyles(root: HTMLElement) {
-  primeSvgPaused(root);
-  clearAllHoldCommits(root);
+  rearmFromHold(root, PLAYBACK_CLASSES);
 }
 
 function armSvgAtFrameZero(root: HTMLElement) {
@@ -93,6 +115,8 @@ function armSvgAtFrameZero(root: HTMLElement) {
       }
     }
   });
+
+  root.classList.add(styles.isArmed);
 }
 
 function fullResetSvg(root: HTMLElement) {
@@ -115,68 +139,8 @@ function collectAnimations(root: HTMLElement) {
   return anims;
 }
 
-function playSvgOnce(root: HTMLElement) {
-  root.classList.remove(styles.isHeld);
-  clearAllHoldCommits(root);
-
-  forEachDescendant(root, (el) => {
-    if (!hasSvgAnimation(el)) return;
-    if (!(el instanceof HTMLElement || el instanceof SVGElement)) return;
-    restartAnimationStyles(el);
-  });
-
-  root.classList.add(styles.isPlaying);
-
-  forEachDescendant(root, (el) => {
-    if (!(el instanceof HTMLElement || el instanceof SVGElement)) return;
-    for (const anim of el.getAnimations()) {
-      try {
-        anim.currentTime = 0;
-        anim.play();
-      } catch {
-        /* not ready */
-      }
-    }
-  });
-}
-
-function holdSvgAtEndFrame(root: HTMLElement) {
-  const animatedEls: (HTMLElement | SVGElement)[] = [];
-
-  forEachDescendant(root, (el) => {
-    if (!(el instanceof HTMLElement || el instanceof SVGElement)) return;
-    if (!hasSvgAnimation(el) && el.getAnimations().length === 0) return;
-    animatedEls.push(el);
-  });
-
-  for (const el of animatedEls) {
-    for (const anim of el.getAnimations()) {
-      try {
-        if (anim.playState !== "finished") {
-          anim.finish();
-        }
-      } catch {
-        anim.pause();
-      }
-    }
-  }
-
-  void root.offsetHeight;
-
-  for (const el of animatedEls) {
-    const endState = getComputedStyle(el);
-    el.style.setProperty("opacity", endState.opacity, "important");
-    if (parseFloat(endState.opacity) > 0) {
-      el.removeAttribute("opacity");
-    }
-    if (endState.transform !== "none") {
-      el.style.setProperty("transform", endState.transform, "important");
-    }
-    el.style.setProperty("animation", "none", "important");
-  }
-
-  root.classList.remove(styles.isPlaying);
-  root.classList.add(styles.isHeld);
+function playSvgFromArmedLocal(root: HTMLElement) {
+  playSvgFromArmed(root, PLAYBACK_CLASSES);
 }
 
 /** Memoized SVG shell — no props that change on scroll, so no re-render on scroll. */
@@ -215,6 +179,7 @@ export function PosterGrid() {
   const holdTimerRef = useRef<number | undefined>(undefined);
   const hasResetOffscreenRef = useRef(false);
   const hasExitedCenterRef = useRef(false);
+  const wasCenteredRef = useRef(false);
   const svgReadyRef = useRef(false);
   const pendingPlayRef = useRef(false);
   const beginPlayRef = useRef<() => void>(() => {});
@@ -235,7 +200,9 @@ export function PosterGrid() {
       })
       .then((markup) => {
         if (!cancelled) {
-          setSvgMarkup(sanitizeSvgMarkup(markup));
+          requestAnimationFrame(() => {
+            if (!cancelled) setSvgMarkup(sanitizeSvgMarkup(markup));
+          });
         }
       })
       .catch(() => {
@@ -257,18 +224,17 @@ export function PosterGrid() {
     phaseRef.current = "armed";
     svgReadyRef.current = false;
     pendingPlayRef.current = false;
-    primeSvgPaused(vector);
+    pauseSvgAtFrameZero(vector, PLAYBACK_CLASSES);
+    vector.classList.add(styles.isPrimed);
 
     requestAnimationFrame(() => {
       warmupSvgStyles(vector);
       requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          svgReadyRef.current = true;
-          if (pendingPlayRef.current && phaseRef.current === "armed") {
-            pendingPlayRef.current = false;
-            beginPlayRef.current();
-          }
-        });
+        svgReadyRef.current = true;
+        if (pendingPlayRef.current && phaseRef.current === "armed") {
+          pendingPlayRef.current = false;
+          beginPlayRef.current();
+        }
       });
     });
   }, [svgMarkup, reducedMotion]);
@@ -290,7 +256,10 @@ export function PosterGrid() {
 
       phaseRef.current = "playing";
       holdCommittedRef.current = false;
-      playSvgOnce(vector);
+
+      playSvgFromArmedLocal(vector);
+
+      const playAnims = collectAnimations(vector);
 
       if (holdTimerRef.current !== undefined) {
         window.clearTimeout(holdTimerRef.current);
@@ -303,14 +272,15 @@ export function PosterGrid() {
         holdCommittedRef.current = true;
         holdTimerRef.current = undefined;
 
-        holdSvgAtEndFrame(vector);
+        holdSvgAtEnd(vector, PLAYBACK_CLASSES);
         phaseRef.current = "held";
       };
 
-      const playAnims = collectAnimations(vector);
-      Promise.allSettled(playAnims.map((anim) => anim.finished)).then(() => {
-        commitHold();
-      });
+      if (playAnims.length > 0) {
+        Promise.allSettled(playAnims.map((anim) => anim.finished)).then(() => {
+          commitHold();
+        });
+      }
 
       holdTimerRef.current = window.setTimeout(
         commitHold,
@@ -340,32 +310,39 @@ export function PosterGrid() {
       hasExitedCenterRef.current = false;
     };
 
-    const centerObserver = new IntersectionObserver(
-      (entries) => {
-        const entry = entries[0];
-        if (!entry) return;
+    const checkCenter = () => {
+      const centered = isPanelVerticallyCentered(panel);
 
-        if (entry.isIntersecting) {
-          if (phaseRef.current === "held" && hasExitedCenterRef.current) {
-            clearHeldStyles(vector);
-            phaseRef.current = "armed";
-            hasExitedCenterRef.current = false;
-          }
-
-          beginPlay();
-        } else {
-          hasExitedCenterRef.current = true;
+      if (centered && !wasCenteredRef.current) {
+        if (phaseRef.current === "held" && hasExitedCenterRef.current) {
+          clearHeldStyles(vector);
+          phaseRef.current = "armed";
+          hasExitedCenterRef.current = false;
         }
+
+        beginPlay();
+      } else if (!centered) {
+        hasExitedCenterRef.current = true;
+      }
+
+      wasCenteredRef.current = centered;
+    };
+
+    const centerObserver = new IntersectionObserver(
+      () => {
+        checkCenter();
       },
       POSTER_GRID_CENTER_IO,
     );
 
     const onScroll = () => {
       resetWhenOffscreen();
+      checkCenter();
     };
 
     centerObserver.observe(panel);
     window.addEventListener("scroll", onScroll, { passive: true });
+    checkCenter();
 
     return () => {
       centerObserver.disconnect();
@@ -398,15 +375,7 @@ export function PosterGrid() {
       reducedMotion={false}
     />
   ) : (
-    <Image
-      className={styles.media}
-      src={BEALLS_POSTER_GRID_PANEL.poster}
-      alt=""
-      aria-hidden
-      width={BEALLS_POSTER_GRID_PANEL.posterWidth}
-      height={BEALLS_POSTER_GRID_PANEL.posterHeight}
-      sizes="(max-width: 1280px) 100vw, 1280px"
-    />
+    <div className={styles.placeholder} aria-hidden />
   );
 
   return (

@@ -24,6 +24,10 @@ export function easeInOutSine(t: number): number {
   return (1 - Math.cos(Math.PI * t)) / 2;
 }
 
+export function easeOutExpo(t: number): number {
+  return t === 1 ? 1 : 1 - 2 ** (-10 * t);
+}
+
 /** 0 at max distance, 1 when the element center is within the hang zone. */
 export function centerProgress(
   rect: DOMRect,

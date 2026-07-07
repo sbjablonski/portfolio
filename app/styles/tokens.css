@@ -60,6 +60,10 @@
   --z-index-nav: 100;
   --duration-nav-shy: 0.3s;
   --ease-nav-shy: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --duration-grid-cell-hover: 0.5s;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-grid-cell-hover: var(--ease-out-expo);
+  --scale-grid-cell-hover: 1.04;
 }
 
 @media (max-width: 768px) {
