@@ -19,6 +19,7 @@ import {
 } from "@/lib/motion/scrollSvgPlayback";
 import { wireEmailCellHovers } from "@/lib/bealls/wireEmailCellHovers";
 import { scopeSvgIds } from "@/lib/motion/scopeSvgIds";
+import { primeSvgPanel, waitForSvgAnimations } from "@/lib/motion/primeSvgPanel";
 import styles from "./EmailMockups.module.css";
 
 const PLAYBACK_CLASSES: SvgPlaybackClassNames = {
@@ -220,18 +221,15 @@ export function EmailMockups() {
     phaseRef.current = "armed";
     svgReadyRef.current = false;
     pendingPlayRef.current = false;
-    armSvgAtFrameZero(vector);
-    vector.classList.add(styles.isPrimed);
+    primeSvgPanel(vector, PLAYBACK_CLASSES, styles.isPrimed);
 
-    requestAnimationFrame(() => {
+    void waitForSvgAnimations(vector).then(() => {
       warmupSvgStyles(vector);
-      requestAnimationFrame(() => {
-        svgReadyRef.current = true;
-        if (pendingPlayRef.current && phaseRef.current === "armed") {
-          pendingPlayRef.current = false;
-          beginPlayRef.current();
-        }
-      });
+      svgReadyRef.current = true;
+      if (pendingPlayRef.current && phaseRef.current === "armed") {
+        pendingPlayRef.current = false;
+        beginPlayRef.current();
+      }
     });
   }, [svgMarkup, reducedMotion]);
 
@@ -319,15 +317,14 @@ export function EmailMockups() {
     const checkCenter = () => {
       const centered = isPanelVerticallyCentered(panel);
 
-      if (centered && !wasCenteredRef.current) {
+      if (centered) {
         if (phaseRef.current === "held" && hasExitedCenterRef.current) {
           clearHeldStyles(vector);
           phaseRef.current = "armed";
           hasExitedCenterRef.current = false;
         }
-
         beginPlay();
-      } else if (!centered) {
+      } else {
         hasExitedCenterRef.current = true;
       }
 

@@ -36,8 +36,6 @@
 .stage {
   position: relative;
   width: 100%;
-  height: 100%;
-  overflow: hidden;
 }
 
 .placeholder {
@@ -54,8 +52,8 @@
 }
 
 /* Hide SVG until imperatively paused at frame 0 (prevents inject flash). */
-.brandGrid:not(.isPrimed) svg {
-  visibility: hidden;
+.brandGrid:not(.isPrimed) {
+  opacity: 0;
 }
 
 .brandGrid svg {

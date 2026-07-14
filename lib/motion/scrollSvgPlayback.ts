@@ -40,6 +40,17 @@ export function rearmFromHold(
   pauseSvgAtFrameZero(root, classNames);
 }
 
+export function getAnimationEffectDuration(anim: Animation): number {
+  const effect = anim.effect;
+  if (effect instanceof KeyframeEffect) {
+    const duration = effect.getComputedTiming().duration;
+    if (typeof duration === "number" && duration > 0 && Number.isFinite(duration)) {
+      return duration;
+    }
+  }
+  return 3000;
+}
+
 export function holdSvgAtEnd(
   root: HTMLElement,
   classNames: SvgPlaybackClassNames,
@@ -48,10 +59,7 @@ export function holdSvgAtEnd(
     try {
       const currentTime =
         typeof anim.currentTime === "number" ? anim.currentTime : 0;
-      const effectDuration =
-        anim.effect && "duration" in anim.effect && anim.effect.duration > 0
-          ? anim.effect.duration
-          : 3000;
+      const effectDuration = getAnimationEffectDuration(anim);
 
       if (currentTime < effectDuration - 1) {
         anim.finish();

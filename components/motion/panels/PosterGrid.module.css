@@ -40,8 +40,8 @@
 }
 
 /* Hide SVG until imperatively paused at frame 0 (prevents inject flash). */
-.vector:not(.isPrimed) svg {
-  visibility: hidden;
+.vector:not(.isPrimed) {
+  opacity: 0;
 }
 
 .vector svg {
