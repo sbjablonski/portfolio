@@ -3,6 +3,20 @@
   margin-top: var(--spacing-section-gap);
 }
 
+.flush {
+  margin-top: 0;
+}
+
+/* Figma Line 1 (629:1641) — 0.5px #a3a3a3 over thesis width */
+.rule {
+  display: block;
+  width: 100%;
+  max-width: var(--grid-width-thesis);
+  margin: 0 auto;
+  border: 0;
+  border-top: 0.5px solid var(--color-rule);
+}
+
 .inner {
   display: flex;
   justify-content: center;

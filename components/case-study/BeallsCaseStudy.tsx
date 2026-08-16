@@ -9,6 +9,7 @@ import { BeallsPosterGridPanel } from "@/components/case-study/BeallsPosterGridP
 import { BeallsSocialPanel } from "@/components/case-study/BeallsSocialPanel";
 import { BeallsHomeCentricBrandGridPanel } from "@/components/case-study/BeallsHomeCentricBrandGridPanel";
 import { BeallsHomeCentricDigitalPanel } from "@/components/case-study/BeallsHomeCentricDigitalPanel";
+import { BeallsHomeCentricEmailPanel } from "@/components/case-study/BeallsHomeCentricEmailPanel";
 import { BeallsHomeCentricSocialPanel } from "@/components/case-study/BeallsHomeCentricSocialPanel";
 import { BrandLogosPanel } from "@/components/case-study/BrandLogosPanel";
 import { CaseStudyBody } from "@/components/case-study/CaseStudyBody";
@@ -127,7 +128,7 @@ export function BeallsCaseStudy() {
         <ShowcaseImage {...homeCentric.mockup1} alt="Home Centric billboard mockup" emphasis />
         <BeallsHomeCentricDigitalPanel />
         <ShowcaseImage {...homeCentric.mockup3} alt="Home Centric environmental mockup" />
-        <ShowcaseImage {...homeCentric.email} alt="Home Centric email designs" />
+        <BeallsHomeCentricEmailPanel />
       </CaseStudySection>
     </article>
   );

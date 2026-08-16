@@ -1,0 +1,29 @@
+/*
+ * Motion page transitions (see app/template.tsx).
+ * Dark plate behind the exiting shell so scale+fade reads as one surface.
+ */
+
+html[data-page-transition="out"],
+html[data-page-transition="pending-in"],
+html[data-page-transition="in"] {
+  background: var(--color-page-transition-plate);
+}
+
+html[data-page-transition="out"] body,
+html[data-page-transition="pending-in"] body,
+html[data-page-transition="in"] body {
+  background: var(--color-page-transition-plate);
+}
+
+.pageShell {
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pageShell {
+    will-change: auto;
+  }
+}
+
+/* Nav/footer stay fixed outside the animated shell (layout.tsx). */

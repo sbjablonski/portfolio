@@ -1,10 +1,18 @@
 "use client";
 
-import { motion, useReducedMotion, type TargetAndTransition, type Transition } from "motion/react";
+import {
+  motion,
+  useInView,
+  useReducedMotion,
+  type TargetAndTransition,
+  type TransformTemplate,
+  type Transition,
+} from "motion/react";
+import { useRef } from "react";
 
 /**
  * Runs a Figma Motion export on loop. Lands in the final keyframe state when
- * reduced motion is preferred.
+ * reduced motion is preferred. Optional `active` pauses the loop off-screen.
  */
 export function FigmaLoop({
   className,
@@ -12,6 +20,8 @@ export function FigmaLoop({
   initial,
   animate,
   transition,
+  transformTemplate,
+  active = true,
   children,
 }: {
   className?: string;
@@ -19,6 +29,8 @@ export function FigmaLoop({
   initial: TargetAndTransition;
   animate: TargetAndTransition;
   transition: object;
+  transformTemplate?: TransformTemplate;
+  active?: boolean;
   children: React.ReactNode;
 }) {
   const reducedMotion = useReducedMotion();
@@ -36,10 +48,20 @@ export function FigmaLoop({
       className={className}
       style={style}
       initial={initial}
-      animate={animate}
+      animate={active ? animate : false}
       transition={transition as Transition}
+      transformTemplate={transformTemplate}
     >
       {children}
     </motion.div>
   );
+}
+
+/** Convenience: pause FigmaLoop when the observed element leaves the viewport. */
+export function useFigmaLoopActive<T extends HTMLElement = HTMLDivElement>() {
+  const ref = useRef<T>(null);
+  // `initial: true` so above-the-fold heroes don't sit on opacity-0 initials
+  // while waiting for the first IntersectionObserver callback.
+  const inView = useInView(ref, { amount: 0.15, initial: true });
+  return { ref, active: inView };
 }

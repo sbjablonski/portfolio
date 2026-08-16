@@ -3,19 +3,30 @@
   top: 0;
   z-index: var(--z-index-nav);
   background: var(--color-background);
-  transform: translateY(0);
-  transition: transform var(--duration-nav-shy) var(--ease-nav-shy);
-  will-change: transform;
+  color: var(--color-text-primary);
+  opacity: 1;
+  transition:
+    opacity var(--duration-nav-shy) var(--ease-nav-shy),
+    background-color var(--duration-nav-shy) var(--ease-nav-shy),
+    color var(--duration-nav-shy) var(--ease-nav-shy);
+  will-change: opacity;
+}
+
+.navOverlay {
+  background: transparent;
+  /* Cream hero — dark charcoal text via the site background token */
+  color: var(--color-background);
+}
+
+.navOverlay a:hover,
+.navOverlay button:hover {
+  color: var(--color-background);
+  opacity: 0.7;
 }
 
 .navHidden {
-  transform: translateY(-100%);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .nav {
-    transition: none;
-  }
+  opacity: 0;
+  pointer-events: none;
 }
 
 .inner {
@@ -34,6 +45,8 @@
   list-style: none;
   margin: 0;
   padding: 0;
+  opacity: 1;
+  transition: opacity 0.42s var(--ease-nav-shy);
 }
 
 .link {
@@ -43,6 +56,47 @@
   text-transform: uppercase;
   line-height: 36px;
   white-space: nowrap;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.caseStudies {
+  position: relative;
+}
+
+.submenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.submenuLink {
+  display: flex;
+  gap: 0.25em;
+  font-size: var(--type-size-xs);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+  line-height: 36px;
+  white-space: nowrap;
+  color: inherit;
+}
+
+.submenuIndex {
+  font-weight: var(--font-weight-bold);
+}
+
+.submenuLabel {
+  font-weight: var(--font-weight-medium);
 }
 
 .wordmark {
@@ -53,6 +107,40 @@
   text-transform: uppercase;
   line-height: 36px;
   white-space: nowrap;
+  opacity: 1;
+  transition: opacity 0.42s var(--ease-nav-shy);
+}
+
+/*
+ * Home entrance rhythm: heroes → full nav (nameplate + links together).
+ * Header stays present; wordmark / link groups fade as one.
+ */
+:global(html[data-home-entrance="pending"]) .wordmark,
+:global(html[data-home-entrance="pending"]) .group,
+:global(html[data-home-entrance="heroes"]) .wordmark,
+:global(html[data-home-entrance="heroes"]) .group {
+  opacity: 0;
+  pointer-events: none;
+}
+
+:global(html[data-home-entrance="ready"]) .wordmark,
+:global(html[data-home-entrance="ready"]) .group {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .wordmark,
+  .group {
+    transition: none;
+  }
+
+  :global(html[data-home-entrance]) .wordmark,
+  :global(html[data-home-entrance]) .group {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 
 @media (max-width: 768px) {

@@ -19,6 +19,7 @@
   --color-background: #1f1f1f;
   --color-text-primary: #d9d9d9;
   --color-link-hover: #faf6e9;
+  --color-rule: #a3a3a3; /* Figma landing footer hairline (629:1641) */
 
   /* Collection: Spacing */
   --spacing-section-gap: 80px;
@@ -38,6 +39,8 @@
   --type-size-base: 16px;
   --type-size-lg: 20px;
   --type-size-xl: 25px;
+  --type-size-2xl: 30px; /* landing bio; propose as type/size-2xl in Figma */
+  --line-height-landing: 48px; /* landing bio + clients list leading */
 
   /*
    * Gap-filling tokens derived from the design (not yet Figma variables —
@@ -65,6 +68,14 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-grid-cell-hover: var(--ease-out-expo);
   --scale-grid-cell-hover: 1.04;
+
+  /* Route transition (Collins-style View Transitions) */
+  --duration-page-transition: 0.75s;
+  --ease-page-transition: var(--ease-out-expo);
+  --color-page-transition-plate: var(--color-background);
+  --scale-page-exit: 0.9;
+  --radius-page-exit: 1rem;
+  --radius-page-enter: 1.5rem;
 }
 
 @media (max-width: 768px) {

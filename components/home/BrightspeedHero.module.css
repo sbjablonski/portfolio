@@ -1,0 +1,50 @@
+.hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 600;
+  overflow: hidden;
+  background: #fffae6;
+  outline: none;
+  cursor: default;
+}
+
+.vector {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vector svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hold/play driven by WAAPI; keep fill so paused end-frame stays visible */
+.vector svg * {
+  animation-fill-mode: both;
+}
+
+.vector:not(.isPlaying):not(.isHeld) svg * {
+  animation-play-state: paused;
+}
+
+.isPlaying svg * {
+  animation-play-state: running;
+}
+
+.isHeld svg * {
+  animation-play-state: paused;
+}
+
+.fallback {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vector svg * {
+    animation: none !important;
+  }
+}

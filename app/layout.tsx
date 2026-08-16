@@ -18,12 +18,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    // suppressHydrationWarning: home boot script sets data-home-entrance before hydrate
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://use.typekit.net" crossOrigin="" />
         <link rel="stylesheet" href="https://use.typekit.net/qgg2ijz.css" />
       </head>
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(location.pathname==="/"||location.pathname==="")document.documentElement.dataset.homeEntrance="pending";`,
+          }}
+        />
         <SiteNav />
         {children}
         <SiteFooter />

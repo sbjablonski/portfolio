@@ -1,4 +1,5 @@
 @import "./tokens.css";
+@import "./page-transition.css";
 
 *,
 *::before,
@@ -47,6 +48,24 @@ button {
   color: inherit;
   background: none;
   border: none;
+}
+
+a[href],
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+input:is(
+  [type="button"],
+  [type="submit"],
+  [type="reset"],
+  [type="checkbox"],
+  [type="radio"],
+  [type="file"],
+  [type="image"]
+):not(:disabled),
+select:not(:disabled),
+summary,
+label[for],
+[tabindex]:not([tabindex="-1"]) {
   cursor: pointer;
 }
 

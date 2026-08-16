@@ -1,0 +1,15 @@
+.heroes {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hide until entrance choreography starts (set by layout boot script). */
+:global(html[data-home-entrance="pending"]) .heroes {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global(html[data-home-entrance]) .heroes {
+    opacity: 1;
+  }
+}

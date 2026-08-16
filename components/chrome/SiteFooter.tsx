@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import styles from "./SiteFooter.module.css";
 
 const columns: { label: string; href: string; external?: boolean }[][] = [
@@ -14,8 +17,15 @@ const columns: { label: string; href: string; external?: boolean }[][] = [
 ];
 
 export function SiteFooter() {
+  const pathname = usePathname();
+  const flush = pathname === "/";
+
   return (
-    <footer className={styles.footer}>
+    <footer
+      data-chrome="footer"
+      className={`${styles.footer}${flush ? ` ${styles.flush}` : ""}`}
+    >
+      {flush ? <hr className={styles.rule} /> : null}
       <div className={styles.inner}>
         <div className={styles.identity}>
           <p className={styles.wordmark}>Stephen Jablonski</p>

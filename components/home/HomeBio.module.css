@@ -1,0 +1,24 @@
+.bio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: min(41.67vw, 600px);
+  padding: var(--spacing-section-gap) var(--grid-padding-x);
+  background: var(--color-background);
+  box-sizing: border-box;
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--grid-width-thesis);
+}
+
+.copy {
+  margin: 0;
+  font-size: var(--type-size-2xl);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-landing);
+  text-align: justify;
+  text-align-last: justify;
+  color: var(--color-text-primary);
+}
