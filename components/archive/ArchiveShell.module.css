@@ -1,0 +1,20 @@
+.stage {
+  transform-origin: top center;
+  transition: transform var(--duration-page-transition) var(--ease-page-transition);
+  will-change: transform;
+}
+
+.stageRecede {
+  transform: scale(var(--scale-page-exit));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    transition: none;
+    will-change: auto;
+  }
+
+  .stageRecede {
+    transform: none;
+  }
+}

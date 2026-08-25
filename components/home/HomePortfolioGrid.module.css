@@ -11,6 +11,10 @@
   background: var(--color-background);
 }
 
+a.card:hover {
+  color: inherit;
+}
+
 .image {
   object-fit: cover;
 }

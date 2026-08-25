@@ -2,46 +2,58 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import { useShyScroll } from "@/components/motion/useShyScroll";
+import {
+  getNavPendingPath,
+  subscribeNavPendingPath,
+} from "./navPending";
 import styles from "./SiteNav.module.css";
 
-const leftLinks = [{ href: "/", label: "Home" }] as const;
-
-const rightLinks = [
-  { href: "/archive", label: "Archive" },
-  { href: "/about", label: "About" },
+const navLinks = [
+  { href: "/", label: "Home", className: styles.linkHome },
+  { href: "/work/bealls", label: "Case Studies", className: styles.linkCaseStudies },
+  { href: "/archive", label: "Archive", className: styles.linkArchive },
+  { href: "/about", label: "About", className: styles.linkAbout },
 ] as const;
 
-/** Figma Case Study Menu (672:32228). Placeholder hero anchors until pages ship. */
-const caseStudyItems = [
-  {
-    index: "01",
-    label: "Brightspeed",
-    href: "/#home-hero-brightspeed",
-  },
-  {
-    index: "02",
-    label: "Said Differently",
-    href: "/#home-hero-said-differently",
-  },
-  {
-    index: "03",
-    label: "Bealls Inc.",
-    href: "/work/bealls",
-  },
-] as const;
+function isNavCurrent(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
-/** Matches `--ease-out-expo` — short right→left settle. */
-const SUBMENU_MOVE_S = 0.5;
-const SUBMENU_STAGGER_S = 0.045;
-const EASE_OUT_EXPO = [0.16, 1, 0.3, 1] as const;
+function navLinkClass(
+  baseClass: string,
+  incoming: boolean,
+  outgoing: boolean,
+  drawing: boolean,
+) {
+  return [
+    styles.link,
+    baseClass,
+    styles.linkDesktop,
+    incoming || outgoing ? styles.linkCurrent : "",
+    drawing && incoming ? styles.linkCurrentDraw : "",
+    drawing && outgoing ? styles.linkCurrentOut : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
 
-/**
- * On `/`, overlay the Brightspeed cream hero with dark text until that hero
- * leaves the nav band; then restore the solid dark bar.
- */
+function isPageTransitioning() {
+  const phase = document.documentElement.dataset.pageTransition;
+  return phase === "out" || phase === "pending-in" || phase === "in";
+}
+
+function readNavHeightPx() {
+  if (typeof document === "undefined") return 80;
+  const raw = getComputedStyle(document.documentElement)
+    .getPropertyValue("--size-nav-height")
+    .trim();
+  const parsed = Number.parseFloat(raw);
+  return Number.isFinite(parsed) ? parsed : 80;
+}
+
 function useLandingNavOverLight() {
   const pathname = usePathname();
   const isHome = pathname === "/";
@@ -54,21 +66,33 @@ function useLandingNavOverLight() {
     }
 
     const hero = document.getElementById("home-hero-brightspeed");
-    if (!hero) {
-      setOverLight(true);
-      return;
-    }
 
     const sync = () => {
-      const navHeight = 84;
+      if (isPageTransitioning()) {
+        setOverLight(false);
+        return;
+      }
+
+      if (!hero) {
+        setOverLight(true);
+        return;
+      }
+
+      const navHeight = readNavHeightPx();
       const rect = hero.getBoundingClientRect();
       setOverLight(rect.bottom > navHeight);
     };
 
     sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-page-transition"],
+    });
     window.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", sync);
     return () => {
+      observer.disconnect();
       window.removeEventListener("scroll", sync);
       window.removeEventListener("resize", sync);
     };
@@ -77,34 +101,76 @@ function useLandingNavOverLight() {
   return isHome && overLight;
 }
 
-export function SiteNav() {
-  const pathname = usePathname();
-  const shyVisible = useShyScroll();
-  const overLight = useLandingNavOverLight();
-  const reducedMotion = useReducedMotion();
-  const [menuOpen, setMenuOpen] = useState(false);
-  const menuId = useId();
-  const caseStudiesRef = useRef<HTMLLIElement>(null);
+/** Case-study full-bleed frames set `html[data-nav-overlay]` (Figma Navigation Variant). */
+function useCaseStudyNavOverlay(): "off" | "onLight" | "onDark" {
+  const [overlay, setOverlay] = useState<"off" | "onLight" | "onDark">("off");
 
   useEffect(() => {
-    setMenuOpen(false);
+    const sync = () => {
+      if (isPageTransitioning()) {
+        setOverlay("off");
+        return;
+      }
+      if (document.documentElement.dataset.navOverlay === undefined) {
+        setOverlay("off");
+        return;
+      }
+      setOverlay(
+        document.documentElement.dataset.navOverlay === "light"
+          ? "onDark"
+          : "onLight",
+      );
+    };
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-nav-overlay", "data-page-transition"],
+    });
+    return () => observer.disconnect();
+  }, []);
+
+  return overlay;
+}
+
+export function SiteNav() {
+  const pathname = usePathname();
+  const pendingPath = useSyncExternalStore(
+    subscribeNavPendingPath,
+    getNavPendingPath,
+    () => null,
+  );
+  const selectedPath = pendingPath ?? pathname;
+  const drawing = pendingPath !== null;
+  const shyVisible = useShyScroll();
+  const landingOverLight = useLandingNavOverLight();
+  const caseStudyOverlay = useCaseStudyNavOverlay();
+  const overLight = landingOverLight || caseStudyOverlay === "onLight";
+  const overDark = caseStudyOverlay === "onDark";
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const mobileMenuId = useId();
+  const mobileRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    setMobileOpen(false);
   }, [pathname]);
 
   useEffect(() => {
-    if (!shyVisible) setMenuOpen(false);
+    if (!shyVisible) setMobileOpen(false);
   }, [shyVisible]);
 
   useEffect(() => {
-    if (!menuOpen) return;
+    if (!mobileOpen) return;
 
     const onPointerDown = (event: PointerEvent) => {
-      const root = caseStudiesRef.current;
-      if (!root || !(event.target instanceof Node)) return;
-      if (!root.contains(event.target)) setMenuOpen(false);
+      if (!(event.target instanceof Node)) return;
+      if (mobileRef.current && !mobileRef.current.contains(event.target)) {
+        setMobileOpen(false);
+      }
     };
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false);
+      if (event.key === "Escape") setMobileOpen(false);
     };
 
     window.addEventListener("pointerdown", onPointerDown);
@@ -113,7 +179,7 @@ export function SiteNav() {
       window.removeEventListener("pointerdown", onPointerDown);
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [menuOpen]);
+  }, [mobileOpen]);
 
   return (
     <header
@@ -122,93 +188,78 @@ export function SiteNav() {
         styles.nav,
         shyVisible ? "" : styles.navHidden,
         overLight ? styles.navOverlay : "",
+        overDark ? styles.navOverlayLight : "",
+        mobileOpen ? styles.navMobileOpen : "",
       ]
         .filter(Boolean)
         .join(" ")}
     >
-      <nav className={styles.inner} aria-label="Site">
-        <ul className={styles.group}>
-          {leftLinks.map((link) => (
-            <li key={link.href}>
-              <Link className={styles.link} href={link.href}>
-                {link.label}
-              </Link>
-            </li>
-          ))}
-          <li className={styles.caseStudies} ref={caseStudiesRef}>
-            <button
-              type="button"
-              className={styles.link}
-              aria-expanded={menuOpen}
-              aria-controls={menuId}
-              aria-haspopup="menu"
-              onClick={() => setMenuOpen((open) => !open)}
+      <nav className={styles.inner} aria-label="Site" ref={mobileRef}>
+        {navLinks.map((link) => {
+          const incoming = isNavCurrent(selectedPath, link.href);
+          const outgoing = drawing && isNavCurrent(pathname, link.href);
+          return (
+            <Link
+              key={link.href}
+              className={navLinkClass(
+                link.className,
+                incoming,
+                outgoing,
+                drawing,
+              )}
+              href={link.href}
+              aria-current={isNavCurrent(pathname, link.href) ? "page" : undefined}
             >
-              Case Studies
-            </button>
-            {menuOpen ? (
-              <ul
-                id={menuId}
-                className={styles.submenu}
-                role="menu"
-                aria-label="Case studies"
-              >
-                {caseStudyItems.map((item, index) => (
-                  <motion.li
-                    key={item.href}
-                    role="none"
-                    initial={reducedMotion ? false : { x: 28, opacity: 0 }}
-                    animate={
-                      reducedMotion
-                        ? { x: 0, opacity: 1 }
-                        : { x: 0, opacity: [0, 0, 1, 1] }
-                    }
-                    transition={
-                      reducedMotion
-                        ? { duration: 0 }
-                        : {
-                            x: {
-                              duration: SUBMENU_MOVE_S,
-                              ease: EASE_OUT_EXPO,
-                              delay: index * SUBMENU_STAGGER_S,
-                            },
-                            // Quick 0→1 snap mid-move (hold, flash, hold)
-                            opacity: {
-                              duration: SUBMENU_MOVE_S,
-                              times: [0, 0.45, 0.55, 1],
-                              ease: "linear",
-                              delay: index * SUBMENU_STAGGER_S,
-                            },
-                          }
-                    }
-                  >
-                    <Link
-                      className={styles.submenuLink}
-                      href={item.href}
-                      role="menuitem"
-                      onClick={() => setMenuOpen(false)}
-                    >
-                      <span className={styles.submenuIndex}>{item.index}</span>
-                      <span className={styles.submenuLabel}>{item.label}</span>
-                    </Link>
-                  </motion.li>
-                ))}
-              </ul>
-            ) : null}
-          </li>
-        </ul>
+              {link.label}
+            </Link>
+          );
+        })}
+
         <Link className={styles.wordmark} href="/">
           Stephen Jablonski
         </Link>
-        <ul className={styles.group}>
-          {rightLinks.map((link) => (
-            <li key={link.href}>
-              <Link className={styles.link} href={link.href}>
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+
+        <button
+          type="button"
+          className={styles.hamburger}
+          aria-expanded={mobileOpen}
+          aria-controls={mobileMenuId}
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          onClick={() => setMobileOpen((open) => !open)}
+        >
+          <span className={styles.hamburgerLine} aria-hidden />
+          <span className={styles.hamburgerLine} aria-hidden />
+        </button>
+
+        {mobileOpen ? (
+          <div id={mobileMenuId} className={styles.mobilePanel}>
+            <ul className={styles.mobileList}>
+              {navLinks.map((link) => {
+                const incoming = isNavCurrent(selectedPath, link.href);
+                const outgoing = drawing && isNavCurrent(pathname, link.href);
+                return (
+                  <li key={link.href}>
+                    <Link
+                      className={navLinkClass(
+                        "",
+                        incoming,
+                        outgoing,
+                        drawing,
+                      )}
+                      href={link.href}
+                      aria-current={
+                        isNavCurrent(pathname, link.href) ? "page" : undefined
+                      }
+                      onClick={() => setMobileOpen(false)}
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        ) : null}
       </nav>
     </header>
   );

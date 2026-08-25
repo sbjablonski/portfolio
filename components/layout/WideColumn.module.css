@@ -5,3 +5,12 @@
   padding-inline: var(--grid-padding-x);
   box-sizing: border-box;
 }
+
+/* Tablet portrait — 8-col grid cols 2–7 (brand grids + other wide panels) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .column {
+    width: var(--site-grid-tablet-content-width);
+    max-width: none;
+    padding-inline: 0;
+  }
+}

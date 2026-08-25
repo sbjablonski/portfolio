@@ -22,3 +22,19 @@
   margin: 0;
   font-weight: var(--font-weight-light);
 }
+
+.bare {
+  border-bottom: none;
+  padding-bottom: 0;
+  justify-content: flex-start;
+  gap: var(--spacing-overlay-meta);
+  line-height: var(--line-height-overlay-meta);
+}
+
+.bare .pair {
+  gap: var(--spacing-overlay-meta-pair);
+}
+
+.bare.horizontal {
+  gap: var(--spacing-tile-gap);
+}

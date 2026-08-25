@@ -52,7 +52,7 @@ export type WireSvgCellHoversConfig = {
   scaleOuterWrapper?: boolean;
   /** Cells that replay frame pop-in only — skip additive CSS hover scale. */
   skipHoverScaleFrameIds?: readonly string[];
-  /** Corner radius (px) for cell clip rects — 9-up brand grids. */
+  /** Corner radius for cell clip rects (SVG user / pre-scale cell units). */
   cellClipRadius?: number;
 };
 
@@ -587,7 +587,7 @@ function ensureCellClip(
   }
 
   const clipEl = defs.querySelector(`#${CSS.escape(clipId)}`);
-  if (clipEl && config.cellClipRadius) {
+  if (clipEl && config.cellClipRadius != null) {
     const rect = clipEl.querySelector("rect");
     if (rect instanceof SVGRectElement) {
       rect.setAttribute("rx", String(config.cellClipRadius));
@@ -698,21 +698,22 @@ export function wireSvgCellHovers(
   const useHitTarget = config.useStableHitTarget ?? false;
   const hitLayer = config.hitLayerFrameId ? ensureHitLayer(root, config) : null;
   const svgRoot = root.querySelector("svg") ?? root;
+  const cellClipRadius = config.cellClipRadius;
 
   for (const frameId of config.cellFrameIds) {
     const frame = root.querySelector(`#${CSS.escape(config.scopedIdPrefix + frameId)}`);
     if (!(frame instanceof SVGGraphicsElement)) continue;
 
-    const cell = ensureScaleCell(frame, frameId, config);
-    if (!(cell instanceof SVGGraphicsElement)) continue;
-
+    // Round clips before hover scale wiring — survives even if scale wrap fails.
     if (shouldClipFrame(frameId, config)) {
       ensureCellClip(frame, root, frameId, config);
     }
-
-    if (config.cellClipRadius) {
-      applyCellClipRadius(frame, root, config.cellClipRadius);
+    if (cellClipRadius != null) {
+      applyCellClipRadius(frame, root, cellClipRadius);
     }
+
+    const cell = ensureScaleCell(frame, frameId, config);
+    if (!(cell instanceof SVGGraphicsElement)) continue;
 
     const center = resolveScaleCenter(frameId, cell, config);
 

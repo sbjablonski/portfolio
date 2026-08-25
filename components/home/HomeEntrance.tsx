@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { motion, useReducedMotion } from "motion/react";
 import styles from "./HomeEntrance.module.css";
 
@@ -10,18 +10,31 @@ export const HOME_ENTRANCE_STEP_GAP_MS = 140;
 
 type EntrancePhase = "pending" | "heroes" | "ready";
 
+function isRouteEnter() {
+  const phase = document.documentElement.dataset.pageTransition;
+  return phase === "pending-in" || phase === "in";
+}
+
 /**
  * Landing entrance: hero stack fades in on load, then signals the full nav
  * (nameplate + links) via `data-home-entrance` on `<html>`.
+ * Client navigations onto `/` skip this — the page shell already plays,
+ * and the nav stays put (copy color only).
  */
 export function HomeEntrance({ children }: { children: React.ReactNode }) {
   const reducedMotion = useReducedMotion();
-  // Always start pending so SSR + hydration match; effect advances the phase.
+  // Always start pending so SSR + hydration match; layout effect may skip.
   const [phase, setPhase] = useState<EntrancePhase>("pending");
 
-  useEffect(() => {
-    if (reducedMotion) {
+  useLayoutEffect(() => {
+    if (reducedMotion || isRouteEnter()) {
       setPhase("ready");
+      document.documentElement.dataset.homeEntrance = "ready";
+    }
+  }, [reducedMotion]);
+
+  useEffect(() => {
+    if (reducedMotion || isRouteEnter()) {
       document.documentElement.dataset.homeEntrance = "ready";
       return () => {
         delete document.documentElement.dataset.homeEntrance;

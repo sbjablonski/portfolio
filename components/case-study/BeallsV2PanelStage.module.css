@@ -1,0 +1,39 @@
+/*
+ * 9-up / KOP slot — cols 3–10 on the viewport grid (frame mode ≥1025px).
+ * Brand grids override aspect-ratio to their tight viewBox and use meet so
+ * the right column is not slice-cropped. Other panels keep the Figma band.
+ */
+.panelStage {
+  position: absolute;
+  top: 50%;
+  left: var(--site-grid-content-start);
+  width: var(--site-grid-content-width);
+  transform: translateY(-50%);
+  aspect-ratio: var(--frame-kop-grid-aspect, 874 / 478);
+  height: auto;
+  overflow: hidden;
+}
+
+.artboard874 {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.artboard874 svg,
+.artboard874 img,
+.panelStage svg,
+.panelStage img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.artboard874 img,
+.panelStage img {
+  object-fit: cover;
+  object-position: center;
+}

@@ -1,0 +1,83 @@
+.page {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 100dvh;
+  margin-top: calc(-1 * var(--size-nav-height));
+  overflow: hidden;
+  background: var(--color-background);
+}
+
+.page[data-hero-active] {
+  background: #aa182c;
+}
+
+.page[data-surface="brand-arch"] {
+  background: #ffffff;
+}
+
+.page[data-surface="social"] {
+  background: #f28888;
+}
+
+.page[data-surface="florida-social"] {
+  background: #1296d3;
+}
+
+.page[data-surface="hc-social"] {
+  background: #78bd43;
+}
+
+.page[data-surface="hc-digital"] {
+  background: #2f6f25;
+}
+
+.page[data-surface="posters"] {
+  background: #faf6e9;
+}
+
+.page[data-surface="florida-posters"] {
+  background: #005175;
+}
+
+.page[data-surface="email"] {
+  background: #ff9ef2;
+}
+
+.page[data-surface="florida-email"] {
+  background: #0ad8e5;
+}
+
+.page[data-surface="hc-email"] {
+  background: #1d2e10;
+}
+
+/* Full viewport stage. Bleed photos + surface colors fill this box. */
+.artboard {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.contentStage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+@media (min-width: 1025px) {
+  .contentStage {
+    position: absolute;
+    top: 0;
+    left: var(--site-grid-content-start);
+    width: var(--site-grid-content-width);
+    height: 100%;
+    overflow: visible;
+  }
+}
+
+.contentStage > :last-child {
+  height: 100%;
+}

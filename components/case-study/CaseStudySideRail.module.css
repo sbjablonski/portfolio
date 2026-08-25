@@ -1,0 +1,183 @@
+.rail {
+  position: absolute;
+  z-index: 2;
+  inset-block: 0;
+  left: var(--frame-rail-left, var(--grid-inset-content));
+  width: var(--frame-rail-width, var(--grid-rail-width));
+  color: var(--color-text-primary);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-case-study-rail-fade-out) var(--ease-out-expo);
+}
+
+.railFixed {
+  z-index: var(--z-index-overlay);
+}
+
+@media (min-width: 1025px) {
+  .railFixed {
+    left: var(--site-grid-rail-left);
+    width: var(--site-grid-rail-width);
+  }
+}
+
+.railVisible {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity var(--duration-case-study-rail-fade-in) var(--ease-out-expo);
+}
+
+/* Photo + carousel — dark fades out so rail type stays readable over imagery. */
+.railScrim::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  left: calc(-1 * var(--frame-rail-left, var(--grid-inset-content)));
+  width: calc(
+    var(--frame-rail-left, var(--grid-inset-content)) +
+      var(--frame-rail-width, var(--grid-rail-width)) +
+      var(--site-grid-col-width, var(--space-10))
+  );
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    var(--color-background) 0%,
+    rgb(from var(--color-background) r g b / 0) 100%
+  );
+}
+
+.railScrim .meta,
+.railScrim .sections {
+  z-index: 1;
+}
+
+.meta {
+  position: absolute;
+  top: calc(var(--frame-rail-top-progress) * 100%);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-tile-gap);
+}
+
+.metaRow {
+  display: flex;
+  gap: calc(var(--spacing-tile-gap) / 2);
+  font-size: var(--type-size-xs);
+  /* 16 leading + tile gap → 32px step with meta/nav. */
+  line-height: var(--space-2);
+  white-space: nowrap;
+}
+
+.metaLabel {
+  font-weight: var(--font-weight-medium);
+}
+
+.metaValue {
+  font-weight: var(--font-weight-light);
+}
+
+.sections {
+  position: absolute;
+  top: calc(var(--frame-crumbs-progress) * 100%);
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  /* Gap lives on .navLink so nested expand wrappers don't double it. */
+  gap: 0;
+}
+
+.sectionBlock,
+.groupBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.navLink {
+  font: inherit;
+  font-size: var(--type-size-xs);
+  line-height: var(--space-2);
+  margin-block-end: var(--spacing-tile-gap);
+  text-align: left;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  font-weight: var(--font-weight-light);
+}
+
+.navLinkLevel1 {
+  padding-inline-start: var(--space-2);
+  font-weight: var(--font-weight-regular);
+}
+
+.navLinkLevel2 {
+  padding-inline-start: var(--space-4);
+  font-weight: var(--font-weight-regular);
+}
+
+.navLinkActive {
+  font-weight: var(--font-weight-bold);
+}
+
+.navLinkBeatActive {
+  font-weight: var(--font-weight-bold);
+}
+
+.navLink:hover {
+  color: var(--color-link-hover);
+}
+
+/* Height fade — Figma nested breadcrumbs (777:18972). */
+.subNavReveal {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--duration-case-study-rail-expand) var(--ease-out-expo),
+    opacity var(--duration-case-study-rail-expand) var(--ease-out-expo);
+}
+
+.subNavReveal:not(.subNavRevealOpen) {
+  pointer-events: none;
+}
+
+.subNavRevealOpen {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.subNavInner {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+  min-height: 0;
+}
+
+.railOnLight {
+  color: var(--color-background);
+}
+
+.railOnLight .navLink:hover {
+  color: var(--color-background);
+  opacity: 0.7;
+}
+
+@media (max-width: 1024px) {
+  .rail {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail,
+  .subNavReveal {
+    transition: none;
+  }
+}

@@ -14,6 +14,7 @@ export function wireHomeCentricBrandGridCellHovers(root: HTMLElement, signal: Ab
     cellFrameIds: HOME_CENTRIC_BRAND_GRID_CELL_FRAME_IDS,
     unclippedFrameIds: HOME_CENTRIC_BRAND_GRID_UNCLIPPED_FRAME_IDS,
     cellClipSize: HOME_CENTRIC_BRAND_GRID_CELL_SIZE,
+    clipAllCells: true,
     cellClipRadius: PANEL_CORNER_RADIUS_PX,
   });
 }

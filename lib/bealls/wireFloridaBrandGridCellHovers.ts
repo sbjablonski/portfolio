@@ -14,6 +14,7 @@ export function wireFloridaBrandGridCellHovers(root: HTMLElement, signal: AbortS
     cellFrameIds: FLORIDA_BRAND_GRID_CELL_FRAME_IDS,
     unclippedFrameIds: FLORIDA_BRAND_GRID_UNCLIPPED_FRAME_IDS,
     cellClipSize: FLORIDA_BRAND_GRID_CELL_SIZE,
+    clipAllCells: true,
     cellClipRadius: PANEL_CORNER_RADIUS_PX,
   });
 }

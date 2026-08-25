@@ -1,5 +1,17 @@
 import styles from "./ReadingColumn.module.css";
 
-export function ReadingColumn({ children }: { children: React.ReactNode }) {
-  return <div className={styles.column}>{children}</div>;
+export function ReadingColumn({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  return (
+    <div
+      className={className ? `${styles.column} ${className}` : styles.column}
+    >
+      {children}
+    </div>
+  );
 }

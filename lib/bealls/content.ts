@@ -38,7 +38,6 @@ export const beallsAssets = {
   homeCentric: {
     carousel: {
       viewportHeight: 428,
-      tileGap: 24,
       slides: [
         {
           src: "/work/bealls/carousel/home-centric-2.jpg",

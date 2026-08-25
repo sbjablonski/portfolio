@@ -6,6 +6,7 @@ import { useReducedMotion } from "motion/react";
 import { WideColumn } from "@/components/layout/WideColumn";
 import { Reveal } from "@/components/motion/Reveal";
 import {
+  FLORIDA_BRAND_GRID_CELL_SIZE,
   FLORIDA_BRAND_GRID_CENTER_IO,
   FLORIDA_BRAND_GRID_PANEL,
   FLORIDA_BRAND_GRID_PRELOAD_IO,
@@ -19,6 +20,10 @@ import {
   type SvgPlaybackClassNames,
 } from "@/lib/motion/scrollSvgPlayback";
 import { scopeSvgIds } from "@/lib/motion/scopeSvgIds";
+import {
+  applySvgClipCornerRadius,
+  PANEL_CORNER_RADIUS_PX,
+} from "@/lib/motion/panelRadius";
 import { primeSvgPanel, waitForSvgAnimations } from "@/lib/motion/primeSvgPanel";
 import styles from "./FloridaBrandGrid.module.css";
 
@@ -125,7 +130,11 @@ function collectAnimations(root: HTMLElement) {
 }
 
 function sanitizeSvgMarkup(markup: string) {
-  return scopeSvgIds(markup.replace(/\binfinite\b/g, "1"), "florida-brand-grid");
+  return applySvgClipCornerRadius(
+    scopeSvgIds(markup.replace(/\binfinite\b/g, "1"), "florida-brand-grid"),
+    PANEL_CORNER_RADIUS_PX,
+    FLORIDA_BRAND_GRID_CELL_SIZE,
+  );
 }
 
 async function fetchSvgText(src: string) {

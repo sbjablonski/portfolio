@@ -12,9 +12,15 @@
   will-change: opacity;
 }
 
+:global(html[data-page-transition]) .nav {
+  transition:
+    opacity var(--duration-nav-shy) var(--ease-nav-shy),
+    background-color var(--duration-page-transition) var(--ease-page-transition),
+    color var(--duration-page-transition) var(--ease-page-transition);
+}
+
 .navOverlay {
   background: transparent;
-  /* Cream hero — dark charcoal text via the site background token */
   color: var(--color-background);
 }
 
@@ -24,37 +30,42 @@
   opacity: 0.7;
 }
 
+/* Figma Navigation Variant Light — light text over dark full-bleed surfaces. */
+.navOverlayLight {
+  background: transparent;
+  color: var(--color-text-primary);
+}
+
+.navOverlayLight a:hover,
+.navOverlayLight button:hover {
+  color: var(--color-text-primary);
+  opacity: 0.7;
+}
+
 .navHidden {
   opacity: 0;
   pointer-events: none;
 }
 
-.inner {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--spacing-section-gap);
-  max-width: var(--grid-width-full);
-  margin-inline: auto;
-  padding: var(--spacing-section-padding-y) var(--grid-padding-x);
+/* End frame (789:513) — Figma Navigation is hidden */
+:global(html:has([data-bealls-active-frame="end"])) .nav {
+  opacity: 0;
+  pointer-events: none;
 }
 
-.group {
-  display: flex;
-  gap: var(--spacing-section-gap);
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  opacity: 1;
-  transition: opacity 0.42s var(--ease-nav-shy);
+.inner {
+  position: relative;
+  width: 100%;
+  min-height: var(--size-nav-height);
 }
 
 .link {
+  position: absolute;
   font-size: var(--type-size-xs);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--letter-spacing-caps);
   text-transform: uppercase;
-  line-height: 36px;
+  line-height: var(--size-nav-link-leading);
   white-space: nowrap;
   color: inherit;
   background: none;
@@ -64,67 +75,148 @@
   font-family: inherit;
 }
 
-.caseStudies {
-  position: relative;
+.linkHome {
+  left: var(--site-grid-nav-home-center);
+  top: 34px;
+  transform: translateX(-50%);
 }
 
-.submenu {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  list-style: none;
-  margin: 0;
-  padding: 0;
+.linkCaseStudies {
+  left: var(--site-grid-nav-case-studies-center);
+  top: 34px;
+  transform: translateX(-50%);
 }
 
-.submenuLink {
-  display: flex;
-  gap: 0.25em;
-  font-size: var(--type-size-xs);
-  letter-spacing: var(--letter-spacing-caps);
-  text-transform: uppercase;
-  line-height: 36px;
-  white-space: nowrap;
-  color: inherit;
+.linkArchive {
+  left: var(--site-grid-nav-archive-center);
+  top: 34px;
+  transform: translateX(-50%);
 }
 
-.submenuIndex {
+.linkAbout {
+  left: var(--site-grid-nav-about-center);
+  top: 34px;
+  transform: translateX(-50%);
+}
+
+.linkCurrent {
   font-weight: var(--font-weight-bold);
 }
 
-.submenuLabel {
-  font-weight: var(--font-weight-medium);
+.linkCurrent::after,
+.linkCurrentOut::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0.5px;
+  background: currentColor;
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .linkCurrentDraw::after {
+    transform-origin: left center;
+    animation: nav-underline-draw-in var(--duration-nav-underline)
+      var(--ease-out-expo) both;
+  }
+
+  .linkCurrentOut::after {
+    transform-origin: right center;
+    animation: nav-underline-draw-out var(--duration-nav-underline)
+      var(--ease-out-expo) both;
+  }
+}
+
+@keyframes nav-underline-draw-in {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes nav-underline-draw-out {
+  from {
+    transform: scaleX(1);
+  }
+
+  to {
+    transform: scaleX(0);
+  }
 }
 
 .wordmark {
+  position: absolute;
+  left: var(--site-grid-nav-wordmark-center);
+  top: 22px;
   font-family: var(--font-family-condensed);
   font-size: var(--type-size-lg);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--letter-spacing-condensed);
   text-transform: uppercase;
   line-height: 36px;
+  text-align: center;
   white-space: nowrap;
+  transform: translateX(-50%);
   opacity: 1;
   transition: opacity 0.42s var(--ease-nav-shy);
 }
 
-/*
- * Home entrance rhythm: heroes → full nav (nameplate + links together).
- * Header stays present; wordmark / link groups fade as one.
- */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-1);
+  width: 22px;
+  height: 36px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  opacity: 1;
+  transition: opacity 0.42s var(--ease-nav-shy);
+}
+
+.hamburgerLine {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+}
+
+.mobilePanel {
+  display: none;
+}
+
+.mobileList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
 :global(html[data-home-entrance="pending"]) .wordmark,
-:global(html[data-home-entrance="pending"]) .group,
+:global(html[data-home-entrance="pending"]) .link,
+:global(html[data-home-entrance="pending"]) .hamburger,
 :global(html[data-home-entrance="heroes"]) .wordmark,
-:global(html[data-home-entrance="heroes"]) .group {
+:global(html[data-home-entrance="heroes"]) .link,
+:global(html[data-home-entrance="heroes"]) .hamburger {
   opacity: 0;
   pointer-events: none;
 }
 
 :global(html[data-home-entrance="ready"]) .wordmark,
-:global(html[data-home-entrance="ready"]) .group {
+:global(html[data-home-entrance="ready"]) .link,
+:global(html[data-home-entrance="ready"]) .hamburger,
+:global(html[data-page-transition]) .wordmark,
+:global(html[data-page-transition]) .link,
+:global(html[data-page-transition]) .hamburger {
   opacity: 1;
   pointer-events: auto;
 }
@@ -132,30 +224,92 @@
 @media (prefers-reduced-motion: reduce) {
   .nav,
   .wordmark,
-  .group {
+  .link,
+  .hamburger {
     transition: none;
   }
 
   :global(html[data-home-entrance]) .wordmark,
-  :global(html[data-home-entrance]) .group {
+  :global(html[data-home-entrance]) .link,
+  :global(html[data-home-entrance]) .hamburger {
     opacity: 1;
     pointer-events: auto;
   }
 }
 
 @media (max-width: 768px) {
-  .inner,
-  .group {
-    gap: var(--spacing-tile-gap);
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-section-padding-y) var(--grid-padding-x);
   }
 
-  .inner {
-    flex-wrap: wrap;
+  .link,
+  .wordmark {
+    position: static;
+    transform: none;
+    width: auto;
+    text-align: left;
+  }
+
+  .linkDesktop {
+    display: none;
   }
 
   .wordmark {
-    order: -1;
-    width: 100%;
-    text-align: center;
+    order: 0;
+  }
+
+  .hamburger {
+    display: flex;
+    order: 1;
+    margin-left: auto;
+  }
+
+  .mobilePanel {
+    display: block;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 1;
+    padding: 0 var(--grid-padding-x) var(--spacing-section-padding-y);
+    background: var(--color-background);
+    color: var(--color-text-primary);
+  }
+
+  .navOverlay.navMobileOpen {
+    background: var(--color-background);
+    color: var(--color-text-primary);
+  }
+
+  .navOverlay.navMobileOpen a:hover,
+  .navOverlay.navMobileOpen button:hover {
+    color: var(--color-text-primary);
+    opacity: 0.7;
+  }
+
+  .navOverlayLight.navMobileOpen {
+    background: var(--color-background);
+    color: var(--color-text-primary);
+  }
+
+  .navOverlayLight.navMobileOpen a:hover,
+  .navOverlayLight.navMobileOpen button:hover {
+    color: var(--color-text-primary);
+    opacity: 0.7;
+  }
+
+  .mobileList {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+@media (min-width: 769px) {
+  .linkDesktop {
+    display: inline;
   }
 }

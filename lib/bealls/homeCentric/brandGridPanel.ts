@@ -1,4 +1,4 @@
-/** Figma Home Centric brand grid — 1268×688 canvas (20px tile gaps, matches Florida grid). */
+/** Figma Home Centric brand grid — 1268×688 canvas (SVG cell gaps; CSS item gap is --spacing-tile-gap). */
 export const HOME_CENTRIC_BRAND_GRID_PANEL = {
   width: 1268,
   height: 688,

@@ -1,15 +1,25 @@
 "use client";
 
 import Image from "next/image";
-import { memo, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import {
+  memo,
+  startTransition,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type RefObject,
+} from "react";
 import { useReducedMotion } from "motion/react";
 import { WideColumn } from "@/components/layout/WideColumn";
 import { Reveal } from "@/components/motion/Reveal";
 import {
   BEALLS_BRAND_GRID_PANEL,
+  BRAND_GRID_CELL_SIZE,
   BRAND_GRID_CENTER_IO,
   BRAND_GRID_PRELOAD_IO,
 } from "@/lib/bealls/brandGridPanel";
+import { loadCachedSvg } from "@/lib/motion/loadCachedSvg";
 import { isPanelVerticallyCentered } from "@/lib/motion/panelCenter";
 import {
   holdSvgAtEnd,
@@ -18,6 +28,10 @@ import {
   type SvgPlaybackClassNames,
 } from "@/lib/motion/scrollSvgPlayback";
 import { scopeSvgIds } from "@/lib/motion/scopeSvgIds";
+import {
+  applySvgClipCornerRadius,
+  PANEL_CORNER_RADIUS_PX,
+} from "@/lib/motion/panelRadius";
 import { wireBrandGridCellHovers } from "@/lib/bealls/wireBrandGridCellHovers";
 import { primeSvgPanel, waitForSvgAnimations } from "@/lib/motion/primeSvgPanel";
 import styles from "./BeallsBrandGrid.module.css";
@@ -125,15 +139,11 @@ function collectAnimations(root: HTMLElement) {
 }
 
 function sanitizeSvgMarkup(markup: string) {
-  return scopeSvgIds(markup.replace(/\binfinite\b/g, "1"), "brand-grid");
-}
-
-async function fetchSvgText(src: string) {
-  const response = await fetch(src);
-  if (!response.ok) {
-    throw new Error(`Failed to load brand grid SVG: ${response.status}`);
-  }
-  return sanitizeSvgMarkup(await response.text());
+  return applySvgClipCornerRadius(
+    scopeSvgIds(markup.replace(/\binfinite\b/g, "1"), "brand-grid"),
+    PANEL_CORNER_RADIUS_PX,
+    BRAND_GRID_CELL_SIZE,
+  );
 }
 
 const BrandGridSvg = memo(function BrandGridSvg({
@@ -162,38 +172,29 @@ export function BeallsBrandGrid() {
   const holdTimerRef = useRef<number | undefined>(undefined);
   const hasResetOffscreenRef = useRef(false);
   const hasExitedCenterRef = useRef(false);
-  const wasCenteredRef = useRef(false);
   const svgReadyRef = useRef(false);
   const pendingPlayRef = useRef(false);
   const beginPlayRef = useRef<() => void>(() => {});
   const holdCommittedRef = useRef(false);
-  const fetchPromiseRef = useRef<Promise<string> | null>(null);
-  const preloadStartedRef = useRef(false);
   const [svgMarkup, setSvgMarkup] = useState<string | null>(null);
 
   useEffect(() => {
     const panel = panelRef.current;
-    if (!panel || reducedMotion || preloadStartedRef.current) return;
+    if (!panel || reducedMotion) return;
 
     let cancelled = false;
 
-    const startPreload = () => {
-      if (preloadStartedRef.current || fetchPromiseRef.current) return;
-      preloadStartedRef.current = true;
+    const applyMarkup = (markup: string) => {
+      if (cancelled) return;
+      startTransition(() => {
+        if (!cancelled) setSvgMarkup(markup);
+      });
+    };
 
-      fetchPromiseRef.current = fetchSvgText(BEALLS_BRAND_GRID_PANEL.svg)
-        .then((markup) => {
-          if (cancelled) return markup;
-          requestAnimationFrame(() => {
-            if (!cancelled) setSvgMarkup(markup);
-          });
-          return markup;
-        })
-        .catch(() => {
-          fetchPromiseRef.current = null;
-          preloadStartedRef.current = false;
-          throw new Error("Brand grid SVG preload failed");
-        });
+    const startPreload = () => {
+      loadCachedSvg(BEALLS_BRAND_GRID_PANEL.svg, sanitizeSvgMarkup)
+        .then(applyMarkup)
+        .catch(() => {});
     };
 
     const preloadObserver = new IntersectionObserver(
@@ -327,21 +328,21 @@ export function BeallsBrandGrid() {
       } else {
         hasExitedCenterRef.current = true;
       }
-
-      wasCenteredRef.current = centered;
     };
 
-    const centerObserver = new IntersectionObserver(
-      () => {
-        checkCenter();
-      },
-      BRAND_GRID_CENTER_IO,
-    );
-
+    let scrollRaf = 0;
     const onScroll = () => {
-      resetWhenOffscreen();
-      checkCenter();
+      if (scrollRaf) return;
+      scrollRaf = window.requestAnimationFrame(() => {
+        scrollRaf = 0;
+        resetWhenOffscreen();
+        checkCenter();
+      });
     };
+
+    const centerObserver = new IntersectionObserver(() => {
+      checkCenter();
+    }, BRAND_GRID_CENTER_IO);
 
     centerObserver.observe(panel);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -350,6 +351,7 @@ export function BeallsBrandGrid() {
     return () => {
       centerObserver.disconnect();
       window.removeEventListener("scroll", onScroll);
+      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
       if (holdTimerRef.current !== undefined) {
         window.clearTimeout(holdTimerRef.current);
         holdTimerRef.current = undefined;

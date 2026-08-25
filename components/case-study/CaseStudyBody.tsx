@@ -4,7 +4,7 @@ import { Reveal } from "@/components/motion/Reveal";
 
 export function CaseStudyBody({ children }: { children: React.ReactNode }) {
   return (
-    <ReadingColumn>
+    <ReadingColumn className={styles.root}>
       <Reveal>
         <p className={styles.body}>{children}</p>
       </Reveal>

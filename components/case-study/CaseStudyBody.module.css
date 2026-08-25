@@ -1,9 +1,26 @@
+.root {
+  /*
+   * Net spacing to neighbors is --spacing-copy-gap. Section flex gap already
+   * contributes --spacing-section-gap, so only the difference is applied here.
+   */
+  margin-block: calc(var(--spacing-copy-gap) - var(--spacing-section-gap));
+}
+
+/* Consecutive copy in a nested stack (no section gap between them). */
+:not([data-case-study-section]) > .root + .root {
+  margin-top: var(--spacing-copy-gap);
+}
+
+/* Consecutive copy as section flex children — avoid gap + dual margins. */
+:global([data-case-study-section]) > .root + .root {
+  margin-top: max(
+    0px,
+    calc(var(--spacing-copy-gap) - 2 * var(--spacing-section-gap))
+  );
+}
+
 .body {
   font-size: var(--type-size-base);
   font-weight: var(--font-weight-light);
   line-height: var(--line-height-base);
-}
-
-.body + .body {
-  margin-top: var(--spacing-section-gap);
 }

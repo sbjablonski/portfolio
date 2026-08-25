@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BeallsCaseStudy } from "@/components/case-study/BeallsCaseStudy";
+import { BeallsCaseStudyResponsive } from "@/components/case-study/BeallsCaseStudyResponsive";
 
 export const metadata: Metadata = {
   title: "Bealls",
@@ -8,5 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function BeallsPage() {
-  return <BeallsCaseStudy />;
+  return <BeallsCaseStudyResponsive />;
 }

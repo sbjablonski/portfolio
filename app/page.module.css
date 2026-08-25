@@ -2,5 +2,5 @@
   display: flex;
   flex-direction: column;
   /* Sit under sticky nav so the Brightspeed cream hero reads as the Figma overlay */
-  margin-top: calc(-1 * (2 * var(--spacing-section-padding-y) + 36px));
+  margin-top: calc(-1 * var(--size-nav-height));
 }

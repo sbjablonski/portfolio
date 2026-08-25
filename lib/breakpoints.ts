@@ -5,4 +5,6 @@
 export const breakpoints = {
   md: 768,
   lg: 1120,
+  /** Above Figma tablet (1024) — Bealls frame story mode. */
+  xl: 1025,
 } as const;

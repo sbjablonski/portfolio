@@ -1,0 +1,82 @@
+.stage {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+/* Cols 3–10 band — viewBox aspect (grid width × 704 panel height). */
+.panelStage {
+  composes: panelStage from "./BeallsV2PanelStage.module.css";
+  aspect-ratio: var(--poster-grid-aspect, 872.654 / 704);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--posters-bg, #faf6e9);
+  opacity: 0;
+  transition: opacity var(--duration-overlay-crossfade) var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.fillVisible {
+  opacity: 1;
+}
+
+.posters {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.posters:not(.isPrimed) {
+  opacity: 0;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .posters:not(.isPlaying) svg [id*="Poster_"],
+  .posters:not(.isPlaying) svg [id*="Mockup_Image_"] {
+    cursor: pointer;
+  }
+}
+
+.posters.isArmed svg [id] {
+  animation-play-state: paused !important;
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: both !important;
+}
+
+.posters.isHeld svg [id] {
+  animation-play-state: paused !important;
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: forwards !important;
+}
+
+.posters.isHeld svg [data-cell-replay] [id],
+.posters.isHeld svg [data-cell-replay][id] {
+  animation-play-state: running !important;
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: both !important;
+}
+
+.media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+
+  .posters svg * {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+  }
+}

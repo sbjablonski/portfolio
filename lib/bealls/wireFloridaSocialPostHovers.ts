@@ -5,7 +5,6 @@ import {
   FLORIDA_SOCIAL_POST_POSITIONS,
   FLORIDA_SOCIAL_POST_SCALE_ORIGIN,
   FLORIDA_SOCIAL_POST_SCALE_ORIGIN_PER_CELL,
-  FLORIDA_SOCIAL_POST_SHADOW_IDS,
   FLORIDA_SOCIAL_POST_SLOT_SIZE,
   FLORIDA_SOCIAL_SCOPED_ID_PREFIX,
 } from "@/lib/bealls/florida/socialPanel";
@@ -25,6 +24,5 @@ export function wireFloridaSocialPostHovers(root: HTMLElement, signal: AbortSign
     disableFramePointerEvents: true,
     skipFrameRootReplay: true,
     replaySeekMsPerCell: FLORIDA_SOCIAL_POST_CONTENT_REPLAY_SEEK_MS,
-    scaleExcludeIdsPerCell: FLORIDA_SOCIAL_POST_SHADOW_IDS,
   });
 }

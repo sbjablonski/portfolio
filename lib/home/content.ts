@@ -1,3 +1,5 @@
+import { archiveProjectHref } from "@/lib/archive/content";
+
 /** Landing page content — Figma Desktop - Landing (629:1498). */
 
 export const homeBio =
@@ -26,11 +28,13 @@ export const homeGridCards = [
     id: "corona",
     label: "Corona La Playa Vibes",
     image: "/home/grid/corona.png",
+    href: archiveProjectHref("corona"),
   },
   {
     id: "pizza-hut",
     label: "Pizza Hut",
     image: "/home/grid/pizza-hut.png",
+    href: archiveProjectHref("pizza-hut"),
   },
   {
     id: "air-force",

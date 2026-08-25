@@ -1,0 +1,106 @@
+.stage {
+  position: absolute;
+  inset: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+/*
+ * Cols 3–10 content band — emails are tall and intentionally clipped
+ * by the artboard window. Flush to the frame bottom like Figma 782:42926.
+ */
+.panelStage {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  height: min(
+    100%,
+    calc(
+      var(--site-grid-content-width) *
+        var(--email-panel-height-ratio, 0.796)
+    )
+  );
+  width: auto;
+  max-width: var(--site-grid-content-width);
+  aspect-ratio: var(--email-panel-aspect, 985.676 / 784);
+  overflow: hidden;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  background: var(--email-bg, #ff9ef2);
+  opacity: 0;
+  transition: opacity var(--duration-overlay-crossfade) var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.fillVisible {
+  opacity: 1;
+}
+
+.email {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.email svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
+.email:not(.isPrimed) {
+  opacity: 0;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .email:not(.isPlaying) svg [id*="E-mail_"],
+  .email:not(.isPlaying) svg [id*="BF_Email_"],
+  .email:not(.isPlaying) svg [id*="HomeCentric_E-mail"] {
+    cursor: pointer;
+  }
+}
+
+.email.isArmed svg [id] {
+  animation-play-state: paused !important;
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: both !important;
+}
+
+.email.isHeld svg [id] {
+  animation-play-state: paused !important;
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: forwards !important;
+}
+
+.email.isHeld svg [data-cell-replay] [id],
+.email.isHeld svg [data-cell-replay][id] {
+  animation-play-state: running !important;
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: both !important;
+}
+
+.media {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    transition: none;
+  }
+
+  .email svg * {
+    animation-duration: 1ms !important;
+    animation-delay: 0s !important;
+  }
+}

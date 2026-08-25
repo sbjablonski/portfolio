@@ -12,6 +12,7 @@
  * documented here:
  *   --bp-md: 768px   (grids collapse)
  *   --bp-lg: 1120px  (full desktop layout)
+ *   --bp-xl: 1025px  (Bealls frame story — above tablet)
  */
 
 :root {
@@ -21,17 +22,91 @@
   --color-link-hover: #faf6e9;
   --color-rule: #a3a3a3; /* Figma landing footer hairline (629:1641) */
 
-  /* Collection: Spacing */
-  --spacing-section-gap: 80px;
-  --spacing-section-padding-y: 24px;
-  --spacing-tile-gap: 20px;
-  --grid-padding-x: 80px;
+  /* 8px spacing scale */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-7: 56px;
+  --space-8: 64px;
+  --space-9: 72px;
+  --space-10: 80px;
+  --space-11: 88px;
+  --space-12: 96px;
+
+  /* Collection: Spacing (semantic aliases on 8px scale) */
+  --spacing-section-gap: var(--space-10);
+  --spacing-section-padding-y: var(--space-3);
+  /* Item gap — Archive tiles, carousels, meta clusters (12–16px fluid) */
+  --spacing-tile-gap: clamp(0.75rem, 0.38vw + 0.66rem, 1rem);
+  /* Body copy — matches section gap on desktop; tightened stacks override below */
+  --spacing-copy-gap: var(--spacing-section-gap);
+  --grid-padding-x: var(--space-10);
+  --grid-inset-content: 60px; /* Figma hero layout guide — exact, not 8px snap */
+  --grid-rail-width: 213px;
+  --size-bealls-hero-height: 700px;
+  --spacing-bealls-hero-gap: 4px; /* Figma hero frame — exact, not 8px snap */
+  --size-nav-height: var(--space-10);
+  --size-nav-link-leading: 12px; /* Figma nav caps — not on 8px scale */
+  --size-nav-wordmark-leading: var(--space-5); /* 40px; Figma wordmark band uses 36px — see nav module */
+  --size-footer-height: 300px; /* Figma footer frame */
+  /* Bealls frame mode — 12-column viewport grid (Figma 1864 reference) */
+  --site-grid-columns: 12;
+  --site-grid-col-width: calc(100vw / var(--site-grid-columns));
+  --site-grid-content-start: calc(2 * var(--site-grid-col-width));
+  --site-grid-content-width: calc(8 * var(--site-grid-col-width));
+  /* Cols 4–9 — social eight-up + carousel center slide */
+  --site-grid-social-start: calc(3 * var(--site-grid-col-width));
+  --site-grid-social-width: calc(6 * var(--site-grid-col-width));
+  /* Figma 754 layout guide (overlay / scroll-scale reference) */
+  --site-grid-layout-guide-width: calc(
+    var(--grid-width-layout-guide) / var(--grid-width-full) * 100vw
+  );
+  --site-grid-layout-guide-start: calc(
+    (100vw - var(--site-grid-layout-guide-width)) / 2
+  );
+  /* Rail — mid col 1 through end of col 2 (1.5 tracks wide). */
+  --site-grid-rail-left: calc(0.5 * var(--site-grid-col-width));
+  --site-grid-rail-width: calc(1.5 * var(--site-grid-col-width));
+  /* Copy blocks — viewport cols 6–7 */
+  --site-grid-copy-start: calc(5 * var(--site-grid-col-width));
+  --site-grid-copy-width: calc(2 * var(--site-grid-col-width));
+  --site-grid-copy-start-in-content: calc(3 * var(--site-grid-col-width));
+  /* Nav — centered in viewport cols 4, 5, 6–7, 8, 9 (12-col desktop) */
+  --site-grid-nav-home-center: calc(3.5 * var(--site-grid-col-width));
+  --site-grid-nav-case-studies-center: calc(4.5 * var(--site-grid-col-width));
+  --site-grid-nav-wordmark-start: calc(5 * var(--site-grid-col-width));
+  --site-grid-nav-wordmark-width: calc(2 * var(--site-grid-col-width));
+  --site-grid-nav-wordmark-center: calc(6 * var(--site-grid-col-width));
+  --site-grid-nav-archive-center: calc(7.5 * var(--site-grid-col-width));
+  --site-grid-nav-about-center: calc(8.5 * var(--site-grid-col-width));
+  --site-grid-nav-padding-x: calc(392 / 1864 * 100vw);
+
   --grid-width-full: 1440px;
   --grid-width-wide: 1280px;
+  --grid-width-content: 1320px; /* 1440 − 2×60 content inset */
+  --grid-copy-width: 434px; /* Figma Bealls Copy column at 1440 canvas */
+  --grid-copy-offset: 505px;
+  --frame-rail-width: 213px;
+  --frame-rail-top: 160px;
+  --frame-crumbs-top: 384px;
+  --frame-carousel-top: 160px;
+  --frame-copy-bottom: 624px;
+  --spacing-nav-cluster-gap: var(--space-9); /* ~72px; Figma nav cluster gap ~74px */
   --grid-width-panel: 1268px; /* Figma showcase panel frame width at 1440 canvas */
-  --radius-panel: 4px; /* Figma showcase panel + grid cell corner radius */
+  --radius-panel: 4px; /* Figma showcase panel + 9-up cell corner radius */
   --grid-width-layout-guide: 754px; /* Figma layout guide width at 1440 canvas */
   --grid-width-narrow: 494px;
+  --grid-width-overlay-frame: 878px; /* Figma overlay layout example (738:2946) */
+  --spacing-overlay-stack: var(--spacing-tile-gap); /* meta → frame */
+  --spacing-overlay-caption: var(--spacing-tile-gap); /* frame → caption */
+  --spacing-overlay-peek: var(--spacing-tile-gap); /* main ↔ peek slides */
+  --opacity-overlay-peek: 0.5; /* off-frame prev/next slides */
+  --spacing-overlay-meta: var(--spacing-tile-gap);
+  --spacing-overlay-meta-pair: calc(var(--spacing-tile-gap) / 2);
+  --line-height-overlay-meta: var(--space-3);
 
   /* Collection: Typography */
   --type-size-xs: 10px;
@@ -59,11 +134,17 @@
   --letter-spacing-caps: 0.02em; /* 0.2px on 10px caps labels (nav, meta) */
   --letter-spacing-condensed: -0.01em; /* -0.2px on 20px condensed wordmark */
   --grid-width-thesis: 752px; /* thesis + meta row block; propose as grid/width-thesis in Figma */
-  --spacing-description-meta: 32px; /* description paragraph to meta row in Case Study Description */
+  --spacing-description-meta: var(--space-4);
   --carousel-slide-width: 752px; /* Figma carousel frame width at 1440 canvas */
+  --z-index-overlay: 90; /* Below nav so Archive lightbox keeps the bar usable */
+  --duration-overlay-crossfade: 0.5s; /* Archive story overlay image/caption fade */
+  --duration-case-study-rail-fade-out: 0.75s; /* Side rail hide — slower than frame crossfade */
+  --duration-case-study-rail-fade-in: 0.75s; /* Side rail reveal — slower than frame crossfade */
+  --duration-case-study-rail-expand: 0.4s; /* Nested beats open/close */
   --z-index-nav: 100;
   --duration-nav-shy: 0.3s;
   --ease-nav-shy: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --duration-nav-underline: 0.4s;
   --duration-grid-cell-hover: 0.5s;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-grid-cell-hover: var(--ease-out-expo);
@@ -74,13 +155,47 @@
   --ease-page-transition: var(--ease-out-expo);
   --color-page-transition-plate: var(--color-background);
   --scale-page-exit: 0.9;
+  /* Intro stacks over hero: starts larger, scales down to rest */
+  --scale-frame-stack-enter: 1.08;
   --radius-page-exit: 1rem;
   --radius-page-enter: 1.5rem;
 }
 
+@media (max-width: 1024px) {
+  :root {
+    /* Stack rhythm on tablet / phone — two tile gaps between blocks */
+    --spacing-section-gap: calc(var(--spacing-tile-gap) * 2);
+    /* Body copy — four tile gaps above / below paragraphs */
+    --spacing-copy-gap: calc(var(--spacing-tile-gap) * 4);
+  }
+}
+
 @media (max-width: 768px) {
   :root {
-    --grid-padding-x: 24px;
-    --spacing-section-gap: 56px;
+    --grid-padding-x: var(--space-3);
+    --grid-inset-content: var(--space-3);
+  }
+}
+
+/* Tablet portrait — 8-col grid; nav + overlay content span cols 2–7 (mirrors desktop 4–9). */
+@media (min-width: 769px) and (max-width: 1024px) {
+  :root {
+    --site-grid-tablet-col-width: calc(100vw / 8);
+    --site-grid-tablet-content-start: var(--site-grid-tablet-col-width);
+    --site-grid-tablet-content-width: calc(
+      6 * var(--site-grid-tablet-col-width)
+    );
+    /* Case-study body copy — cols 3–6 */
+    --site-grid-tablet-copy-start: calc(2 * var(--site-grid-tablet-col-width));
+    --site-grid-tablet-copy-width: calc(4 * var(--site-grid-tablet-col-width));
+    --site-grid-nav-home-center: calc(1.5 * var(--site-grid-tablet-col-width));
+    --site-grid-nav-case-studies-center: calc(
+      2.5 * var(--site-grid-tablet-col-width)
+    );
+    --site-grid-nav-wordmark-start: calc(3 * var(--site-grid-tablet-col-width));
+    --site-grid-nav-wordmark-width: calc(2 * var(--site-grid-tablet-col-width));
+    --site-grid-nav-wordmark-center: calc(4 * var(--site-grid-tablet-col-width));
+    --site-grid-nav-archive-center: calc(5.5 * var(--site-grid-tablet-col-width));
+    --site-grid-nav-about-center: calc(6.5 * var(--site-grid-tablet-col-width));
   }
 }

@@ -1,0 +1,124 @@
+.root {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  container-type: size;
+  --marquee-duration: 4s;
+  --marquee-ease: cubic-bezier(0.87, 0, 0.13, 1);
+}
+
+.poster {
+  display: none;
+  object-fit: cover;
+}
+
+.marquee {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.strip {
+  position: absolute;
+  display: flex;
+  animation: var(--marquee-duration) var(--marquee-ease) infinite;
+  animation-play-state: paused;
+}
+
+.stripLeft {
+  animation-name: marquee-left;
+}
+
+.stripRight {
+  animation-name: marquee-right;
+}
+
+.stripUp {
+  inset: 0;
+  display: block;
+  animation-name: marquee-up;
+}
+
+.box {
+  flex: 0 0 auto;
+  width: calc(151.087 / 624 * 100cqw);
+  height: calc(253.366 / 387.4 * 100cqh);
+  max-width: none;
+  object-fit: cover;
+}
+
+.bag {
+  position: absolute;
+  left: calc(16.68 / 409.04 * 100cqw);
+  width: calc(376.651 / 409.04 * 100cqw);
+  max-width: none;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+/* Figma Divvy (713:6762): three offset rows, 15.4px gutters. */
+.divvyMid {
+  top: calc(64.71 / 387.4 * 100cqh);
+  left: calc(-59.75 / 624 * 100cqw);
+  gap: calc(15.413 / 624 * 100cqw);
+}
+
+.divvyTop {
+  top: calc(-203.13 / 387.4 * 100cqh);
+  left: calc(-975.49 / 624 * 100cqw);
+  gap: calc(15.413 / 624 * 100cqw);
+}
+
+.divvyBottom {
+  top: calc(333.76 / 387.4 * 100cqh);
+  left: calc(-975.49 / 624 * 100cqw);
+  gap: calc(15.413 / 624 * 100cqw);
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-832.489 / 624 * 100cqw));
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(832.489 / 624 * 100cqw));
+  }
+}
+
+@keyframes marquee-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-533.384 / 253.946 * 100cqh));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .root:hover .strip,
+  .root:focus-visible .strip {
+    animation-play-state: running;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster {
+    display: block;
+  }
+
+  .marquee {
+    display: none;
+  }
+}

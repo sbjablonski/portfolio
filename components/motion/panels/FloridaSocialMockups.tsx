@@ -1,17 +1,26 @@
 "use client";
 
-import { memo, useEffect, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import {
+  memo,
+  startTransition,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type RefObject,
+} from "react";
 import { WideColumn } from "@/components/layout/WideColumn";
 import { Reveal } from "@/components/motion/Reveal";
 import {
   FLORIDA_SOCIAL_MOCKUPS_CENTER_IO,
+  FLORIDA_SOCIAL_MOCKUPS_PRELOAD_IO,
   FLORIDA_SOCIAL_PANEL,
 } from "@/lib/bealls/florida/socialPanel";
 import { wireFloridaSocialPostHovers } from "@/lib/bealls/wireFloridaSocialPostHovers";
+import { loadCachedSvg } from "@/lib/motion/loadCachedSvg";
 import { isPanelVerticallyCentered } from "@/lib/motion/panelCenter";
 import {
   holdSvgAtEnd,
-  pauseSvgAtFrameZero,
   playSvgFromArmed,
   rearmFromHold,
   type SvgPlaybackClassNames,
@@ -115,15 +124,7 @@ function warmupSvgStyles(root: HTMLElement) {
 }
 
 function collectAnimations(root: HTMLElement) {
-  const anims: Animation[] = [];
-  forEachDescendant(root, (el) => {
-    anims.push(...el.getAnimations());
-  });
-  return anims;
-}
-
-function pauseSvgAtFrameZeroLocal(root: HTMLElement) {
-  pauseSvgAtFrameZero(root, PLAYBACK_CLASSES);
+  return root.getAnimations({ subtree: true });
 }
 
 function playSvgFromArmedLocal(root: HTMLElement) {
@@ -136,14 +137,6 @@ function sanitizeSvgMarkup(markup: string) {
     .replace(/svg\s*\{\s*overflow:\s*visible\s*;?\s*\}/gi, "svg { overflow: hidden; }")
     .replace(/<svg /, '<svg overflow="hidden" ');
   return scopeSvgIds(patched, "florida-social-mockups");
-}
-
-async function fetchSvgText(src: string) {
-  const response = await fetch(src);
-  if (!response.ok) {
-    throw new Error(`Failed to load Florida social mockups SVG: ${response.status}`);
-  }
-  return sanitizeSvgMarkup(await response.text());
 }
 
 const SocialMockupsSvg = memo(function SocialMockupsSvg({
@@ -163,7 +156,7 @@ const SocialMockupsSvg = memo(function SocialMockupsSvg({
   );
 });
 
-/** Bealls Florida social mockups (210:10480) — preload SVG, replay when re-centered. */
+/** Bealls Florida social mockups (210:10480) — preload near viewport, play when centered. */
 export function FloridaSocialMockups() {
   const panelRef = useRef<HTMLDivElement>(null);
   const vectorRef = useRef<HTMLDivElement>(null);
@@ -171,36 +164,43 @@ export function FloridaSocialMockups() {
   const holdTimerRef = useRef<number | undefined>(undefined);
   const hasResetOffscreenRef = useRef(false);
   const hasExitedCenterRef = useRef(false);
-  const wasCenteredRef = useRef(false);
   const svgReadyRef = useRef(false);
   const pendingPlayRef = useRef(false);
   const beginPlayRef = useRef<() => void>(() => {});
   const holdCommittedRef = useRef(false);
-  const fetchPromiseRef = useRef<Promise<string> | null>(null);
-  const svgMountedRef = useRef(false);
   const [svgMarkup, setSvgMarkup] = useState<string | null>(null);
 
   useEffect(() => {
-    if (svgMountedRef.current || fetchPromiseRef.current) return;
+    const panel = panelRef.current;
+    if (!panel) return;
 
     let cancelled = false;
 
-    fetchPromiseRef.current = fetchSvgText(FLORIDA_SOCIAL_PANEL.svg)
-      .then((markup) => {
-        if (cancelled) return markup;
-        svgMountedRef.current = true;
-        requestAnimationFrame(() => {
-          if (!cancelled) setSvgMarkup(markup);
-        });
-        return markup;
-      })
-      .catch(() => {
-        fetchPromiseRef.current = null;
-        throw new Error("Florida social mockups SVG preload failed");
+    const applyMarkup = (markup: string) => {
+      if (cancelled) return;
+      startTransition(() => {
+        if (!cancelled) setSvgMarkup(markup);
       });
+    };
+
+    const startPreload = () => {
+      loadCachedSvg(FLORIDA_SOCIAL_PANEL.svg, sanitizeSvgMarkup)
+        .then(applyMarkup)
+        .catch(() => {});
+    };
+
+    const preloadObserver = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        startPreload();
+        preloadObserver.disconnect();
+      }
+    }, FLORIDA_SOCIAL_MOCKUPS_PRELOAD_IO);
+
+    preloadObserver.observe(panel);
 
     return () => {
       cancelled = true;
+      preloadObserver.disconnect();
     };
   }, []);
 
@@ -317,21 +317,21 @@ export function FloridaSocialMockups() {
       } else {
         hasExitedCenterRef.current = true;
       }
-
-      wasCenteredRef.current = centered;
     };
 
-    const centerObserver = new IntersectionObserver(
-      () => {
-        checkCenter();
-      },
-      FLORIDA_SOCIAL_MOCKUPS_CENTER_IO,
-    );
-
+    let scrollRaf = 0;
     const onScroll = () => {
-      resetWhenOffscreen();
-      checkCenter();
+      if (scrollRaf) return;
+      scrollRaf = window.requestAnimationFrame(() => {
+        scrollRaf = 0;
+        resetWhenOffscreen();
+        checkCenter();
+      });
     };
+
+    const centerObserver = new IntersectionObserver(() => {
+      checkCenter();
+    }, FLORIDA_SOCIAL_MOCKUPS_CENTER_IO);
 
     centerObserver.observe(panel);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -340,6 +340,7 @@ export function FloridaSocialMockups() {
     return () => {
       centerObserver.disconnect();
       window.removeEventListener("scroll", onScroll);
+      if (scrollRaf) window.cancelAnimationFrame(scrollRaf);
       if (holdTimerRef.current !== undefined) {
         window.clearTimeout(holdTimerRef.current);
         holdTimerRef.current = undefined;

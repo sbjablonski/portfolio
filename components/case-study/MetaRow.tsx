@@ -7,7 +7,14 @@ export type CaseStudyMeta = {
   role: string;
 };
 
-export function MetaRow({ client, agency, date, role }: CaseStudyMeta) {
+export function MetaRow({
+  client,
+  agency,
+  date,
+  role,
+  bare = false,
+  horizontal = false,
+}: CaseStudyMeta & { bare?: boolean; horizontal?: boolean }) {
   const entries = [
     ["Client", client],
     ["Agency", agency],
@@ -15,8 +22,16 @@ export function MetaRow({ client, agency, date, role }: CaseStudyMeta) {
     ["Role", role],
   ] as const;
 
+  const rowClass = [
+    styles.row,
+    bare ? styles.bare : "",
+    horizontal ? styles.horizontal : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
-    <dl className={styles.row}>
+    <dl className={rowClass}>
       {entries.map(([label, value]) => (
         <div className={styles.pair} key={label}>
           <dt className={styles.label}>{label}</dt>

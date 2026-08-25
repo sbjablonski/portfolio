@@ -1,0 +1,48 @@
+.panel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #ffffff;
+  pointer-events: none;
+}
+
+/*
+ * Brand logos — viewport cols 4–9 (same band as social / carousel center).
+ * Aspect keeps the Figma 874×70 logo lockup proportions.
+ */
+.logos {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--frame-brand-arch-logos-top-progress, 0.455) * 100%);
+  transform: translateX(-50%);
+  width: var(--site-grid-social-width);
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: var(--frame-brand-arch-logos-aspect, 874 / 70);
+}
+
+.logosSvg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.logosSvg > div,
+.logosSvg svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.caption {
+  position: absolute;
+  left: var(--frame-copy-left);
+  top: calc(var(--frame-copy-panel-caption-progress) * 100%);
+  width: var(--frame-copy-width);
+  margin: 0;
+  font-size: var(--type-size-base);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-base);
+  color: var(--color-background);
+  text-align: center;
+}

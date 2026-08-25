@@ -1,0 +1,63 @@
+.hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1440 / 600;
+  overflow: hidden;
+  display: block;
+  background: #aa182c;
+}
+
+.link {
+  display: block;
+  color: inherit;
+}
+
+.link:hover {
+  color: inherit;
+}
+
+/* Fixed Figma design space; JS sets --bealls-hero-scale from container width. */
+.stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  height: 600px;
+  transform-origin: top left;
+  transform: scale(var(--bealls-hero-scale, 1));
+}
+
+.clip {
+  position: absolute;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.layer {
+  position: absolute;
+  pointer-events: none;
+}
+
+.layerImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+}
+
+.photoRotate {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  container-type: size;
+}
+
+.photoRotateInner {
+  flex: none;
+  width: 100cqw;
+  height: 100cqh;
+  transform: rotate(180deg);
+}

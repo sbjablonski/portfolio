@@ -22,6 +22,7 @@ export function pauseSvgAtFrameZero(
     classNames.isArmed,
   );
   root.classList.add(classNames.isArmed);
+  delete root.dataset.svgPlaying;
 
   for (const anim of getSubtreeAnimations(root)) {
     anim.pause();
@@ -73,6 +74,7 @@ export function holdSvgAtEnd(
 
   root.classList.remove(classNames.isPlaying, classNames.isArmed);
   root.classList.add(classNames.isHeld);
+  delete root.dataset.svgPlaying;
 }
 
 export function playSvgFromArmed(
@@ -101,4 +103,5 @@ export function playSvgFromArmed(
   }
 
   root.classList.add(classNames.isPlaying);
+  root.dataset.svgPlaying = "";
 }

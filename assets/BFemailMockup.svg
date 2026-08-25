@@ -1,20 +1,20 @@
-<svg width="1268" height="700" viewBox="0 0 1268 700" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<svg width="1440" height="784" viewBox="0 0 1440 784" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
 <style>
 @keyframes kf_BF_Email_Bottom_transform_0 {
   0% {
     animation-timing-function: cubic-bezier(0, 0, 0, 1);
-    transform: translateX(257px) translateY(52px) translate(0px, 788px) scaleX(0) scaleY(1) translate(0px, -788px);
+    transform: translateX(283px) translateY(83px) scale(1.336) translate(0px, 788px) scaleX(0) scaleY(1) translate(0px, -788px);
   }
   20.03% {
-    transform: translateX(257px) translateY(52px) translate(0px, 788px) scaleX(1) scaleY(1) translate(0px, -788px);
+    transform: translateX(283px) translateY(83px) scale(1.336) translate(0px, 788px) scaleX(1) scaleY(1) translate(0px, -788px);
   }
   100% {
-    transform: translateX(257px) translateY(52px) translate(0px, 788px) scaleX(1) scaleY(1) translate(0px, -788px);
+    transform: translateX(283px) translateY(83px) scale(1.336) translate(0px, 788px) scaleX(1) scaleY(1) translate(0px, -788px);
   }
 }
 #BF_Email_Bottom {
   transform-origin: 0 0;
-  animation: kf_BF_Email_Bottom_transform_0 3s linear infinite;
+  animation: kf_BF_Email_Bottom_transform_0 3s linear 1;
 }
 @keyframes kf_Vector_opacity_0 {
   0% {
@@ -34,7 +34,7 @@
   }
 }
 #Vector {
-  animation: kf_Vector_opacity_0 3s linear infinite;
+  animation: kf_Vector_opacity_0 3s linear 1;
 }
 @keyframes kf_Group_1171280547_transform_0 {
   0% {
@@ -53,7 +53,7 @@
 }
 #Group_1171280547 {
   transform-origin: 0 0;
-  animation: kf_Group_1171280547_transform_0 3s linear infinite;
+  animation: kf_Group_1171280547_transform_0 3s linear 1;
 }
 @keyframes kf_Vector_2_transform_0 {
   0% {
@@ -90,8 +90,8 @@
 #Vector_2 {
   transform-origin: 0 0;
   animation:
-    kf_Vector_2_transform_0 3s linear infinite,
-    kf_Vector_2_opacity_0 3s linear infinite;
+    kf_Vector_2_transform_0 3s linear 1,
+    kf_Vector_2_opacity_0 3s linear 1;
 }
 @keyframes kf_Vector_3_transform_0 {
   0% {
@@ -128,8 +128,8 @@
 #Vector_3 {
   transform-origin: 0 0;
   animation:
-    kf_Vector_3_transform_0 3s linear infinite,
-    kf_Vector_3_opacity_0 3s linear infinite;
+    kf_Vector_3_transform_0 3s linear 1,
+    kf_Vector_3_opacity_0 3s linear 1;
 }
 @keyframes kf_Vector_4_transform_0 {
   0% {
@@ -166,8 +166,8 @@
 #Vector_4 {
   transform-origin: 0 0;
   animation:
-    kf_Vector_4_transform_0 3s linear infinite,
-    kf_Vector_4_opacity_0 3s linear infinite;
+    kf_Vector_4_transform_0 3s linear 1,
+    kf_Vector_4_opacity_0 3s linear 1;
 }
 @keyframes kf_EXPLORE_THE_transform_0 {
   0% {
@@ -207,8 +207,8 @@
 #EXPLORE_THE {
   transform-origin: 0 0;
   animation:
-    kf_EXPLORE_THE_transform_0 3s linear infinite,
-    kf_EXPLORE_THE_opacity_0 3s linear infinite;
+    kf_EXPLORE_THE_transform_0 3s linear 1,
+    kf_EXPLORE_THE_opacity_0 3s linear 1;
 }
 @keyframes kf_COLLECTION_transform_0 {
   0% {
@@ -248,8 +248,8 @@
 #COLLECTION {
   transform-origin: 0 0;
   animation:
-    kf_COLLECTION_transform_0 3s linear infinite,
-    kf_COLLECTION_opacity_0 3s linear infinite;
+    kf_COLLECTION_transform_0 3s linear 1,
+    kf_COLLECTION_opacity_0 3s linear 1;
 }
 @keyframes kf_Vector_5_opacity_0 {
   0% {
@@ -269,7 +269,7 @@
   }
 }
 #Vector_5 {
-  animation: kf_Vector_5_opacity_0 3s linear infinite;
+  animation: kf_Vector_5_opacity_0 3s linear 1;
 }
 @keyframes kf_From_golf_mornings_to_beach_sunsets__comfort_is_transform_0 {
   0% {
@@ -306,8 +306,8 @@
 #From_golf_mornings_to_beach_sunsets__comfort_is {
   transform-origin: 0 0;
   animation:
-    kf_From_golf_mornings_to_beach_sunsets__comfort_is_transform_0 3s linear infinite,
-    kf_From_golf_mornings_to_beach_sunsets__comfort_is_opacity_0 3s linear infinite;
+    kf_From_golf_mornings_to_beach_sunsets__comfort_is_transform_0 3s linear 1,
+    kf_From_golf_mornings_to_beach_sunsets__comfort_is_opacity_0 3s linear 1;
 }
 @keyframes kf_Clip_path_frame_2_transform_0 {
   0% {
@@ -344,8 +344,8 @@
 #Clip_path_frame_2 {
   transform-origin: 0 0;
   animation:
-    kf_Clip_path_frame_2_transform_0 3s linear infinite,
-    kf_Clip_path_frame_2_opacity_0 3s linear infinite;
+    kf_Clip_path_frame_2_transform_0 3s linear 1,
+    kf_Clip_path_frame_2_opacity_0 3s linear 1;
 }
 @keyframes kf_FLORIDA_transform_0 {
   0% {
@@ -382,8 +382,8 @@
 #FLORIDA {
   transform-origin: 0 0;
   animation:
-    kf_FLORIDA_transform_0 3s linear infinite,
-    kf_FLORIDA_opacity_0 3s linear infinite;
+    kf_FLORIDA_transform_0 3s linear 1,
+    kf_FLORIDA_opacity_0 3s linear 1;
 }
 @keyframes kf_BREEZE_transform_0 {
   0% {
@@ -420,8 +420,8 @@
 #BREEZE {
   transform-origin: 0 0;
   animation:
-    kf_BREEZE_transform_0 3s linear infinite,
-    kf_BREEZE_opacity_0 3s linear infinite;
+    kf_BREEZE_transform_0 3s linear 1,
+    kf_BREEZE_opacity_0 3s linear 1;
 }
 @keyframes kf_with_transform_0 {
   0% {
@@ -458,8 +458,8 @@
 #with {
   transform-origin: 0 0;
   animation:
-    kf_with_transform_0 3s linear infinite,
-    kf_with_opacity_0 3s linear infinite;
+    kf_with_transform_0 3s linear 1,
+    kf_with_opacity_0 3s linear 1;
 }
 @keyframes kf_Vector_6_transform_0 {
   0% {
@@ -496,8 +496,8 @@
 #Vector_6 {
   transform-origin: 0 0;
   animation:
-    kf_Vector_6_transform_0 3s linear infinite,
-    kf_Vector_6_opacity_0 3s linear infinite;
+    kf_Vector_6_transform_0 3s linear 1,
+    kf_Vector_6_opacity_0 3s linear 1;
 }
 @keyframes kf_Women_transform_0 {
   0% {
@@ -534,8 +534,8 @@
 #Women {
   transform-origin: 0 0;
   animation:
-    kf_Women_transform_0 3s linear infinite,
-    kf_Women_opacity_0 3s linear infinite;
+    kf_Women_transform_0 3s linear 1,
+    kf_Women_opacity_0 3s linear 1;
 }
 @keyframes kf_Shoes_transform_0 {
   0% {
@@ -572,8 +572,8 @@
 #Shoes {
   transform-origin: 0 0;
   animation:
-    kf_Shoes_transform_0 3s linear infinite,
-    kf_Shoes_opacity_0 3s linear infinite;
+    kf_Shoes_transform_0 3s linear 1,
+    kf_Shoes_opacity_0 3s linear 1;
 }
 @keyframes kf_Handbags_transform_0 {
   0% {
@@ -610,8 +610,8 @@
 #Handbags {
   transform-origin: 0 0;
   animation:
-    kf_Handbags_transform_0 3s linear infinite,
-    kf_Handbags_opacity_0 3s linear infinite;
+    kf_Handbags_transform_0 3s linear 1,
+    kf_Handbags_opacity_0 3s linear 1;
 }
 @keyframes kf_Men_transform_0 {
   0% {
@@ -648,8 +648,8 @@
 #Men {
   transform-origin: 0 0;
   animation:
-    kf_Men_transform_0 3s linear infinite,
-    kf_Men_opacity_0 3s linear infinite;
+    kf_Men_transform_0 3s linear 1,
+    kf_Men_opacity_0 3s linear 1;
 }
 @keyframes kf_New_transform_0 {
   0% {
@@ -686,8 +686,8 @@
 #New {
   transform-origin: 0 0;
   animation:
-    kf_New_transform_0 3s linear infinite,
-    kf_New_opacity_0 3s linear infinite;
+    kf_New_transform_0 3s linear 1,
+    kf_New_opacity_0 3s linear 1;
 }
 @keyframes kf_Group_1171280546_transform_0 {
   0% {
@@ -724,8 +724,8 @@
 #Group_1171280546 {
   transform-origin: 0 0;
   animation:
-    kf_Group_1171280546_transform_0 3s linear infinite,
-    kf_Group_1171280546_opacity_0 3s linear infinite;
+    kf_Group_1171280546_transform_0 3s linear 1,
+    kf_Group_1171280546_opacity_0 3s linear 1;
 }
 @keyframes kf_Rectangle_40_transform_0 {
   0% {
@@ -744,7 +744,7 @@
 }
 #Rectangle_40 {
   transform-origin: 0 0;
-  animation: kf_Rectangle_40_transform_0 3s linear infinite;
+  animation: kf_Rectangle_40_transform_0 3s linear 1;
 }
 @keyframes kf_Rectangle_2_transform_0 {
   0% {
@@ -763,7 +763,7 @@
 }
 #Rectangle_2 {
   transform-origin: 0 0;
-  animation: kf_Rectangle_2_transform_0 3s linear infinite;
+  animation: kf_Rectangle_2_transform_0 3s linear 1;
 }
 @keyframes kf_Vector_23_transform_0 {
   0% {
@@ -786,7 +786,7 @@
 }
 #Vector_23 {
   transform-origin: 0 0;
-  animation: kf_Vector_23_transform_0 3s linear infinite;
+  animation: kf_Vector_23_transform_0 3s linear 1;
 }
 @keyframes kf_SHOP_NOW_transform_0 {
   0% {
@@ -826,8 +826,8 @@
 #SHOP_NOW {
   transform-origin: 0 0;
   animation:
-    kf_SHOP_NOW_transform_0 3s linear infinite,
-    kf_SHOP_NOW_opacity_0 3s linear infinite;
+    kf_SHOP_NOW_transform_0 3s linear 1,
+    kf_SHOP_NOW_opacity_0 3s linear 1;
 }
 @keyframes kf_All_your_Florida_transform_0 {
   0% {
@@ -864,8 +864,8 @@
 #All_your_Florida {
   transform-origin: 0 0;
   animation:
-    kf_All_your_Florida_transform_0 3s linear infinite,
-    kf_All_your_Florida_opacity_0 3s linear infinite;
+    kf_All_your_Florida_transform_0 3s linear 1,
+    kf_All_your_Florida_opacity_0 3s linear 1;
 }
 @keyframes kf___opacity_0 {
   0% {
@@ -885,7 +885,7 @@
   }
 }
 #_ {
-  animation: kf___opacity_0 3s linear infinite;
+  animation: kf___opacity_0 3s linear 1;
 }
 @keyframes kf__10_opacity_0 {
   0% {
@@ -905,7 +905,7 @@
   }
 }
 #_10 {
-  animation: kf__10_opacity_0 3s linear infinite;
+  animation: kf__10_opacity_0 3s linear 1;
 }
 @keyframes kf_REWARD_transform_0 {
   0% {
@@ -942,24 +942,24 @@
 #REWARD {
   transform-origin: 0 0;
   animation:
-    kf_REWARD_transform_0 3s linear infinite,
-    kf_REWARD_opacity_0 3s linear infinite;
+    kf_REWARD_transform_0 3s linear 1,
+    kf_REWARD_opacity_0 3s linear 1;
 }
 @keyframes kf_BF_Email_Middle_transform_0 {
   0% {
     animation-timing-function: cubic-bezier(0, 0, 0, 1);
-    transform: translateX(515px) translateY(-376px) translate(0px, 788px) scaleX(0) scaleY(1) translate(0px, -788px);
+    transform: translateX(617px) translateY(-608px) scale(1.336) translate(0px, 788px) scaleX(0) scaleY(1) translate(0px, -788px);
   }
   20.03% {
-    transform: translateX(515px) translateY(-376px) translate(0px, 788px) scaleX(1) scaleY(1) translate(0px, -788px);
+    transform: translateX(617px) translateY(-608px) scale(1.336) translate(0px, 788px) scaleX(1) scaleY(1) translate(0px, -788px);
   }
   100% {
-    transform: translateX(515px) translateY(-376px) translate(0px, 788px) scaleX(1) scaleY(1) translate(0px, -788px);
+    transform: translateX(617px) translateY(-608px) scale(1.336) translate(0px, 788px) scaleX(1) scaleY(1) translate(0px, -788px);
   }
 }
 #BF_Email_Middle {
   transform-origin: 0 0;
-  animation: kf_BF_Email_Middle_transform_0 3s linear infinite;
+  animation: kf_BF_Email_Middle_transform_0 3s linear 1;
 }
 @keyframes kf_Vector_24_opacity_0 {
   0% {
@@ -979,7 +979,7 @@
   }
 }
 #Vector_24 {
-  animation: kf_Vector_24_opacity_0 3s linear infinite;
+  animation: kf_Vector_24_opacity_0 3s linear 1;
 }
 @keyframes kf_Group_1171280547_2_transform_0 {
   0% {
@@ -998,7 +998,7 @@
 }
 #Group_1171280547_2 {
   transform-origin: 0 0;
-  animation: kf_Group_1171280547_2_transform_0 3s linear infinite;
+  animation: kf_Group_1171280547_2_transform_0 3s linear 1;
 }
 @keyframes kf_Vector_25_transform_0 {
   0% {
@@ -1035,8 +1035,8 @@
 #Vector_25 {
   transform-origin: 0 0;
   animation:
-    kf_Vector_25_transform_0 3s linear infinite,
-    kf_Vector_25_opacity_0 3s linear infinite;
+    kf_Vector_25_transform_0 3s linear 1,
+    kf_Vector_25_opacity_0 3s linear 1;
 }
 @keyframes kf_Vector_26_transform_0 {
   0% {
@@ -1073,8 +1073,8 @@
 #Vector_26 {
   transform-origin: 0 0;
   animation:
-    kf_Vector_26_transform_0 3s linear infinite,
-    kf_Vector_26_opacity_0 3s linear infinite;
+    kf_Vector_26_transform_0 3s linear 1,
+    kf_Vector_26_opacity_0 3s linear 1;
 }
 @keyframes kf_Vector_27_transform_0 {
   0% {
@@ -1111,8 +1111,8 @@
 #Vector_27 {
   transform-origin: 0 0;
   animation:
-    kf_Vector_27_transform_0 3s linear infinite,
-    kf_Vector_27_opacity_0 3s linear infinite;
+    kf_Vector_27_transform_0 3s linear 1,
+    kf_Vector_27_opacity_0 3s linear 1;
 }
 @keyframes kf_EXPLORE_THE_2_transform_0 {
   0% {
@@ -1152,8 +1152,8 @@
 #EXPLORE_THE_2 {
   transform-origin: 0 0;
   animation:
-    kf_EXPLORE_THE_2_transform_0 3s linear infinite,
-    kf_EXPLORE_THE_2_opacity_0 3s linear infinite;
+    kf_EXPLORE_THE_2_transform_0 3s linear 1,
+    kf_EXPLORE_THE_2_opacity_0 3s linear 1;
 }
 @keyframes kf_COLLECTION_2_transform_0 {
   0% {
@@ -1193,8 +1193,8 @@
 #COLLECTION_2 {
   transform-origin: 0 0;
   animation:
-    kf_COLLECTION_2_transform_0 3s linear infinite,
-    kf_COLLECTION_2_opacity_0 3s linear infinite;
+    kf_COLLECTION_2_transform_0 3s linear 1,
+    kf_COLLECTION_2_opacity_0 3s linear 1;
 }
 @keyframes kf_Vector_28_opacity_0 {
   0% {
@@ -1214,7 +1214,7 @@
   }
 }
 #Vector_28 {
-  animation: kf_Vector_28_opacity_0 3s linear infinite;
+  animation: kf_Vector_28_opacity_0 3s linear 1;
 }
 @keyframes kf_From_golf_mornings_to_beach_sunsets__comfort_is_2_transform_0 {
   0% {
@@ -1251,8 +1251,8 @@
 #From_golf_mornings_to_beach_sunsets__comfort_is_2 {
   transform-origin: 0 0;
   animation:
-    kf_From_golf_mornings_to_beach_sunsets__comfort_is_2_transform_0 3s linear infinite,
-    kf_From_golf_mornings_to_beach_sunsets__comfort_is_2_opacity_0 3s linear infinite;
+    kf_From_golf_mornings_to_beach_sunsets__comfort_is_2_transform_0 3s linear 1,
+    kf_From_golf_mornings_to_beach_sunsets__comfort_is_2_opacity_0 3s linear 1;
 }
 @keyframes kf_Clip_path_frame_4_transform_0 {
   0% {
@@ -1289,8 +1289,8 @@
 #Clip_path_frame_4 {
   transform-origin: 0 0;
   animation:
-    kf_Clip_path_frame_4_transform_0 3s linear infinite,
-    kf_Clip_path_frame_4_opacity_0 3s linear infinite;
+    kf_Clip_path_frame_4_transform_0 3s linear 1,
+    kf_Clip_path_frame_4_opacity_0 3s linear 1;
 }
 @keyframes kf_FLORIDA_2_transform_0 {
   0% {
@@ -1327,8 +1327,8 @@
 #FLORIDA_2 {
   transform-origin: 0 0;
   animation:
-    kf_FLORIDA_2_transform_0 3s linear infinite,
-    kf_FLORIDA_2_opacity_0 3s linear infinite;
+    kf_FLORIDA_2_transform_0 3s linear 1,
+    kf_FLORIDA_2_opacity_0 3s linear 1;
 }
 @keyframes kf_BREEZE_2_transform_0 {
   0% {
@@ -1365,8 +1365,8 @@
 #BREEZE_2 {
   transform-origin: 0 0;
   animation:
-    kf_BREEZE_2_transform_0 3s linear infinite,
-    kf_BREEZE_2_opacity_0 3s linear infinite;
+    kf_BREEZE_2_transform_0 3s linear 1,
+    kf_BREEZE_2_opacity_0 3s linear 1;
 }
 @keyframes kf_with_2_transform_0 {
   0% {
@@ -1403,8 +1403,8 @@
 #with_2 {
   transform-origin: 0 0;
   animation:
-    kf_with_2_transform_0 3s linear infinite,
-    kf_with_2_opacity_0 3s linear infinite;
+    kf_with_2_transform_0 3s linear 1,
+    kf_with_2_opacity_0 3s linear 1;
 }
 @keyframes kf_Rectangle_40_2_transform_0 {
   0% {
@@ -1423,7 +1423,7 @@
 }
 #Rectangle_40_2 {
   transform-origin: 0 0;
-  animation: kf_Rectangle_40_2_transform_0 3s linear infinite;
+  animation: kf_Rectangle_40_2_transform_0 3s linear 1;
 }
 @keyframes kf_Rectangle_4_transform_0 {
   0% {
@@ -1442,7 +1442,7 @@
 }
 #Rectangle_4 {
   transform-origin: 0 0;
-  animation: kf_Rectangle_4_transform_0 3s linear infinite;
+  animation: kf_Rectangle_4_transform_0 3s linear 1;
 }
 @keyframes kf_Vector_30_transform_0 {
   0% {
@@ -1465,7 +1465,7 @@
 }
 #Vector_30 {
   transform-origin: 0 0;
-  animation: kf_Vector_30_transform_0 3s linear infinite;
+  animation: kf_Vector_30_transform_0 3s linear 1;
 }
 @keyframes kf_SHOP_NOW_2_transform_0 {
   0% {
@@ -1505,8 +1505,8 @@
 #SHOP_NOW_2 {
   transform-origin: 0 0;
   animation:
-    kf_SHOP_NOW_2_transform_0 3s linear infinite,
-    kf_SHOP_NOW_2_opacity_0 3s linear infinite;
+    kf_SHOP_NOW_2_transform_0 3s linear 1,
+    kf_SHOP_NOW_2_opacity_0 3s linear 1;
 }
 @keyframes kf_All_your_Florida_2_transform_0 {
   0% {
@@ -1543,8 +1543,8 @@
 #All_your_Florida_2 {
   transform-origin: 0 0;
   animation:
-    kf_All_your_Florida_2_transform_0 3s linear infinite,
-    kf_All_your_Florida_2_opacity_0 3s linear infinite;
+    kf_All_your_Florida_2_transform_0 3s linear 1,
+    kf_All_your_Florida_2_opacity_0 3s linear 1;
 }
 @keyframes kf___2_opacity_0 {
   0% {
@@ -1564,7 +1564,7 @@
   }
 }
 #__2 {
-  animation: kf___2_opacity_0 3s linear infinite;
+  animation: kf___2_opacity_0 3s linear 1;
 }
 @keyframes kf__10_2_opacity_0 {
   0% {
@@ -1584,7 +1584,7 @@
   }
 }
 #_10_2 {
-  animation: kf__10_2_opacity_0 3s linear infinite;
+  animation: kf__10_2_opacity_0 3s linear 1;
 }
 @keyframes kf_REWARD_2_transform_0 {
   0% {
@@ -1621,8 +1621,8 @@
 #REWARD_2 {
   transform-origin: 0 0;
   animation:
-    kf_REWARD_2_transform_0 3s linear infinite,
-    kf_REWARD_2_opacity_0 3s linear infinite;
+    kf_REWARD_2_transform_0 3s linear 1,
+    kf_REWARD_2_opacity_0 3s linear 1;
 }
 @keyframes kf_Vector_31_transform_0 {
   0% {
@@ -1641,7 +1641,7 @@
 }
 #Vector_31 {
   transform-origin: 0 0;
-  animation: kf_Vector_31_transform_0 3s linear infinite;
+  animation: kf_Vector_31_transform_0 3s linear 1;
 }
 @keyframes kf_Rectangle_41_transform_0 {
   0% {
@@ -1660,7 +1660,7 @@
 }
 #Rectangle_41 {
   transform-origin: 0 0;
-  animation: kf_Rectangle_41_transform_0 3s linear infinite;
+  animation: kf_Rectangle_41_transform_0 3s linear 1;
 }
 @keyframes kf_ALL_NEW_transform_0 {
   0% {
@@ -1697,8 +1697,8 @@
 #ALL_NEW {
   transform-origin: 0 0;
   animation:
-    kf_ALL_NEW_transform_0 3s linear infinite,
-    kf_ALL_NEW_opacity_0 3s linear infinite;
+    kf_ALL_NEW_transform_0 3s linear 1,
+    kf_ALL_NEW_opacity_0 3s linear 1;
 }
 @keyframes kf_ACCESSORIES_transform_0 {
   0% {
@@ -1735,8 +1735,8 @@
 #ACCESSORIES {
   transform-origin: 0 0;
   animation:
-    kf_ACCESSORIES_transform_0 3s linear infinite,
-    kf_ACCESSORIES_opacity_0 3s linear infinite;
+    kf_ACCESSORIES_transform_0 3s linear 1,
+    kf_ACCESSORIES_opacity_0 3s linear 1;
 }
 @keyframes kf_New_arrivals_made_for_sunshine__transform_0 {
   0% {
@@ -1773,8 +1773,8 @@
 #New_arrivals_made_for_sunshine_ {
   transform-origin: 0 0;
   animation:
-    kf_New_arrivals_made_for_sunshine__transform_0 3s linear infinite,
-    kf_New_arrivals_made_for_sunshine__opacity_0 3s linear infinite;
+    kf_New_arrivals_made_for_sunshine__transform_0 3s linear 1,
+    kf_New_arrivals_made_for_sunshine__opacity_0 3s linear 1;
 }
 @keyframes kf_Vector_32_transform_0 {
   0% {
@@ -1793,7 +1793,7 @@
 }
 #Vector_32 {
   transform-origin: 0 0;
-  animation: kf_Vector_32_transform_0 3s linear infinite;
+  animation: kf_Vector_32_transform_0 3s linear 1;
 }
 @keyframes kf_SHOP_NOW_3_transform_0 {
   0% {
@@ -1830,24 +1830,24 @@
 #SHOP_NOW_3 {
   transform-origin: 0 0;
   animation:
-    kf_SHOP_NOW_3_transform_0 3s linear infinite,
-    kf_SHOP_NOW_3_opacity_0 3s linear infinite;
+    kf_SHOP_NOW_3_transform_0 3s linear 1,
+    kf_SHOP_NOW_3_opacity_0 3s linear 1;
 }
 @keyframes kf_BF_Email_Top_transform_0 {
   0% {
     animation-timing-function: cubic-bezier(0, 0, 0, 1);
-    transform: translateX(773px) translateY(-954px) translate(0px, 788px) scaleX(0) scaleY(1) translate(0px, -788px);
+    transform: translateX(951px) translateY(-1320px) scale(1.336) translate(0px, 788px) scaleX(0) scaleY(1) translate(0px, -788px);
   }
   20.03% {
-    transform: translateX(773px) translateY(-954px) translate(0px, 788px) scaleX(1) scaleY(1) translate(0px, -788px);
+    transform: translateX(951px) translateY(-1320px) scale(1.336) translate(0px, 788px) scaleX(1) scaleY(1) translate(0px, -788px);
   }
   100% {
-    transform: translateX(773px) translateY(-954px) translate(0px, 788px) scaleX(1) scaleY(1) translate(0px, -788px);
+    transform: translateX(951px) translateY(-1320px) scale(1.336) translate(0px, 788px) scaleX(1) scaleY(1) translate(0px, -788px);
   }
 }
 #BF_Email_Top {
   transform-origin: 0 0;
-  animation: kf_BF_Email_Top_transform_0 3s linear infinite;
+  animation: kf_BF_Email_Top_transform_0 3s linear 1;
 }
 @keyframes kf_Vector_34_transform_0 {
   0% {
@@ -1866,7 +1866,7 @@
 }
 #Vector_34 {
   transform-origin: 0 0;
-  animation: kf_Vector_34_transform_0 3s linear infinite;
+  animation: kf_Vector_34_transform_0 3s linear 1;
 }
 @keyframes kf_Rectangle_41_2_transform_0 {
   0% {
@@ -1885,7 +1885,7 @@
 }
 #Rectangle_41_2 {
   transform-origin: 0 0;
-  animation: kf_Rectangle_41_2_transform_0 3s linear infinite;
+  animation: kf_Rectangle_41_2_transform_0 3s linear 1;
 }
 @keyframes kf_ALL_NEW_2_transform_0 {
   0% {
@@ -1922,8 +1922,8 @@
 #ALL_NEW_2 {
   transform-origin: 0 0;
   animation:
-    kf_ALL_NEW_2_transform_0 3s linear infinite,
-    kf_ALL_NEW_2_opacity_0 3s linear infinite;
+    kf_ALL_NEW_2_transform_0 3s linear 1,
+    kf_ALL_NEW_2_opacity_0 3s linear 1;
 }
 @keyframes kf_ACCESSORIES_2_transform_0 {
   0% {
@@ -1960,8 +1960,8 @@
 #ACCESSORIES_2 {
   transform-origin: 0 0;
   animation:
-    kf_ACCESSORIES_2_transform_0 3s linear infinite,
-    kf_ACCESSORIES_2_opacity_0 3s linear infinite;
+    kf_ACCESSORIES_2_transform_0 3s linear 1,
+    kf_ACCESSORIES_2_opacity_0 3s linear 1;
 }
 @keyframes kf_New_arrivals_made_for_sunshine__2_transform_0 {
   0% {
@@ -1998,8 +1998,8 @@
 #New_arrivals_made_for_sunshine__2 {
   transform-origin: 0 0;
   animation:
-    kf_New_arrivals_made_for_sunshine__2_transform_0 3s linear infinite,
-    kf_New_arrivals_made_for_sunshine__2_opacity_0 3s linear infinite;
+    kf_New_arrivals_made_for_sunshine__2_transform_0 3s linear 1,
+    kf_New_arrivals_made_for_sunshine__2_opacity_0 3s linear 1;
 }
 @keyframes kf_Vector_35_transform_0 {
   0% {
@@ -2018,7 +2018,7 @@
 }
 #Vector_35 {
   transform-origin: 0 0;
-  animation: kf_Vector_35_transform_0 3s linear infinite;
+  animation: kf_Vector_35_transform_0 3s linear 1;
 }
 @keyframes kf_SHOP_NOW_4_transform_0 {
   0% {
@@ -2055,8 +2055,8 @@
 #SHOP_NOW_4 {
   transform-origin: 0 0;
   animation:
-    kf_SHOP_NOW_4_transform_0 3s linear infinite,
-    kf_SHOP_NOW_4_opacity_0 3s linear infinite;
+    kf_SHOP_NOW_4_transform_0 3s linear 1,
+    kf_SHOP_NOW_4_opacity_0 3s linear 1;
 }
 @keyframes kf_Rectangle_42_transform_0 {
   0% {
@@ -2093,8 +2093,8 @@
 #Rectangle_42 {
   transform-origin: 0 0;
   animation:
-    kf_Rectangle_42_transform_0 3s linear infinite,
-    kf_Rectangle_42_opacity_0 3s linear infinite;
+    kf_Rectangle_42_transform_0 3s linear 1,
+    kf_Rectangle_42_opacity_0 3s linear 1;
 }
 @keyframes kf_Rectangle_7_transform_0 {
   0% {
@@ -2113,7 +2113,7 @@
 }
 #Rectangle_7 {
   transform-origin: 0 0;
-  animation: kf_Rectangle_7_transform_0 3s linear infinite;
+  animation: kf_Rectangle_7_transform_0 3s linear 1;
 }
 @keyframes kf_SHOW_US_transform_0 {
   0% {
@@ -2150,8 +2150,8 @@
 #SHOW_US {
   transform-origin: 0 0;
   animation:
-    kf_SHOW_US_transform_0 3s linear infinite,
-    kf_SHOW_US_opacity_0 3s linear infinite;
+    kf_SHOW_US_transform_0 3s linear 1,
+    kf_SHOW_US_opacity_0 3s linear 1;
 }
 @keyframes kf_YOUR_LOOK_transform_0 {
   0% {
@@ -2188,8 +2188,8 @@
 #YOUR_LOOK {
   transform-origin: 0 0;
   animation:
-    kf_YOUR_LOOK_transform_0 3s linear infinite,
-    kf_YOUR_LOOK_opacity_0 3s linear infinite;
+    kf_YOUR_LOOK_transform_0 3s linear 1,
+    kf_YOUR_LOOK_opacity_0 3s linear 1;
 }
 @keyframes kf_Trends_fade__Style_belongs_to_you__transform_0 {
   0% {
@@ -2226,8 +2226,8 @@
 #Trends_fade__Style_belongs_to_you_ {
   transform-origin: 0 0;
   animation:
-    kf_Trends_fade__Style_belongs_to_you__transform_0 3s linear infinite,
-    kf_Trends_fade__Style_belongs_to_you__opacity_0 3s linear infinite;
+    kf_Trends_fade__Style_belongs_to_you__transform_0 3s linear 1,
+    kf_Trends_fade__Style_belongs_to_you__opacity_0 3s linear 1;
 }
 @keyframes kf_Tag_us__beallsflorida_and_we_may_feature_your_look__opacity_0 {
   0% {
@@ -2247,7 +2247,7 @@
   }
 }
 #Tag_us__beallsflorida_and_we_may_feature_your_look_ {
-  animation: kf_Tag_us__beallsflorida_and_we_may_feature_your_look__opacity_0 3s linear infinite;
+  animation: kf_Tag_us__beallsflorida_and_we_may_feature_your_look__opacity_0 3s linear 1;
 }
 @keyframes kf_Vector_38_transform_0 {
   0% {
@@ -2266,7 +2266,7 @@
 }
 #Vector_38 {
   transform-origin: 0 0;
-  animation: kf_Vector_38_transform_0 3s linear infinite;
+  animation: kf_Vector_38_transform_0 3s linear 1;
 }
 @keyframes kf_new_arrivals_transform_0 {
   0% {
@@ -2303,8 +2303,8 @@
 #new_arrivals {
   transform-origin: 0 0;
   animation:
-    kf_new_arrivals_transform_0 3s linear infinite,
-    kf_new_arrivals_opacity_0 3s linear infinite;
+    kf_new_arrivals_transform_0 3s linear 1,
+    kf_new_arrivals_opacity_0 3s linear 1;
 }
 @keyframes kf_best_sellers_transform_0 {
   0% {
@@ -2341,8 +2341,8 @@
 #best_sellers {
   transform-origin: 0 0;
   animation:
-    kf_best_sellers_transform_0 3s linear infinite,
-    kf_best_sellers_opacity_0 3s linear infinite;
+    kf_best_sellers_transform_0 3s linear 1,
+    kf_best_sellers_opacity_0 3s linear 1;
 }
 @keyframes kf_customer_service_transform_0 {
   0% {
@@ -2379,8 +2379,8 @@
 #customer_service {
   transform-origin: 0 0;
   animation:
-    kf_customer_service_transform_0 3s linear infinite,
-    kf_customer_service_opacity_0 3s linear infinite;
+    kf_customer_service_transform_0 3s linear 1,
+    kf_customer_service_opacity_0 3s linear 1;
 }
 @keyframes kf_nearest_location_transform_0 {
   0% {
@@ -2417,8 +2417,8 @@
 #nearest_location {
   transform-origin: 0 0;
   animation:
-    kf_nearest_location_transform_0 3s linear infinite,
-    kf_nearest_location_opacity_0 3s linear infinite;
+    kf_nearest_location_transform_0 3s linear 1,
+    kf_nearest_location_opacity_0 3s linear 1;
 }
 @keyframes kf_Vector_40_opacity_0 {
   0% {
@@ -2459,8 +2459,8 @@
 #Vector_40 {
   stroke-dashoffset: 0;
   animation:
-    kf_Vector_40_opacity_0 3s linear infinite,
-    kf_Vector_40_path-trim_0 3s linear infinite;
+    kf_Vector_40_opacity_0 3s linear 1,
+    kf_Vector_40_path-trim_0 3s linear 1;
 }
 @keyframes kf_Vector_41_opacity_0 {
   0% {
@@ -2501,8 +2501,8 @@
 #Vector_41 {
   stroke-dashoffset: 0;
   animation:
-    kf_Vector_41_opacity_0 3s linear infinite,
-    kf_Vector_41_path-trim_0 3s linear infinite;
+    kf_Vector_41_opacity_0 3s linear 1,
+    kf_Vector_41_path-trim_0 3s linear 1;
 }
 @keyframes kf_Vector_42_opacity_0 {
   0% {
@@ -2543,8 +2543,8 @@
 #Vector_42 {
   stroke-dashoffset: 0;
   animation:
-    kf_Vector_42_opacity_0 3s linear infinite,
-    kf_Vector_42_path-trim_0 3s linear infinite;
+    kf_Vector_42_opacity_0 3s linear 1,
+    kf_Vector_42_path-trim_0 3s linear 1;
 }
 @keyframes kf_Vector_43_transform_0 {
   0% {
@@ -2563,7 +2563,7 @@
 }
 #Vector_43 {
   transform-origin: 0 0;
-  animation: kf_Vector_43_transform_0 3s linear infinite;
+  animation: kf_Vector_43_transform_0 3s linear 1;
 }
 @keyframes kf_Vector_44_transform_0 {
   0% {
@@ -2582,7 +2582,7 @@
 }
 #Vector_44 {
   transform-origin: 0 0;
-  animation: kf_Vector_44_transform_0 3s linear infinite;
+  animation: kf_Vector_44_transform_0 3s linear 1;
 }
 @keyframes kf_Vector_45_transform_0 {
   0% {
@@ -2601,7 +2601,7 @@
 }
 #Vector_45 {
   transform-origin: 0 0;
-  animation: kf_Vector_45_transform_0 3s linear infinite;
+  animation: kf_Vector_45_transform_0 3s linear 1;
 }
 @keyframes kf_Vector_46_transform_0 {
   0% {
@@ -2620,12 +2620,12 @@
 }
 #Vector_46 {
   transform-origin: 0 0;
-  animation: kf_Vector_46_transform_0 3s linear infinite;
+  animation: kf_Vector_46_transform_0 3s linear 1;
 }
 </style>
 <g id="Bealls_Florida_-_Email_Mockups" clip-path="url(#clip0_429_2850)">
-<rect id="Background" transform="translate(-197)" width="1680" height="700" fill="#0AD8E5"/>
-<g id="BF_Email_Bottom" filter="url(#filter0_d_429_2850)" transform="translate(257 52)">
+<rect id="Background"  width="1440" height="784" fill="#0AD8E5"/>
+<g id="BF_Email_Bottom" filter="url(#filter0_d_429_2850)" transform="translate(283 83) scale(1.336)">
 <g clip-path="url(#clip1_429_2850)">
 <rect width="238" height="1576" id="BF_Email_Bottom_bg_0" fill="white">
 </rect>
@@ -2703,7 +2703,7 @@
 </g>
 </g>
 </g>
-<g id="BF_Email_Middle" filter="url(#filter1_d_429_2850)" transform="translate(515 -376)">
+<g id="BF_Email_Middle" filter="url(#filter1_d_429_2850)" transform="translate(617 -608) scale(1.336)">
 <g clip-path="url(#clip4_429_2850)">
 <rect width="238" height="1576" id="BF_Email_Middle_bg_0" fill="white">
 </rect>
@@ -2774,7 +2774,7 @@
 </g>
 </g>
 </g>
-<g id="BF_Email_Top" filter="url(#filter2_d_429_2850)" transform="translate(773 -954)">
+<g id="BF_Email_Top" filter="url(#filter2_d_429_2850)" transform="translate(951 -1320) scale(1.336)">
 <g clip-path="url(#clip7_429_2850)">
 <rect width="238" height="1576" id="BF_Email_Top_bg_0" fill="white">
 </rect>
@@ -2904,7 +2904,7 @@
 <use xlink:href="#image3_429_2850" transform="scale(0.0005 0.000333333)"/>
 </pattern>
 <clipPath id="clip0_429_2850">
-<rect width="1268" height="700" fill="white"/>
+<rect width="1440" height="784" fill="white"/>
 </clipPath>
 <clipPath id="clip1_429_2850">
 <rect width="238" height="1576" fill="white"/>

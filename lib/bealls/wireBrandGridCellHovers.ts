@@ -14,6 +14,7 @@ export function wireBrandGridCellHovers(root: HTMLElement, signal: AbortSignal) 
     cellFrameIds: BRAND_GRID_CELL_FRAME_IDS,
     unclippedFrameIds: BRAND_GRID_UNCLIPPED_FRAME_IDS,
     cellClipSize: BRAND_GRID_CELL_SIZE,
+    clipAllCells: true,
     cellClipRadius: PANEL_CORNER_RADIUS_PX,
   });
 }

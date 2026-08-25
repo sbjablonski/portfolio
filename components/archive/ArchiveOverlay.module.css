@@ -1,0 +1,75 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-index-overlay);
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--size-nav-height);
+  overflow: hidden;
+  transform-origin: top center;
+}
+
+:global(html[data-page-transition="out"]) .overlay {
+  pointer-events: none;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: color-mix(in srgb, var(--color-background) 88%, transparent);
+  cursor: pointer;
+}
+
+.dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--spacing-tile-gap);
+  flex: 1;
+  min-height: 0;
+  outline: none;
+  pointer-events: none;
+}
+
+.close,
+.carousel {
+  pointer-events: auto;
+}
+
+.close {
+  font-size: var(--type-size-xs);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: var(--letter-spacing-caps);
+  text-transform: uppercase;
+  line-height: var(--line-height-base);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--color-link-hover);
+}
+
+.closeDocked {
+  align-self: flex-end;
+  margin-inline: var(--grid-padding-x);
+  line-height: 36px;
+}
+
+.closeStory {
+  font-weight: var(--font-weight-light);
+  letter-spacing: normal;
+  line-height: var(--line-height-overlay-meta);
+}
+
+.carousel,
+.story {
+  min-height: 0;
+  width: 100%;
+  overflow: visible;
+}
+
+.story {
+  pointer-events: none;
+}

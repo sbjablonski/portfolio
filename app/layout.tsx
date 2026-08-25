@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { SiteNav } from "@/components/chrome/SiteNav";
 import { SiteFooter } from "@/components/chrome/SiteFooter";
+import { LayoutGridOverlay } from "@/components/dev/LayoutGridOverlay";
 import "./styles/globals.css";
 
 export const metadata: Metadata = {
@@ -33,6 +34,7 @@ export default function RootLayout({
         <SiteNav />
         {children}
         <SiteFooter />
+        <LayoutGridOverlay />
       </body>
     </html>
   );
