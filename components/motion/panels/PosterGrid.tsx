@@ -16,6 +16,7 @@ import {
   BEALLS_POSTER_GRID_PANEL,
   POSTER_GRID_CENTER_IO,
 } from "@/lib/bealls/posterGridPanel";
+import { loadCachedSvg } from "@/lib/motion/loadCachedSvg";
 import { isPanelVerticallyCentered } from "@/lib/motion/panelCenter";
 import {
   holdSvgAtEnd,
@@ -29,7 +30,7 @@ import { primeSvgPanel, waitForSvgAnimations } from "@/lib/motion/primeSvgPanel"
 import { wirePosterCellHovers } from "@/lib/bealls/wirePosterCellHovers";
 import styles from "./PosterGrid.module.css";
 
-const SVG_SRC = "/motion/bealls-poster-grid.svg";
+const SVG_SRC = BEALLS_POSTER_GRID_PANEL.svg;
 
 const PLAYBACK_CLASSES: SvgPlaybackClassNames = {
   isArmed: styles.isArmed,
@@ -194,17 +195,11 @@ export function PosterGrid() {
 
     let cancelled = false;
 
-    fetch(SVG_SRC)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`Failed to load poster grid SVG: ${response.status}`);
-        }
-        return response.text();
-      })
+    loadCachedSvg(SVG_SRC, sanitizeSvgMarkup)
       .then((markup) => {
         if (!cancelled) {
           requestAnimationFrame(() => {
-            if (!cancelled) setSvgMarkup(sanitizeSvgMarkup(markup));
+            if (!cancelled) setSvgMarkup(markup);
           });
         }
       })

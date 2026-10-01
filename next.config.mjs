@@ -13,6 +13,20 @@ const nextConfig = {
   turbopack: {
     root: import.meta.dirname,
   },
+  async headers() {
+    return [
+      {
+        // Content-hashed rasters extracted from the motion panel SVGs.
+        source: "/motion/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+    ];
+  },
 };
 
 const withMDX = createMDX({});

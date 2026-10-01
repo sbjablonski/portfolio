@@ -1,5 +1,6 @@
 import type { BeallsV2CopyKey } from "@/lib/bealls/v2/copy";
 import type { BeallsV2CarouselKey } from "@/lib/bealls/v2/carousels";
+import { panelSvgsForFrame } from "@/lib/bealls/v2/framePanelSvgs";
 import type { BeallsV2Section } from "@/lib/bealls/v2/sections";
 
 export type BeallsV2Rail = "none" | "side" | "horizontal";
@@ -46,6 +47,8 @@ export type BeallsV2Frame = {
   navOverlay?: boolean | "light";
   display: { src: string; width: number; height: number };
   placeholder?: string;
+  /** Inline motion panel SVG(s) this composed frame fetches — warmed by the frame story. */
+  panelSvgs?: readonly string[];
 };
 
 const FRAME_W = 1440;
@@ -109,6 +112,7 @@ function composed(
     >
   > = {},
 ): BeallsV2Frame {
+  const panelSvgs = panelSvgsForFrame({ layout, ...extras });
   return {
     id,
     nodeId,
@@ -118,6 +122,7 @@ function composed(
     layout,
     rail,
     display: { src: "", width: FRAME_W, height: FRAME_H },
+    ...(panelSvgs.length > 0 ? { panelSvgs } : {}),
     ...extras,
   };
 }

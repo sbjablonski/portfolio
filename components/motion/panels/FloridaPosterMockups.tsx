@@ -17,6 +17,7 @@ import {
   FLORIDA_POSTER_MOCKUPS_PANEL,
 } from "@/lib/bealls/florida/posterMockupsPanel";
 import { wireFloridaPosterMockupsCellHovers } from "@/lib/bealls/wireFloridaPosterMockupsCellHovers";
+import { loadCachedSvg } from "@/lib/motion/loadCachedSvg";
 import { isPanelVerticallyCentered } from "@/lib/motion/panelCenter";
 import {
   holdSvgAtEnd,
@@ -181,17 +182,11 @@ export function FloridaPosterMockups() {
 
     let cancelled = false;
 
-    fetch(FLORIDA_POSTER_MOCKUPS_PANEL.svg)
-      .then((response) => {
-        if (!response.ok) {
-          throw new Error(`Failed to load Florida poster mockups SVG: ${response.status}`);
-        }
-        return response.text();
-      })
+    loadCachedSvg(FLORIDA_POSTER_MOCKUPS_PANEL.svg, sanitizeSvgMarkup)
       .then((markup) => {
         if (!cancelled) {
           requestAnimationFrame(() => {
-            if (!cancelled) setSvgMarkup(sanitizeSvgMarkup(markup));
+            if (!cancelled) setSvgMarkup(markup);
           });
         }
       })
