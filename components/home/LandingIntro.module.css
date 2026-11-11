@@ -1,0 +1,75 @@
+.intro {
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: var(--intro-height);
+  overflow: hidden;
+  background: var(--color-landing-intro);
+  color: var(--color-background);
+}
+
+.scale {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+  transform: scale(
+    calc(1 + (var(--scale-landing-intro-scroll) - 1) * var(--bright-expand))
+  );
+}
+
+.stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1440px;
+  height: 800px;
+  transform-origin: top left;
+  transform: scale(calc(100vw / 1440px));
+}
+
+.stage svg {
+  width: 1440px;
+  height: 800px;
+  max-width: none;
+}
+
+/* YEAR / CLEAR / DESIGN / oval are tight lockups — hit the group box, not letter gaps.
+   CONCEPT AND CRAFT stays painted-only so the horse (later hover) isn't stolen. */
+.stage :global(#YEAR),
+.stage :global(#CLEAR_AND_CONSISTENT),
+.stage :global(#DESIGN_AND_DIRECTION),
+.stage :global(#NAME_OVAL) {
+  pointer-events: bounding-box;
+}
+
+/* One-shot: Figma export ships `infinite`; hold the last keyframe. */
+.stage svg * {
+  animation-iteration-count: 1 !important;
+  animation-fill-mode: forwards !important;
+}
+
+/* Boot script sets pending before paint so playback starts with the entrance fade. */
+:global(html[data-home-entrance="pending"]) .stage svg * {
+  animation-play-state: paused !important;
+}
+
+@media (max-width: 1024px) {
+  .intro {
+    position: relative;
+    height: calc(800 / 1440 * 100vw);
+  }
+
+  .scale {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scale {
+    transform: none;
+  }
+
+  .stage svg * {
+    animation: none !important;
+  }
+}

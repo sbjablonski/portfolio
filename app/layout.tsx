@@ -28,7 +28,7 @@ export default function RootLayout({
       <body>
         <script
           dangerouslySetInnerHTML={{
-            __html: `if(location.pathname==="/"||location.pathname==="")document.documentElement.dataset.homeEntrance="pending";`,
+            __html: `if(location.pathname==="/v1"||location.pathname==="/v1/"){document.documentElement.dataset.homeEntrance="pending"}`,
           }}
         />
         <SiteNav />

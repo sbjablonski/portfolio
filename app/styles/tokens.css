@@ -21,6 +21,8 @@
   --color-text-primary: #d9d9d9;
   --color-link-hover: #faf6e9;
   --color-rule: #a3a3a3; /* Figma landing footer hairline (629:1641) */
+  /* Landing intro canvas — Figma Desktop Landing (1117:3645) */
+  --color-landing-intro: #d6d8da;
 
   /* 8px spacing scale */
   --space-1: 8px;
@@ -70,10 +72,10 @@
   /* Rail — mid col 1 through end of col 2 (1.5 tracks wide). */
   --site-grid-rail-left: calc(0.5 * var(--site-grid-col-width));
   --site-grid-rail-width: calc(1.5 * var(--site-grid-col-width));
-  /* Copy blocks — viewport cols 6–7 */
-  --site-grid-copy-start: calc(5 * var(--site-grid-col-width));
-  --site-grid-copy-width: calc(2 * var(--site-grid-col-width));
-  --site-grid-copy-start-in-content: calc(3 * var(--site-grid-col-width));
+  /* Copy blocks — viewport cols 5–8 */
+  --site-grid-copy-start: calc(4 * var(--site-grid-col-width));
+  --site-grid-copy-width: calc(4 * var(--site-grid-col-width));
+  --site-grid-copy-start-in-content: calc(2 * var(--site-grid-col-width));
   /* Nav — centered in viewport cols 4, 5, 6–7, 8, 9 (12-col desktop) */
   --site-grid-nav-home-center: calc(3.5 * var(--site-grid-col-width));
   --site-grid-nav-case-studies-center: calc(4.5 * var(--site-grid-col-width));
@@ -137,18 +139,28 @@
   --spacing-description-meta: var(--space-4);
   --carousel-slide-width: 752px; /* Figma carousel frame width at 1440 canvas */
   --z-index-overlay: 90; /* Below nav so Archive lightbox keeps the bar usable */
+  --z-index-landing-expand: 110; /* Expand-card viewport layer above sticky nav */
   --duration-overlay-crossfade: 0.5s; /* Archive story overlay image/caption fade */
+  --duration-case-study-frame-crossfade: 0.75s; /* Bealls v2 frame step crossfade */
   --duration-case-study-rail-fade-out: 0.75s; /* Side rail hide — slower than frame crossfade */
   --duration-case-study-rail-fade-in: 0.75s; /* Side rail reveal — slower than frame crossfade */
   --duration-case-study-rail-expand: 0.4s; /* Nested beats open/close */
   --z-index-nav: 100;
-  --duration-nav-shy: 0.3s;
-  --ease-nav-shy: cubic-bezier(0.25, 0.1, 0.25, 1);
+  /* Match expand-panel open/close (grid cell hover). */
+  --duration-nav-shy: var(--duration-grid-cell-hover);
+  --ease-nav-shy: var(--ease-out-expo);
   --duration-nav-underline: 0.4s;
+  --duration-nav-case-study-in: 0.28s;
+  --duration-nav-case-study-stagger: 0.05s;
+  --offset-nav-case-study-in: var(--space-1);
   --duration-grid-cell-hover: 0.5s;
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-expo: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
   --ease-grid-cell-hover: var(--ease-out-expo);
   --scale-grid-cell-hover: 1.04;
+  /* Landing intro recedes as the first case-study hero covers it */
+  --scale-landing-intro-scroll: 0.94;
 
   /* Route transition (Collins-style View Transitions) */
   --duration-page-transition: 0.75s;
@@ -174,6 +186,7 @@
   :root {
     --grid-padding-x: var(--space-3);
     --grid-inset-content: var(--space-3);
+    --size-nav-height: var(--space-5); /* 40px — half the desktop bar */
   }
 }
 

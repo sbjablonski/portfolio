@@ -13,6 +13,7 @@
 
 html {
   color-scheme: dark;
+  background: var(--color-background);
 }
 
 /*
@@ -35,8 +36,26 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/*
+ * Home overscroll matches the intro canvas until Brightspeed covers it,
+ * then both return to `--color-background` (#1F1F1F). Skip during route
+ * transitions so the dark plate still reads.
+ */
+html:has(#home-landing-lead:not([data-canvas="site"])):not([data-page-transition]),
+html:has(#home-landing-lead:not([data-canvas="site"])):not([data-page-transition])
+  body {
+  background: var(--color-landing-intro);
+}
+
+html:has([data-page="landing-alt"]):not([data-page-transition]),
+html:has([data-page="landing-alt"]):not([data-page-transition]) body {
+  background: var(--color-landing-intro);
+}
+
 html[data-bealls-mode="frame"],
-html[data-bealls-mode="frame"] body {
+html[data-bealls-mode="frame"] body,
+html[data-brightspeed-mode="frame"],
+html[data-brightspeed-mode="frame"] body {
   overflow: hidden;
 }
 

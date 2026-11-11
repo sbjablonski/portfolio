@@ -1,0 +1,27 @@
+.lead {
+  --bright-expand: 0;
+  --intro-height: calc(800 / 1440 * 100vw);
+  --landing-hero-height: calc(600 / 1440 * 100vw);
+  background: var(--color-landing-intro);
+}
+
+.lead[data-canvas="site"] {
+  background: var(--color-background);
+}
+
+/* Let intro + Brightspeed stack in flow so the next hero sits flush. */
+.pin {
+  display: contents;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lead {
+    --bright-expand: 1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .lead {
+    --bright-expand: 1;
+  }
+}

@@ -13,6 +13,7 @@ import {
   navSelectionKey,
   setNavPendingPath,
 } from "@/components/chrome/navPending";
+import { isLandingSoftNav } from "@/lib/home/landingAltBridge";
 
 /** Survives template remount so enter motion still runs after router.push. */
 let expectEnterTransition = false;
@@ -63,6 +64,11 @@ export default function Template({ children }: { children: React.ReactNode }) {
       if (anchor.target === "_blank" || anchor.hasAttribute("download")) return;
       if (href === pathname) return;
 
+      const pendingPath = new URL(href, window.location.origin).pathname;
+      // Landing `/` ↔ `/about` is in-grid soft nav — don't run page exit/enter.
+      if (isLandingSoftNav(pathname, pendingPath)) return;
+      if (anchor.hasAttribute("data-landing-soft")) return;
+
       event.preventDefault();
       event.stopPropagation();
       lockedRef.current = true;
@@ -77,7 +83,6 @@ export default function Template({ children }: { children: React.ReactNode }) {
       );
       const scale = readTransitionDuration("--scale-page-exit", 0.9);
 
-      const pendingPath = new URL(href, window.location.origin).pathname;
       const inNav = Boolean(anchor.closest("[data-chrome=nav]"));
       const selectionChanges =
         inNav && navSelectionKey(pendingPath) !== navSelectionKey(pathname);

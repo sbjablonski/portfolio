@@ -7,6 +7,29 @@
   background: #aa182c;
 }
 
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero {
+      animation-name: home-bealls-hero-out;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      /* Dissolve as the bio below travels to center */
+      animation-range: contain 0% exit 70%;
+    }
+  }
+}
+
+@keyframes home-bealls-hero-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
 .link {
   display: block;
   color: inherit;

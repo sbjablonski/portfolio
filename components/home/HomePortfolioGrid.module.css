@@ -4,6 +4,29 @@
   width: 100%;
 }
 
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .grid {
+      animation-name: home-archive-grid-in;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      /* Stay faded while the bio is centered; fade in once scrolled to */
+      animation-range: entry 50% cover 40%;
+    }
+  }
+}
+
+@keyframes home-archive-grid-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
 .card {
   position: relative;
   aspect-ratio: 480 / 299;

@@ -19,9 +19,10 @@ export function SiteFooter({
   embedded?: boolean;
 } = {}) {
   const pathname = usePathname();
-  const flush = pathname === "/";
+  const flush = pathname === "/" || pathname === "/v1";
   /** Frame story (desktop) has no page footer; scroll mode matches landing. */
-  const hideOnDesktopFrame = !embedded && pathname === "/work/bealls";
+  const hideOnDesktopFrame =
+    !embedded && pathname.startsWith("/work/");
 
   return (
     <footer

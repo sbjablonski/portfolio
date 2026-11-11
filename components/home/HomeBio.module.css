@@ -8,12 +8,22 @@
   box-sizing: border-box;
 }
 
+.bioLight {
+  background: var(--color-landing-intro);
+}
+
+.bioLight .copy {
+  color: var(--color-background);
+}
+
 .inner {
   width: 100%;
   max-width: var(--grid-width-thesis);
 }
 
 .copy {
+  --bio-word-span: 1.2%;
+  --bio-word-fade: 22%;
   margin: 0;
   font-size: var(--type-size-2xl);
   font-weight: var(--font-weight-light);
@@ -21,4 +31,34 @@
   text-align: justify;
   text-align-last: justify;
   color: var(--color-text-primary);
+  view-timeline-name: --home-bio;
+  view-timeline-axis: block;
+}
+
+.word {
+  display: inline;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .word {
+      opacity: 0;
+      animation-name: home-bio-word-in;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --home-bio;
+      animation-range: calc(var(--i) * var(--bio-word-span))
+        calc(var(--i) * var(--bio-word-span) + var(--bio-word-fade));
+    }
+  }
+}
+
+@keyframes home-bio-word-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }

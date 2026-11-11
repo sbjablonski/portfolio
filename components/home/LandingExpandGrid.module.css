@@ -1,0 +1,144 @@
+.grid {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background: var(--color-background);
+  /* Seams come from each panel's centered stroke — no layout gap. */
+  gap: 0;
+}
+
+.row {
+  display: flex;
+  width: 100%;
+  /* No CSS gap — zero-grow items would leave empty black tracks. */
+  gap: 0;
+  height: calc(300 / 1440 * 100vw);
+  min-height: 0;
+  overflow: hidden;
+  transition: height var(--duration-grid-cell-hover) var(--ease-out-expo);
+}
+
+.rowTall {
+  height: calc(100vh * 3 / 4);
+}
+
+.slot {
+  position: relative;
+  /*
+   * flex-grow fills the row at every interpolated frame, so grow + shrink
+   * stay flush with no voids. Set via inline style so it can transition.
+   */
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0%;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  /* Half-stroke frame; neighbors meet as a 2px centered border. */
+  background: var(--color-background);
+  overflow: hidden;
+  transition: flex-grow var(--duration-grid-cell-hover) var(--ease-out-expo);
+}
+
+.slotExpanded {
+  z-index: 1;
+}
+
+.slotCollapsing {
+  pointer-events: none;
+}
+
+.slotEntering {
+  pointer-events: none;
+}
+
+.card {
+  position: absolute;
+  /* 1px inset leaves the slot background as a centered half-border. */
+  inset: 1px;
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--color-background);
+  outline-offset: -2px;
+  z-index: 1;
+}
+
+/* Conceptual color stand-in while expand motion is tuned. */
+.swatch {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.swatchLabel {
+  padding: var(--space-2);
+  color: #fff;
+  font-family: var(--font-family);
+  font-size: var(--type-size-sm);
+  font-weight: var(--font-weight-medium);
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+}
+
+.swatchAbout {
+  background: var(--color-background);
+}
+
+.swatchAbout .swatchLabel {
+  color: var(--color-text-primary);
+  text-shadow: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row,
+  .slot {
+    transition: none;
+  }
+}
+
+.grid[data-reduced-motion] .row,
+.grid[data-reduced-motion] .slot {
+  transition: none;
+}
+
+@media (max-width: 767px) {
+  .row,
+  .rowTall {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+  }
+
+  .slot,
+  .slotExpanded,
+  .slotCollapsing,
+  .slotEntering {
+    width: 100%;
+    flex: none !important;
+    aspect-ratio: 1440 / 300;
+    height: auto;
+    transition: none;
+    pointer-events: auto;
+  }
+
+  .swatch {
+    inset: 0;
+  }
+}

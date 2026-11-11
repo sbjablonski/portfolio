@@ -2,25 +2,28 @@
   position: sticky;
   top: 0;
   z-index: var(--z-index-nav);
+  height: var(--size-nav-height);
   background: var(--color-background);
   color: var(--color-text-primary);
-  opacity: 1;
+  border-bottom: 1px solid var(--color-background);
   transition:
-    opacity var(--duration-nav-shy) var(--ease-nav-shy),
+    height var(--duration-nav-shy) var(--ease-nav-shy),
+    border-bottom-width var(--duration-nav-shy) var(--ease-nav-shy),
     background-color var(--duration-nav-shy) var(--ease-nav-shy),
     color var(--duration-nav-shy) var(--ease-nav-shy);
-  will-change: opacity;
 }
 
 :global(html[data-page-transition]) .nav {
   transition:
-    opacity var(--duration-nav-shy) var(--ease-nav-shy),
+    height var(--duration-nav-shy) var(--ease-nav-shy),
+    border-bottom-width var(--duration-nav-shy) var(--ease-nav-shy),
     background-color var(--duration-page-transition) var(--ease-page-transition),
     color var(--duration-page-transition) var(--ease-page-transition);
 }
 
 .navOverlay {
   background: transparent;
+  border-bottom-color: transparent;
   color: var(--color-background);
 }
 
@@ -33,6 +36,7 @@
 /* Figma Navigation Variant Light — light text over dark full-bleed surfaces. */
 .navOverlayLight {
   background: transparent;
+  border-bottom-color: transparent;
   color: var(--color-text-primary);
 }
 
@@ -43,12 +47,45 @@
 }
 
 .navHidden {
-  opacity: 0;
+  height: 0;
+  border-bottom-width: 0;
+  overflow: hidden;
   pointer-events: none;
 }
 
-/* End frame (789:513) — Figma Navigation is hidden */
-:global(html:has([data-bealls-active-frame="end"])) .nav {
+/* Alt landing — Figma 1175:74: nameplate left, case studies / archive / about right */
+.navLandingAlt {
+  background: var(--color-landing-intro);
+  color: var(--color-background);
+}
+
+.navLandingAlt .wordmark {
+  left: var(--grid-inset-content);
+  transform: none;
+  text-align: left;
+}
+
+.navLandingAlt .caseStudies {
+  left: auto;
+  right: calc(var(--grid-inset-content) + 220px);
+  transform: none;
+}
+
+.navLandingAlt .linkArchive {
+  left: auto;
+  right: calc(var(--grid-inset-content) + 110px);
+  transform: none;
+}
+
+.navLandingAlt .linkAbout {
+  left: auto;
+  right: var(--grid-inset-content);
+  transform: none;
+}
+
+/* End frame — Figma Navigation is hidden */
+:global(html:has([data-bealls-active-frame="end"])) .nav,
+:global(html:has([data-brightspeed-active-frame="end"])) .nav {
   opacity: 0;
   pointer-events: none;
 }
@@ -81,10 +118,100 @@
   transform: translateX(-50%);
 }
 
-.linkCaseStudies {
+.caseStudies {
+  position: absolute;
   left: var(--site-grid-nav-case-studies-center);
   top: 34px;
   transform: translateX(-50%);
+  width: max-content;
+}
+
+.caseStudies .caseStudiesTrigger {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  display: block;
+  width: max-content;
+  appearance: none;
+}
+
+.nav:not(.navOverlay):not(.navOverlayLight) .caseStudiesTrigger:hover {
+  color: var(--color-link-hover);
+}
+
+.caseStudyMenu {
+  position: absolute;
+  left: 0;
+  top: calc(100% + var(--space-3));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  z-index: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav:not(.navOverlay):not(.navOverlayLight) .caseStudyMenu {
+  background: var(--color-background);
+}
+
+.caseStudyMenu[hidden] {
+  display: none;
+}
+
+.caseStudyMenu > li {
+  display: block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .caseStudyMenu:not([hidden]) > li {
+    animation: case-study-item-in var(--duration-nav-case-study-in)
+      var(--ease-in-out-expo) both;
+  }
+
+  .caseStudyMenu:not([hidden]) > li:nth-child(2) {
+    animation-delay: var(--duration-nav-case-study-stagger);
+  }
+
+  .caseStudyMenu:not([hidden]) > li:nth-child(3) {
+    animation-delay: calc(2 * var(--duration-nav-case-study-stagger));
+  }
+}
+
+@keyframes case-study-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--offset-nav-case-study-in));
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.caseStudyItem {
+  position: relative;
+  left: auto;
+  top: auto;
+  transform: none;
+  display: block;
+}
+
+.caseStudyItemStatic {
+  cursor: default;
+  pointer-events: none;
+}
+
+.caseStudyItem.linkCurrent {
+  font-weight: var(--font-weight-medium);
+}
+
+.caseStudyIndex {
+  font-weight: var(--font-weight-bold);
 }
 
 .linkArchive {
@@ -171,9 +298,9 @@
   display: none;
   flex-direction: column;
   justify-content: center;
-  gap: var(--space-1);
+  gap: calc(var(--space-1) / 2);
   width: 22px;
-  height: 36px;
+  height: var(--size-nav-height);
   padding: 0;
   margin: 0;
   border: 0;
@@ -229,6 +356,10 @@
     transition: none;
   }
 
+  .caseStudyMenu > li {
+    animation: none;
+  }
+
   :global(html[data-home-entrance]) .wordmark,
   :global(html[data-home-entrance]) .link,
   :global(html[data-home-entrance]) .hamburger {
@@ -242,11 +373,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: var(--spacing-section-padding-y) var(--grid-padding-x);
+    padding: 0 var(--grid-padding-x);
   }
 
   .link,
-  .wordmark {
+  .wordmark,
+  .caseStudies {
     position: static;
     transform: none;
     width: auto;
@@ -257,8 +389,27 @@
     display: none;
   }
 
+  .mobileCaseStudies {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-2);
+  }
+
+  .mobileCaseStudiesLabel {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    display: block;
+    pointer-events: none;
+  }
+
   .wordmark {
     order: 0;
+    top: auto;
+    font-size: var(--type-size-base);
+    line-height: var(--type-size-base);
   }
 
   .hamburger {
@@ -274,9 +425,19 @@
     left: 0;
     right: 0;
     z-index: 1;
-    padding: 0 var(--grid-padding-x) var(--spacing-section-padding-y);
+    padding: var(--space-2) var(--grid-padding-x);
     background: var(--color-background);
     color: var(--color-text-primary);
+  }
+
+  .navLandingAlt.navMobileOpen {
+    background: var(--color-landing-intro);
+    color: var(--color-background);
+  }
+
+  .navLandingAlt .mobilePanel {
+    background: var(--color-landing-intro);
+    color: var(--color-background);
   }
 
   .navOverlay.navMobileOpen {
@@ -301,10 +462,29 @@
     opacity: 0.7;
   }
 
-  .mobileList {
+  .mobileList,
+  .mobileCaseStudyList {
+    list-style: none;
+    margin: 0;
+    padding: 0;
     display: flex;
     flex-direction: column;
-    gap: 0;
+    align-items: flex-start;
+    gap: var(--space-2);
+    line-height: var(--size-nav-link-leading);
+  }
+
+  .mobileCaseStudyList {
+    padding-left: var(--spacing-tile-gap);
+  }
+
+  .mobileList > li,
+  .mobileCaseStudyList > li {
+    line-height: var(--size-nav-link-leading);
+  }
+
+  .mobileList .link {
+    display: block;
   }
 }
 

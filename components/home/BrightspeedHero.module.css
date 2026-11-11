@@ -1,50 +1,73 @@
+.card,
+.reduced {
+  /* Cols 3–10 — same span as `--site-grid-content-width`. */
+  --inset-width: var(--site-grid-content-width);
+  --hero-height: calc(600 / 1440 * 100vw);
+  position: relative;
+  z-index: 1;
+  display: block;
+  overflow: hidden;
+  margin-inline: auto;
+  background: #fffae6;
+  color: inherit;
+  width: calc(
+    var(--inset-width) +
+      var(--bright-expand) * (100% - var(--inset-width))
+  );
+  height: var(--hero-height);
+  border-radius: calc((1 - var(--bright-expand)) * var(--radius-panel))
+    calc((1 - var(--bright-expand)) * var(--radius-panel)) 0 0;
+}
+
+.card:hover,
+.reduced:hover {
+  color: inherit;
+}
+
+.reduced {
+  --bright-expand: 1;
+  width: 100%;
+  border-radius: 0;
+}
+
 .hero {
   position: relative;
   width: 100%;
-  aspect-ratio: 1440 / 600;
+  height: 100%;
   overflow: hidden;
   background: #fffae6;
-  outline: none;
-  cursor: default;
 }
 
-.vector {
-  display: block;
-  width: 100%;
-  height: 100%;
+.media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
 }
 
-.vector svg {
-  display: block;
-  width: 100%;
-  height: 100%;
+/* Fixed 1440×600 stage — the card crops this; it does not scale with expand. */
+.shot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 100vw;
+  height: calc(600 / 1440 * 100vw);
+  transform: translate(-50%, -50%);
 }
 
-/* Hold/play driven by WAAPI; keep fill so paused end-frame stays visible */
-.vector svg * {
-  animation-fill-mode: both;
-}
+@media (max-width: 1024px) {
+  .card,
+  .reduced {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1440 / 600;
+    border-radius: 0;
+  }
 
-.vector:not(.isPlaying):not(.isHeld) svg * {
-  animation-play-state: paused;
-}
-
-.isPlaying svg * {
-  animation-play-state: running;
-}
-
-.isHeld svg * {
-  animation-play-state: paused;
-}
-
-.fallback {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .vector svg * {
-    animation: none !important;
+  .shot {
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    transform: none;
   }
 }
