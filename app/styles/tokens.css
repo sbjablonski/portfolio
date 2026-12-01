@@ -13,6 +13,7 @@
  *   --bp-md: 768px   (grids collapse)
  *   --bp-lg: 1120px  (full desktop layout)
  *   --bp-xl: 1025px  (Bealls frame story — above tablet)
+ *   --bp-wide: 1700px (home bio narrows to page cols 5–8)
  */
 
 :root {
@@ -23,6 +24,12 @@
   --color-rule: #a3a3a3; /* Figma landing footer hairline (629:1641) */
   /* Landing intro canvas — Figma Desktop Landing (1117:3645) */
   --color-landing-intro: #d6d8da;
+  /* Landing panel surfaces behind motion art — Brightspeed hero, Said Differently hero */
+  --color-landing-brightspeed: #fffae6;
+  --color-landing-said-differently: #d9d9d9;
+  --color-landing-bealls: #aa182c;
+  --color-landing-pizza-hut: #ed001e;
+  --color-landing-dobel: #fffae6;
 
   /* 8px spacing scale */
   --space-1: 8px;
@@ -45,12 +52,18 @@
   --spacing-tile-gap: clamp(0.75rem, 0.38vw + 0.66rem, 1rem);
   /* Body copy — matches section gap on desktop; tightened stacks override below */
   --spacing-copy-gap: var(--spacing-section-gap);
+  /* Clearance above and below the client logo block; matches the bio copy inset (off the 8px scale) */
+  --spacing-logo-block-gap: 204px;
   --grid-padding-x: var(--space-10);
   --grid-inset-content: 60px; /* Figma hero layout guide — exact, not 8px snap */
   --grid-rail-width: 213px;
   --size-bealls-hero-height: 700px;
   --spacing-bealls-hero-gap: 4px; /* Figma hero frame — exact, not 8px snap */
   --size-nav-height: var(--space-10);
+  --scale-nav-text-stretch: 1.5; /* Peak vertical stretch of nav text at full scroll speed */
+  --scale-nav-text-squash: 0.7; /* Deepest squash of nav text on arriving at the top of the page */
+  --blur-nav-text-smear: 1px; /* Blur on nav text at the largest stretch/squash while scrolling */
+  --spacing-nav-footer-fade: 40vh; /* Scroll distance over which the nav fades out before the footer */
   --size-nav-link-leading: 12px; /* Figma nav caps — not on 8px scale */
   --size-nav-wordmark-leading: var(--space-5); /* 40px; Figma wordmark band uses 36px — see nav module */
   --size-footer-height: 300px; /* Figma footer frame */
@@ -138,9 +151,11 @@
   --grid-width-thesis: 752px; /* thesis + meta row block; propose as grid/width-thesis in Figma */
   --spacing-description-meta: var(--space-4);
   --carousel-slide-width: 752px; /* Figma carousel frame width at 1440 canvas */
+  --z-index-page-warp: 80; /* Home scroll-in warp layers — above page content, below the Archive overlay */
   --z-index-overlay: 90; /* Below nav so Archive lightbox keeps the bar usable */
   --z-index-landing-expand: 110; /* Expand-card viewport layer above sticky nav */
-  --duration-overlay-crossfade: 0.5s; /* Archive story overlay image/caption fade */
+  --duration-overlay-crossfade: 0.5s; /* Archive story overlay caption fade */
+  --duration-overlay-slide: 0.9s; /* Archive story overlay slide between frames (ease-out-expo) */
   --duration-case-study-frame-crossfade: 0.75s; /* Bealls v2 frame step crossfade */
   --duration-case-study-rail-fade-out: 0.75s; /* Side rail hide — slower than frame crossfade */
   --duration-case-study-rail-fade-in: 0.75s; /* Side rail reveal — slower than frame crossfade */
@@ -150,6 +165,7 @@
   --duration-nav-shy: var(--duration-grid-cell-hover);
   --ease-nav-shy: var(--ease-out-expo);
   --duration-nav-underline: 0.4s;
+  --duration-nav-entrance: 0.6s; /* Nav bar fade-in after home content loads */
   --duration-nav-case-study-in: 0.28s;
   --duration-nav-case-study-stagger: 0.05s;
   --offset-nav-case-study-in: var(--space-1);
@@ -164,9 +180,14 @@
 
   /* Route transition (Collins-style View Transitions) */
   --duration-page-transition: 0.75s;
+  --duration-page-warp-in: 0.6s; /* Home page warp fades in once its map is ready */
   --ease-page-transition: var(--ease-out-expo);
   --color-page-transition-plate: var(--color-background);
   --scale-page-exit: 0.9;
+  --duration-home-stage-in: 1.2s; /* Home content fade-in after load */
+  --scale-home-stage-stretch: 1.3; /* Vertical stretch the home content settles from */
+  /* Scroll-out fade: ramps over this many element heights, fully faded at the top of the screen */
+  --scroll-fade-steps: 8;
   /* Intro stacks over hero: starts larger, scales down to rest */
   --scale-frame-stack-enter: 1.08;
   --radius-page-exit: 1rem;

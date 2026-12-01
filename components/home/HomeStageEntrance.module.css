@@ -1,0 +1,42 @@
+/*
+ * Home content entrance. Hidden in the server markup until HomeStageEntrance
+ * sees its fonts and above-the-fold images ready; then it fades in from a
+ * vertical stretch and settles to its resting state. The animation uses
+ * backwards fill only, so the finished stage has no transform left on it.
+ */
+/* Anchor at the top: scaling from the middle of a page this tall shifts the whole
+   thing, which reads as a slide rather than a stretch. */
+.stage {
+  transform-origin: 50% 0;
+}
+
+.pending {
+  opacity: 0;
+}
+
+.enter {
+  animation: home-stage-in var(--duration-home-stage-in) var(--ease-out-expo)
+    backwards;
+}
+
+@keyframes home-stage-in {
+  from {
+    opacity: 0;
+    transform: scaleY(var(--scale-home-stage-stretch));
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pending {
+    opacity: 1;
+  }
+
+  .enter {
+    animation: none;
+  }
+}

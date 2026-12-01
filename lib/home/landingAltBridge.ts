@@ -1,14 +1,24 @@
-/** Nav ↔ landing expand grid — About open + soft URL without page transitions. */
+/** Nav ↔ landing expand grid — soft URLs without page transitions. */
 
 type Listener = () => void;
 
 const aboutListeners = new Set<Listener>();
 const pathListeners = new Set<Listener>();
 
-let softPath: "/" | "/about" | null = null;
+/** URL of the saved expand-grid home (`app/v2`). `/` is the Archive now. */
+export const LANDING_HOME_PATH = "/v2" as const;
+
+/** Soft paths that keep the landing-alt expand grid mounted. */
+export type LandingSoftPath = typeof LANDING_HOME_PATH | "/work/corona";
+
+let softPath: LandingSoftPath | null = null;
 
 function notify(listeners: Set<Listener>) {
   listeners.forEach((listener) => listener());
+}
+
+export function isLandingSoftPath(path: string): path is LandingSoftPath {
+  return path === LANDING_HOME_PATH || path === "/work/corona";
 }
 
 export function requestLandingAbout() {
@@ -22,8 +32,8 @@ export function subscribeLandingAbout(listener: Listener) {
   };
 }
 
-/** Soft `/` ↔ `/about` without remounting the page template. */
-export function pushLandingSoftPath(path: "/" | "/about") {
+/** Soft path change without remounting the page template. */
+export function pushLandingSoftPath(path: LandingSoftPath) {
   if (typeof window === "undefined") return;
   softPath = path;
   if (window.location.pathname !== path) {
@@ -32,7 +42,7 @@ export function pushLandingSoftPath(path: "/" | "/about") {
   notify(pathListeners);
 }
 
-export function replaceLandingSoftPath(path: "/" | "/about") {
+export function replaceLandingSoftPath(path: LandingSoftPath) {
   if (typeof window === "undefined") return;
   softPath = path;
   if (window.location.pathname !== path) {
@@ -45,15 +55,15 @@ export function getLandingSoftPath(): string {
   if (typeof window !== "undefined") {
     return window.location.pathname;
   }
-  return softPath ?? "/";
+  return softPath ?? LANDING_HOME_PATH;
 }
 
 export function subscribeLandingSoftPath(listener: Listener) {
   pathListeners.add(listener);
   if (typeof window !== "undefined") {
     const onPop = () => {
-      softPath =
-        window.location.pathname === "/about" ? "/about" : "/";
+      const path = window.location.pathname;
+      softPath = isLandingSoftPath(path) ? path : LANDING_HOME_PATH;
       listener();
     };
     window.addEventListener("popstate", onPop);
@@ -69,6 +79,53 @@ export function subscribeLandingSoftPath(listener: Listener) {
 
 /** True when the click should stay on the landing concept (no page transition). */
 export function isLandingSoftNav(fromPath: string, toPath: string) {
-  const soft = new Set(["/", "/about"]);
-  return soft.has(fromPath) && soft.has(toPath);
+  return isLandingSoftPath(fromPath) && isLandingSoftPath(toPath);
+}
+
+/** Infinite-scroll wrap — shy nav should ignore the teleport delta. */
+let landingScrollWrap = false;
+
+export function beginLandingScrollWrap() {
+  landingScrollWrap = true;
+}
+
+export function endLandingScrollWrap() {
+  landingScrollWrap = false;
+}
+
+export function isLandingScrollWrap() {
+  return landingScrollWrap;
+}
+
+/**
+ * Seam snap-close removes height above the viewport (reads as scroll-up).
+ * Keep the shy nav collapsed so the soft `/` restore isn't noticed.
+ */
+const navRevealSuppressListeners = new Set<Listener>();
+let navRevealSuppressed = false;
+let navRevealSuppressTimer: number | null = null;
+
+export function suppressLandingNavReveal(durationMs = 600) {
+  navRevealSuppressed = true;
+  notify(navRevealSuppressListeners);
+  if (typeof window === "undefined") return;
+  if (navRevealSuppressTimer !== null) {
+    window.clearTimeout(navRevealSuppressTimer);
+  }
+  navRevealSuppressTimer = window.setTimeout(() => {
+    navRevealSuppressTimer = null;
+    navRevealSuppressed = false;
+    notify(navRevealSuppressListeners);
+  }, durationMs);
+}
+
+export function isLandingNavRevealSuppressed() {
+  return navRevealSuppressed;
+}
+
+export function subscribeLandingNavRevealSuppress(listener: Listener) {
+  navRevealSuppressListeners.add(listener);
+  return () => {
+    navRevealSuppressListeners.delete(listener);
+  };
 }

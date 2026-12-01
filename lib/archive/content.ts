@@ -2,14 +2,34 @@
 
 export type ArchiveMotion = "divvy" | "kings-road";
 
+/** Hover-to-play panel art shared with the v2 expand grid. */
+export type ArchiveArt = "brightspeed" | "said-differently" | "bealls";
+
 export type ArchiveSlide = {
   src: string;
   width: number;
   height: number;
 };
 
+/** Case-study motion panel rendered live in a story frame (see `ArchiveLiveFrame`). */
+export type ArchiveLiveKind =
+  | "bealls-kop"
+  | "bealls-social"
+  | "bealls-posters"
+  | "bealls-email"
+  | "florida-kop"
+  | "florida-social"
+  | "florida-posters"
+  | "florida-email"
+  | "hc-kop"
+  | "hc-social"
+  | "hc-email";
+
 export type ArchiveStoryFrame = {
+  /** Still frame; also the peek thumbnail when `live` is set. */
   src: string;
+  /** Replaces the still with the animated case-study panel while active. */
+  live?: ArchiveLiveKind;
   width: number;
   height: number;
   description: string;
@@ -30,6 +50,10 @@ export type ArchiveTile = {
   background?: string;
   motion?: ArchiveMotion;
   marqueeSrc?: string;
+  /** Hover-to-play WebM; `image` is the poster and reduced-motion frame. */
+  video?: string;
+  /** Live panel art (`image` is only a static stand-in). */
+  art?: ArchiveArt;
   slides?: readonly ArchiveSlide[];
   /** Fade-on-scroll overlay (Corona, Pizza Hut); distinct from the horizontal carousel. */
   story?: readonly ArchiveStoryFrame[];
@@ -59,7 +83,8 @@ const kingsRoadSlides = [
 const coronaPlaceholder =
   "Bealls' identity is built on eclecticism—two palettes, two typefaces, textiles, and holding shapes that flex from brand message to promotional shout without losing the thread.";
 
-const coronaStory = [
+/** Shared with landing expand carousel (Corona pilot). */
+export const coronaStory = [
   {
     src: "/archive/slides/corona/01.png",
     width: 1920,
@@ -96,7 +121,8 @@ const coronaStory = [
   },
 ] as const;
 
-const pizzaHutStory = [
+/** Shared with landing expand carousel (Pizza Hut). */
+export const pizzaHutStory = [
   {
     src: "/archive/slides/pizza-hut/01.png",
     width: 1920,
@@ -133,10 +159,250 @@ const pizzaHutStory = [
   },
 ] as const;
 
+/** Shared with landing expand carousel (Divvy). */
+export const divvyStory = [
+  {
+    src: "/archive/slides/divvy/01.png",
+    width: 624,
+    height: 388,
+    description: coronaPlaceholder,
+  },
+  {
+    src: "/archive/slides/divvy/02.png",
+    width: 152,
+    height: 254,
+    description:
+      "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.",
+  },
+] as const;
+
+/** Brightspeed case study art frames (KOP + applications). Captions are placeholders. */
+export const brightspeedStory = [
+  {
+    src: "/archive/slides/brightspeed/01.jpg",
+    width: 1920,
+    height: 1080,
+    description: coronaPlaceholder,
+  },
+  {
+    src: "/archive/slides/brightspeed/02.jpg",
+    width: 1920,
+    height: 1080,
+    description: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.",
+  },
+  {
+    src: "/archive/slides/brightspeed/03.jpg",
+    width: 1920,
+    height: 1080,
+    description: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.",
+  },
+  {
+    src: "/archive/slides/brightspeed/04.jpg",
+    width: 1920,
+    height: 1080,
+    description: "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam.",
+  },
+  {
+    src: "/archive/slides/brightspeed/05.jpg",
+    width: 1920,
+    height: 1080,
+    description: "Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea.",
+  },
+  {
+    src: "/archive/slides/brightspeed/06.jpg",
+    width: 1920,
+    height: 1080,
+    description: coronaPlaceholder,
+  },
+  {
+    src: "/archive/slides/brightspeed/07.jpg",
+    width: 1920,
+    height: 1080,
+    description: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.",
+  },
+  {
+    src: "/archive/slides/brightspeed/08.jpg",
+    width: 1920,
+    height: 1080,
+    description: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.",
+  },
+] as const;
+
+/** Bealls case study art frames (Bealls, Florida, Home Centric). Captions are placeholders. */
+export const beallsStory = [
+  {
+    src: "/archive/slides/bealls/01.jpg",
+    live: "bealls-kop",
+    width: 1920,
+    height: 1080,
+    description: coronaPlaceholder,
+  },
+  {
+    src: "/archive/slides/bealls/02.jpg",
+    live: "bealls-social",
+    width: 1920,
+    height: 1080,
+    description: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.",
+  },
+  {
+    src: "/archive/slides/bealls/03.jpg",
+    width: 1920,
+    height: 1080,
+    description: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.",
+  },
+  {
+    src: "/archive/slides/bealls/04.jpg",
+    live: "bealls-posters",
+    width: 1920,
+    height: 1080,
+    description: "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam.",
+  },
+  {
+    src: "/archive/slides/bealls/05.jpg",
+    width: 1920,
+    height: 1080,
+    description: "Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea.",
+  },
+  {
+    src: "/archive/slides/bealls/06.jpg",
+    live: "bealls-email",
+    width: 1920,
+    height: 1080,
+    description: coronaPlaceholder,
+  },
+  {
+    src: "/archive/slides/bealls/07.jpg",
+    live: "florida-kop",
+    width: 1920,
+    height: 1080,
+    description: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.",
+  },
+  {
+    src: "/archive/slides/bealls/08.jpg",
+    live: "florida-posters",
+    width: 1920,
+    height: 1080,
+    description: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.",
+  },
+  {
+    src: "/archive/slides/bealls/09.jpg",
+    width: 1920,
+    height: 1080,
+    description: "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam.",
+  },
+  {
+    src: "/archive/slides/bealls/10.jpg",
+    live: "florida-social",
+    width: 1920,
+    height: 1080,
+    description: "Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea.",
+  },
+  {
+    src: "/archive/slides/bealls/11.jpg",
+    width: 1920,
+    height: 1080,
+    description: coronaPlaceholder,
+  },
+  {
+    src: "/archive/slides/bealls/12.jpg",
+    live: "florida-email",
+    width: 1920,
+    height: 1080,
+    description: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.",
+  },
+  {
+    src: "/archive/slides/bealls/13.jpg",
+    live: "hc-kop",
+    width: 1920,
+    height: 1080,
+    description: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.",
+  },
+  {
+    src: "/archive/slides/bealls/14.jpg",
+    live: "hc-social",
+    width: 1920,
+    height: 1080,
+    description: "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam.",
+  },
+  {
+    src: "/archive/slides/bealls/15.jpg",
+    width: 1920,
+    height: 1080,
+    description: "Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea.",
+  },
+  {
+    src: "/archive/slides/bealls/16.jpg",
+    width: 1920,
+    height: 1080,
+    description: coronaPlaceholder,
+  },
+  {
+    src: "/archive/slides/bealls/17.jpg",
+    live: "hc-email",
+    width: 1920,
+    height: 1080,
+    description: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.",
+  },
+] as const;
+
+/** Feature panels above the bio — same `full` tile as Corona. */
+export const archiveFeatureRows: readonly ArchiveRow[] = [
+  {
+    id: "row-brightspeed",
+    variant: "full",
+    tiles: [
+      {
+        id: "brightspeed",
+        label: "Brightspeed",
+        image: "/home/landing-alt/brightspeed.png",
+        art: "brightspeed",
+        story: brightspeedStory,
+        storyMeta: {
+          client: "Brightspeed",
+          agency: "Said Differently",
+          date: "2026",
+          role: "Design Director",
+        },
+      },
+    ],
+  },
+  {
+    id: "row-said-differently",
+    variant: "full",
+    tiles: [
+      {
+        id: "said-differently",
+        label: "Said Differently",
+        image: "/home/landing-alt/said-differently.png",
+        art: "said-differently",
+      },
+    ],
+  },
+  {
+    id: "row-bealls",
+    variant: "full",
+    tiles: [
+      {
+        id: "bealls",
+        label: "Bealls Inc.",
+        image: "/home/landing-alt/bealls.png",
+        art: "bealls",
+        story: beallsStory,
+        storyMeta: {
+          client: "Bealls Inc.",
+          agency: "Said Differently",
+          date: "2025",
+          role: "Design Director",
+        },
+      },
+    ],
+  },
+];
+
 export const archiveRows: readonly ArchiveRow[] = [
   {
-    id: "row-corona",
-    variant: "full",
+    id: "row-corona-pizza-hut",
+    variant: "half",
     tiles: [
       {
         id: "corona",
@@ -150,12 +416,6 @@ export const archiveRows: readonly ArchiveRow[] = [
           role: "Assoc. Design Director",
         },
       },
-    ],
-  },
-  {
-    id: "row-pizza-hut",
-    variant: "full",
-    tiles: [
       {
         id: "pizza-hut",
         label: "Pizza Hut",
@@ -171,25 +431,26 @@ export const archiveRows: readonly ArchiveRow[] = [
     ],
   },
   {
-    id: "row-usaf",
-    variant: "full",
-    tiles: [
-      {
-        id: "usaf",
-        label: "U.S. Air Force",
-        image: "/archive/tiles/usaf.png",
-      },
-    ],
-  },
-  {
-    id: "row-philadelphia-divvy",
+    id: "row-dobel-philadelphia",
     variant: "half",
     tiles: [
+      {
+        id: "dobel",
+        label: "Maestro Dobel Tequila",
+        image: "/home/landing-alt/dobel.png",
+        video: "/home/landing-alt/dobel-logo.webm",
+      },
       {
         id: "philadelphia",
         label: "Philadelphia",
         image: "/archive/tiles/philadelphia.png",
       },
+    ],
+  },
+  {
+    id: "row-divvy-jcae",
+    variant: "half",
+    tiles: [
       {
         id: "divvy",
         label: "Divvy",
@@ -199,21 +460,10 @@ export const archiveRows: readonly ArchiveRow[] = [
         marqueeSrc: "/archive/marquees/divvy-box.png",
         slides: divvySlides,
       },
-    ],
-  },
-  {
-    id: "row-jcae-classico",
-    variant: "half",
-    tiles: [
       {
         id: "jcae",
         label: "Just Crack an Egg",
         image: "/archive/tiles/jcae.png",
-      },
-      {
-        id: "tomato-classico",
-        label: "Tomato Classico",
-        image: "/archive/tiles/tomato-classico.png",
       },
     ],
   },
@@ -271,13 +521,15 @@ export const archiveRows: readonly ArchiveRow[] = [
 ];
 
 export const archiveTilesById: Record<string, ArchiveTile> = Object.fromEntries(
-  archiveRows.flatMap((row) => row.tiles.map((tile) => [tile.id, tile])),
+  [...archiveFeatureRows, ...archiveRows].flatMap((row) =>
+    row.tiles.map((tile) => [tile.id, tile]),
+  ),
 );
 
 export const ARCHIVE_PROJECT_PARAM = "project";
 
 export function archiveProjectHref(id: string) {
-  return `/archive?${ARCHIVE_PROJECT_PARAM}=${encodeURIComponent(id)}`;
+  return `/?${ARCHIVE_PROJECT_PARAM}=${encodeURIComponent(id)}`;
 }
 
 export function resolveArchiveProject(

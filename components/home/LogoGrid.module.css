@@ -1,0 +1,79 @@
+/*
+ * Client logo block, placed before the footer on the home page. Six page columns
+ * (cols 4–9 at desktop), centred; each cell is 2 columns wide at the Figma 2:1 ratio.
+ */
+.block {
+  padding-block: var(--spacing-logo-block-gap);
+  padding-inline: var(--grid-padding-x);
+  box-sizing: border-box;
+}
+
+/*
+ * Fade by row: each cell has its own view timeline, and cells in a row share a
+ * position, so a row fades together. The ramp spans --scroll-fade-steps cell
+ * heights and ends at the top of the screen: the row at the top is fully faded,
+ * and each row below is exponentially less so.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cell {
+      animation-name: logo-row-exit;
+      animation-timing-function: var(--ease-in-expo);
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: exit calc(var(--scroll-fade-steps) * -100%) exit 0%;
+    }
+  }
+}
+
+@keyframes logo-row-exit {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .grid {
+    width: calc(6 * var(--site-grid-tablet-col-width));
+  }
+}
+
+@media (min-width: 1025px) {
+  .grid {
+    width: calc(6 * var(--site-grid-col-width));
+  }
+}
+
+.cell {
+  position: relative;
+  aspect-ratio: 2 / 1;
+}
+
+.logo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* Yum! mark: a third of the cell width, centred (Figma layout). */
+.mark {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 33.333%;
+  height: auto;
+}

@@ -110,7 +110,9 @@ export function ArchiveOverlay({
           </motion.button>
         )}
         <motion.div
-          className={story ? styles.story : styles.carousel}
+          className={
+            story ? styles.story : styles.carousel
+          }
           initial={{ opacity: reducedMotion ? 1 : 0 }}
           animate={{ opacity: 1, transition: fadeIn }}
           exit={{ opacity: 0, transition: fadeOut }}

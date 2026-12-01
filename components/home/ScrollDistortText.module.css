@@ -1,0 +1,164 @@
+@property --distort-bend {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --distort-stretch {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+
+@property --distort-shift {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+.root {
+  position: relative;
+  display: block;
+  margin: 0;
+  font-size: var(--type-size-2xl);
+  font-weight: var(--font-weight-light);
+  line-height: var(--line-height-landing);
+  color: var(--color-text-primary);
+}
+
+/* Inline-block so transform applies; spaces stay outside for justification. */
+.word {
+  display: inline-block;
+}
+
+/* Static state is the final frame; motion only where view() timelines run. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .word {
+      /* Edge rise/drop of the arc at full bend (bend ±1, |x| = 1). */
+      --distort-arc: 0.45em;
+      transform: translateY(
+          calc(
+            var(--distort-shift) * 1em + var(--distort-bend) * var(--x, 0) *
+              var(--x, 0) * var(--distort-arc)
+          )
+        )
+        rotate(
+          atan2(
+            calc(2 * var(--distort-bend) * var(--x, 0) * var(--distort-arc)),
+            var(--half-w, 50vw)
+          )
+        )
+        scaleY(var(--distort-stretch));
+      animation-name: scroll-distort-in;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+  }
+}
+
+/*
+ * Scroll-out fade, line by line. Each word runs its own view() timeline, so words
+ * on one line fade together. The fade ramps over --scroll-fade-steps element
+ * heights and ends at the top of the screen: the line at the top is fully faded,
+ * and each line below is exponentially less so. It sits on an inner span so it
+ * does not fight the scroll-in's opacity on the word.
+ */
+.exitFade {
+  display: inline-block;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .exitFade {
+      animation-name: scroll-fade-out;
+      animation-timing-function: var(--ease-in-expo);
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: exit calc(var(--scroll-fade-steps) * -100%) exit 0%;
+    }
+  }
+}
+
+@keyframes scroll-fade-out {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+/*
+ * Same scroll-in for whole objects (tiles, panels): the shared keyframes drive
+ * blur, fade, stretch, rise, and a tilt that stands in for the text's arc. The
+ * range ends as the object finishes entering, so it is sharp once fully in view.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .block {
+      --distort-block-shift: var(--space-6);
+      --distort-block-tilt: 7deg;
+      --distort-block-perspective: 1400px;
+      /* Share of the text's stretch applied to an object (1 = same as text). */
+      --distort-block-stretch-gain: 1;
+      transform: perspective(var(--distort-block-perspective))
+        translateY(calc(var(--distort-shift) * var(--distort-block-shift) * 2))
+        rotateX(calc(var(--distort-bend) * var(--distort-block-tilt)))
+        scaleY(
+          calc(1 + (var(--distort-stretch) - 1) * var(--distort-block-stretch-gain))
+        );
+      animation-name: scroll-distort-in;
+      animation-timing-function: linear;
+      /* No forwards fill: once past the range the base (flat, sharp) style applies. */
+      animation-fill-mode: backwards;
+      animation-timeline: view();
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+
+/* PageWarp replaces both per-element versions with one viewport-space warp. */
+:global(html[data-page-warp]) .word,
+:global(html[data-page-warp]) .block {
+  animation: none;
+  transform: none;
+}
+
+/* Negative bend = concave (edges up), positive = convex (edges down). */
+@keyframes scroll-distort-in {
+  0% {
+    opacity: 0.4;
+    filter: blur(5px);
+    --distort-bend: -1;
+    --distort-stretch: 1.3;
+    --distort-shift: 0.5;
+  }
+
+  30% {
+    opacity: 0.7;
+    filter: blur(3px);
+    --distort-bend: -0.7;
+    --distort-stretch: 1.2;
+    --distort-shift: 0.32;
+  }
+
+  65% {
+    opacity: 0.95;
+    filter: blur(1px);
+    --distort-bend: 0.6;
+    --distort-stretch: 1.06;
+    --distort-shift: 0.1;
+  }
+
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    --distort-bend: 0;
+    --distort-stretch: 1;
+    --distort-shift: 0;
+  }
+}

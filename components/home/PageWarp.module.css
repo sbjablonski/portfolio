@@ -1,0 +1,61 @@
+/*
+ * One viewport-space distortion for the whole page. Three fixed layers sit over
+ * the scrolling content and only act on what is behind them, so anything that
+ * scrolls into the lower half bends, stretches, blurs, and fades, then settles
+ * flat as it rises — the same arc as ScrollDistortText, applied to everything.
+ *
+ *   .warp    SVG displacement (bend + stretch + drop) from a generated map
+ *   .soften  blur, ramping in toward the bottom edge
+ *   .fade    dims toward the page background at the bottom edge
+ *
+ * Band geometry mirrors BAND_TOP in PageWarp.tsx: the warp lives in the last
+ * quarter of the frame, starting at 75%.
+ */
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.warp,
+.soften,
+.fade {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: var(--z-index-page-warp);
+  /* Hidden until the first displacement map has decoded (PageWarp sets .ready). */
+  opacity: 0;
+  transition: opacity var(--duration-page-warp-in) var(--ease-out-expo);
+}
+
+.warp.ready,
+.soften.ready,
+.fade.ready {
+  opacity: 1;
+}
+
+.warp {
+  backdrop-filter: url(#page-warp);
+  /* Field is zero above the band; the mask keeps that region untouched and crisp. */
+  mask-image: linear-gradient(to bottom, transparent 73%, #000 77%);
+}
+
+.soften {
+  --page-warp-blur: 0px;
+  backdrop-filter: blur(var(--page-warp-blur));
+  mask-image: linear-gradient(to bottom, transparent 79%, #000 100%);
+}
+
+.fade {
+  /* Opacity keyframes 0.4 / 0.7 / 0.95 / 1 → page-background cover 60 / 30 / 5 / 0%. */
+  background: linear-gradient(
+    to bottom,
+    transparent 75%,
+    color-mix(in srgb, var(--color-background) 5%, transparent) 83.75%,
+    color-mix(in srgb, var(--color-background) 30%, transparent) 92.5%,
+    color-mix(in srgb, var(--color-background) 60%, transparent) 100%
+  );
+}

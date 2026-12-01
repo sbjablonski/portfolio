@@ -12,13 +12,20 @@
   background: var(--color-landing-intro);
 }
 
-.bioLight .copy {
+.bioLight .copy,
+.bioLight .copyDistort {
   color: var(--color-background);
 }
 
 .inner {
   width: 100%;
   max-width: var(--grid-width-thesis);
+}
+/* Wide desktop (breakpoints.wide): the bio sits on page cols 5–8, centred. */
+@media (min-width: 1700px) {
+  .inner {
+    max-width: calc(4 * var(--site-grid-col-width));
+  }
 }
 
 .copy {
@@ -33,6 +40,11 @@
   color: var(--color-text-primary);
   view-timeline-name: --home-bio;
   view-timeline-axis: block;
+}
+
+.copyDistort {
+  text-align: justify;
+  text-align-last: justify;
 }
 
 .word {

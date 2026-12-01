@@ -1,0 +1,89 @@
+.interactive {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline: none;
+  cursor: default;
+}
+
+.fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.cover {
+  position: relative;
+  overflow: hidden;
+}
+
+.cover .vector,
+.cover .vector svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.washLayer,
+.lockupLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.washLayer {
+  pointer-events: none;
+}
+
+.washLayer :global([id$="Consumer_Registered"]) {
+  visibility: hidden;
+}
+
+.lockupLayer :global([id$="Rectangle_1"]),
+.lockupLayer :global([data-figma-skip-parse]),
+.lockupLayer :global(path[id$="Vector"]) {
+  visibility: hidden;
+}
+
+.vector {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.vector svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Hold/play driven by WAAPI; keep fill so paused end-frame stays visible */
+.vector svg * {
+  animation-fill-mode: both;
+}
+
+.holdHover .vector:not(.isPlaying):not(.isHeld) svg * {
+  animation-play-state: paused;
+}
+
+.isPlaying svg * {
+  animation-play-state: running;
+}
+
+.isHeld svg * {
+  animation-play-state: paused;
+}
+
+.fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vector svg * {
+    animation: none !important;
+  }
+}

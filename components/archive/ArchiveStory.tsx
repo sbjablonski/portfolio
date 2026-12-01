@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import type { ArchiveStoryFrame, ArchiveStoryMeta } from "@/lib/archive/content";
+import { preloadFrameWindow } from "@/lib/case-study/preloadFrameAssets";
+import { ArchiveLiveFrame, archiveLiveSvgs } from "./ArchiveLiveFrame";
 import { MetaRow } from "@/components/case-study/MetaRow";
 import styles from "./ArchiveStory.module.css";
 
@@ -30,6 +32,17 @@ export function ArchiveStory({
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
   const count = frames.length;
 
+  // Warm the motion panels around the active frame so each plays on arrival.
+  useEffect(() => {
+    preloadFrameWindow(
+      frames.map((frame) => ({
+        panelSvgs: frame.live ? archiveLiveSvgs(frame.live) : [],
+      })),
+      index,
+      2,
+    );
+  }, [frames, index]);
+
   const goTo = useCallback(
     (next: number) => {
       if (count === 0) return false;
@@ -45,10 +58,15 @@ export function ArchiveStory({
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      const key = event.key.toLowerCase();
+
       if (
         event.key === "ArrowDown" ||
         event.key === "PageDown" ||
-        event.key === "ArrowRight"
+        event.key === "ArrowRight" ||
+        key === "s" ||
+        key === "d"
       ) {
         event.preventDefault();
         goTo(index + 1);
@@ -57,7 +75,9 @@ export function ArchiveStory({
       if (
         event.key === "ArrowUp" ||
         event.key === "PageUp" ||
-        event.key === "ArrowLeft"
+        event.key === "ArrowLeft" ||
+        key === "w" ||
+        key === "a"
       ) {
         event.preventDefault();
         goTo(index - 1);
@@ -123,8 +143,15 @@ export function ArchiveStory({
     else if (delta <= -SWIPE_THRESHOLD) goTo(index - 1);
   };
 
-  const prevFrame = count > 1 ? frames[(index - 1 + count) % count] : null;
-  const nextFrame = count > 1 ? frames[(index + 1) % count] : null;
+  // Each frame sits on a shared track at a signed step offset from the active
+  // one (wrapping the short way round). Steps beyond ±2 park off-screen and
+  // hidden so a wrap never sweeps across the stage.
+  const half = Math.floor(count / 2);
+  const offsets = frames.map(
+    (_, frameIndex) => ((frameIndex - index + count + half) % count) - half,
+  );
+  const hasPrev = offsets.includes(-1);
+  const hasNext = offsets.includes(1);
 
   return (
     <div
@@ -147,61 +174,55 @@ export function ArchiveStory({
         </div>
       ) : null}
       <div className={styles.stageWrap}>
-        {prevFrame ? (
+        <div className={styles.stage}>
+          {frames.map((frame, frameIndex) => {
+            const offset = offsets[frameIndex];
+            const step = Math.max(-2, Math.min(2, offset));
+            const active = frameIndex === index;
+            return (
+              <div
+                className={`${styles.frame}${active ? ` ${styles.frameActive}` : ""}${Math.abs(offset) === 1 ? ` ${styles.framePeek}` : ""}${Math.abs(offset) > 2 ? ` ${styles.frameFar}` : ""}`}
+                style={{ "--frame-step": step } as React.CSSProperties}
+                key={frame.src}
+                aria-hidden={!active}
+              >
+                {frame.live ? (
+                  <ArchiveLiveFrame
+                    kind={frame.live}
+                    active={active}
+                    near={Math.abs(offset) <= 2}
+                  />
+                ) : (
+                  <Image
+                    className={styles.image}
+                    src={frame.src}
+                    alt={active ? label : ""}
+                    width={frame.width}
+                    height={frame.height}
+                    sizes="52vw"
+                    draggable={false}
+                    priority={frameIndex === 0}
+                  />
+                )}
+              </div>
+            );
+          })}
+        </div>
+        {hasPrev ? (
           <button
             type="button"
-            className={`${styles.stage} ${styles.peek} ${styles.peekPrev}`}
+            className={`${styles.peek} ${styles.peekPrev}`}
             onClick={() => goTo(index - 1)}
             aria-label="Previous"
-          >
-            <Image
-              className={styles.image}
-              src={prevFrame.src}
-              alt=""
-              width={prevFrame.width}
-              height={prevFrame.height}
-              sizes="52vw"
-              draggable={false}
-            />
-          </button>
+          />
         ) : null}
-        <div className={styles.stage}>
-          {frames.map((frame, frameIndex) => (
-            <div
-              className={`${styles.frame}${frameIndex === index ? ` ${styles.frameActive}` : ""}`}
-              key={frame.src}
-              aria-hidden={frameIndex !== index}
-            >
-              <Image
-                className={styles.image}
-                src={frame.src}
-                alt={frameIndex === index ? label : ""}
-                width={frame.width}
-                height={frame.height}
-                sizes="52vw"
-                draggable={false}
-                priority={frameIndex === 0}
-              />
-            </div>
-          ))}
-        </div>
-        {nextFrame ? (
+        {hasNext ? (
           <button
             type="button"
-            className={`${styles.stage} ${styles.peek} ${styles.peekNext}`}
+            className={`${styles.peek} ${styles.peekNext}`}
             onClick={() => goTo(index + 1)}
             aria-label="Next"
-          >
-            <Image
-              className={styles.image}
-              src={nextFrame.src}
-              alt=""
-              width={nextFrame.width}
-              height={nextFrame.height}
-              sizes="52vw"
-              draggable={false}
-            />
-          </button>
+          />
         ) : null}
       </div>
       <div className={styles.caption} aria-live="polite">

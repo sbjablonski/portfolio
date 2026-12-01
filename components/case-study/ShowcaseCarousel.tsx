@@ -37,8 +37,8 @@ function initialScrollLeft(scroller: HTMLElement, setWidth: number, centerIndex 
   );
 }
 
-/** Slide id nearest the viewport center (peeks stay dimmed). */
-function findCenteredSlideId(scroller: HTMLElement): string | null {
+/** Logical slide index nearest the viewport center (peeks stay dimmed). */
+function findCenteredSlideIndex(scroller: HTMLElement): number | null {
   const slides = [
     ...scroller.querySelectorAll<HTMLElement>(`.${styles.slide}`),
   ];
@@ -47,7 +47,7 @@ function findCenteredSlideId(scroller: HTMLElement): string | null {
   const scrollerRect = scroller.getBoundingClientRect();
   const viewportCenter = scrollerRect.left + scrollerRect.width / 2;
 
-  let bestId: string | null = null;
+  let bestIndex: number | null = null;
   let bestDist = Infinity;
 
   for (const slide of slides) {
@@ -55,11 +55,12 @@ function findCenteredSlideId(scroller: HTMLElement): string | null {
     const dist = Math.abs(rect.left + rect.width / 2 - viewportCenter);
     if (dist < bestDist) {
       bestDist = dist;
-      bestId = slide.dataset.slideId ?? null;
+      const parsed = Number.parseInt(slide.dataset.slideIndex ?? "", 10);
+      bestIndex = Number.isFinite(parsed) ? parsed : null;
     }
   }
 
-  return bestId;
+  return bestIndex;
 }
 
 /**
@@ -87,17 +88,19 @@ export function ShowcaseCarousel({
   const isAdjustingRef = useRef(false);
   const hoveringRef = useRef(false);
   const reducedMotionRef = useRef(false);
-  /** React-owned so re-renders cannot wipe full-opacity on the focused slide. */
-  const [activeSlideId, setActiveSlideId] = useState<string | null>(null);
-  const activeSlideIdRef = useRef<string | null>(null);
-  activeSlideIdRef.current = activeSlideId;
+  /** Logical index so every clone of the focused slide stays at full opacity. */
+  const [activeSlideIndex, setActiveSlideIndex] = useState(() =>
+    slides.length > 1 ? 1 : 0,
+  );
+  const activeSlideIndexRef = useRef(activeSlideIndex);
+  activeSlideIndexRef.current = activeSlideIndex;
 
   const syncActiveSlide = () => {
     const scroller = scrollerRef.current;
     if (!scroller) return;
-    const next = findCenteredSlideId(scroller);
-    if (next !== activeSlideIdRef.current) {
-      setActiveSlideId(next);
+    const next = findCenteredSlideIndex(scroller);
+    if (next != null && next !== activeSlideIndexRef.current) {
+      setActiveSlideIndex(next);
     }
   };
 
@@ -118,6 +121,7 @@ export function ShowcaseCarousel({
       }
 
       syncActiveSlide();
+      requestAnimationFrame(syncActiveSlide);
     };
 
     applyLayout(true);
@@ -223,13 +227,14 @@ export function ShowcaseCarousel({
             aria-hidden={setIndex !== 1 ? true : undefined}
           >
             {slides.map((slide, slideIndex) => {
-              const slideId = `${setIndex}-${slideIndex}`;
-              const isActive = activeSlideId === slideId;
+              const isActive = slideIndex === activeSlideIndex;
+              const isAccessible = setIndex === 1 && isActive;
               return (
                 <div
-                  className={`${styles.slide}${isActive ? ` ${styles.slideActive}` : ""}`}
+                  className={styles.slide}
                   key={`${setIndex}-${slide.src}`}
-                  data-slide-id={slideId}
+                  data-slide-index={String(slideIndex)}
+                  data-active={isActive ? "true" : "false"}
                   style={
                     slide.designWidth
                       ? ({
@@ -241,12 +246,12 @@ export function ShowcaseCarousel({
                   <Image
                     className={styles.image}
                     src={slide.src}
-                    alt={isActive ? alt : ""}
+                    alt={isAccessible ? alt : ""}
                     width={slide.width}
                     height={slide.height}
                     sizes="52vw"
                     draggable={false}
-                    aria-hidden={!isActive}
+                    aria-hidden={isAccessible ? undefined : true}
                   />
                 </div>
               );

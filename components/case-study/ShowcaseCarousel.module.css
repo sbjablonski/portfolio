@@ -43,7 +43,7 @@
   transition: opacity var(--duration-overlay-crossfade) var(--ease-out-expo);
 }
 
-.slideActive {
+.slide[data-active="true"] {
   opacity: 1;
 }
 

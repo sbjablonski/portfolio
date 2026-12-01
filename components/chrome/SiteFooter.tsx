@@ -2,11 +2,11 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { LANDING_HOME_PATH } from "@/lib/home/landingAltBridge";
 import styles from "./SiteFooter.module.css";
 
 const footerLinks = [
   { label: "Home", href: "/" },
-  { label: "Archive", href: "/archive" },
   { label: "LinkedIn", href: "https://www.linkedin.com/", external: true },
   { label: "Case Studies", href: "/work/bealls" },
   { label: "About", href: "/about" },
@@ -19,10 +19,18 @@ export function SiteFooter({
   embedded?: boolean;
 } = {}) {
   const pathname = usePathname();
-  const flush = pathname === "/" || pathname === "/v1";
+  const flush = pathname === "/v1";
   /** Frame story (desktop) has no page footer; scroll mode matches landing. */
   const hideOnDesktopFrame =
     !embedded && pathname.startsWith("/work/");
+  /** Alt landing uses infinite scroll — no page footer. */
+  const hideLandingAlt =
+    !embedded && pathname === LANDING_HOME_PATH;
+
+  /** Home: full-screen footer so its content centers when scrolled to the end. */
+  const centered = !embedded && pathname === "/";
+
+  if (hideLandingAlt) return null;
 
   return (
     <footer
@@ -30,6 +38,7 @@ export function SiteFooter({
       className={[
         styles.footer,
         flush ? styles.flush : "",
+        centered ? styles.centered : "",
         hideOnDesktopFrame ? styles.hideOnDesktopFrame : "",
         embedded ? styles.embedded : "",
       ]

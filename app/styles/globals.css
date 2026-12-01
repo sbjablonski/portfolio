@@ -27,6 +27,8 @@ html:has([data-page="not-found"]) {
 }
 
 body {
+  /* Lets the sticky nav read the footer's view timeline (nav fades out before the footer). */
+  timeline-scope: --site-footer;
   background: var(--color-background);
   color: var(--color-text-primary);
   font-family: var(--font-family);

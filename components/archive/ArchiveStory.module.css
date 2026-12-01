@@ -43,21 +43,20 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: var(--radius-panel);
-  background: var(--color-background);
-  pointer-events: auto;
 }
 
+/* Hit areas over the neighbouring frames, which sit beside the stage on the track. */
 .peek {
   position: absolute;
   top: 0;
+  width: 100%;
   height: 100%;
   padding: 0;
   border: 0;
+  border-radius: var(--radius-panel);
+  background: transparent;
   cursor: pointer;
   pointer-events: auto;
-  opacity: var(--opacity-overlay-peek);
 }
 
 .peek:focus-visible {
@@ -73,19 +72,45 @@
   left: calc(100% + var(--spacing-overlay-peek));
 }
 
-.frame,
+/* One shared track: every frame slides by whole steps (frame width + peek gap). */
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--color-background);
+  /* Stacked frames must not block hover on the active live panel. */
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(
+    calc(var(--frame-step, 0) * (100% + var(--spacing-overlay-peek)))
+  );
+  transition:
+    transform var(--duration-overlay-slide) var(--ease-out-expo),
+    opacity var(--duration-overlay-slide) var(--ease-out-expo);
+}
+
+.frame.framePeek {
+  opacity: var(--opacity-overlay-peek);
+}
+
+.frame.frameActive {
+  pointer-events: auto;
+  opacity: 1;
+}
+
+/* Parked beyond the peeks: no travel, so a wrap never sweeps across the stage. */
+.frame.frameFar {
+  visibility: hidden;
+  transition: none;
+}
+
 .captionText {
   opacity: 0;
   transition: opacity var(--duration-overlay-crossfade) var(--ease-out-expo);
 }
 
-.frame {
-  position: absolute;
-  inset: 0;
-}
-
-.frameActive,
-.captionTextActive {
+.captionText.captionTextActive {
   opacity: 1;
 }
 

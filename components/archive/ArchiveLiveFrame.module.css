@@ -1,0 +1,33 @@
+/*
+ * The Bealls case-study panels size themselves from `--site-grid-*`, which are
+ * 100vw fractions. The story stage spans page columns 3–10, so here one page
+ * column is 1/8 of the stage. Redefine the grid in container-query units so the
+ * panels scale and center inside the 16:9 frame.
+ */
+.artboard {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  overflow: hidden;
+
+  --site-grid-col-width: calc(100cqw / 8);
+  /* Page cols 4–9 = stage offset of 1 col, 6 cols wide. */
+  --site-grid-content-start: var(--site-grid-col-width);
+  --site-grid-content-width: calc(6 * var(--site-grid-col-width));
+  /* Social posts stay on page cols 5–8. */
+  --site-grid-social-start: calc(2 * var(--site-grid-col-width));
+  --site-grid-social-width: calc(4 * var(--site-grid-col-width));
+  --site-grid-copy-start-in-content: calc(2 * var(--site-grid-col-width));
+  --site-grid-copy-width: calc(4 * var(--site-grid-col-width));
+}
+
+/*
+ * Emails cap their height at the stage; in this shorter 16:9 frame that would
+ * narrow them below cols 4–9. Keep the full band width instead — the tall email
+ * stays flush to the bottom and the window crops the top, as in the case study.
+ */
+.artboard [class*="BeallsV2EmailPanel"][class*="panelStage"] {
+  height: calc(
+    var(--site-grid-content-width) * var(--email-panel-height-ratio, 0.796)
+  );
+}

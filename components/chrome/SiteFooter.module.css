@@ -3,6 +3,28 @@
   margin-top: var(--spacing-section-gap);
 }
 
+/*
+ * Home — one screen tall, content centered. At the end of the page the footer
+ * fills the viewport, so the content block sits at the screen's center. The
+ * block's own padding is dropped (it is 80 top / 56 bottom) so the centering
+ * is exact.
+ */
+.centered {
+  /* The nav fades out ahead of this footer entering (see SiteNav `.inner`). */
+  view-timeline-name: --site-footer;
+  view-timeline-axis: block;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  margin-top: 0;
+}
+
+.centered .inner {
+  min-height: 0;
+  padding-block: 0;
+}
+
 /* Bealls frame story — no footer at ≥1025; tablet/mobile keep landing chrome */
 @media (min-width: 1025px) {
   .hideOnDesktopFrame {

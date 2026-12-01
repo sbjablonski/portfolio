@@ -23,7 +23,6 @@ export function subscribeNavPendingPath(listener: () => void) {
 /** Which nav item a pathname selects. */
 export function navSelectionKey(path: string) {
   if (path.startsWith("/work")) return "case-studies";
-  if (path === "/archive") return "archive";
   if (path === "/about") return "about";
   if (path === "/") return "home";
   return path;

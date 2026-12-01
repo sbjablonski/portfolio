@@ -1,0 +1,125 @@
+/*
+ * Motion art inside landing-alt expand panels. The frame is a size container
+ * so the Said Differently stage can cover the panel (cover-fit) at any state:
+ * resting cell, expanded row, and mobile slots.
+ */
+
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+
+.brightspeedFrame {
+  background: var(--color-landing-brightspeed);
+}
+
+.sdFrame {
+  background: var(--color-landing-said-differently);
+}
+
+.beallsFrame {
+  background: var(--color-landing-bealls);
+}
+
+.pizzaHutFrame {
+  background: var(--color-landing-pizza-hut);
+}
+
+.dobelFrame {
+  background: var(--color-landing-dobel);
+}
+
+/*
+ * Pizza Hut poster (1920 × 1080, 16:9). Fixed paint size: the panel is only a
+ * clip window, so the closed panel shows the center crop and expanding reveals
+ * more of the same image. Width = the poster at the expanded panel's height
+ * (75vh → 133.33vh wide), capped at the viewport width. No scaling on open/close.
+ */
+.pizzaHutPoster {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  width: min(100vw, calc(100vh * 16 / 9 * 0.75));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  transform: translate(-50%, -50%);
+}
+
+/* 1440×700 Bealls hero stage, cover-fit to the frame (1440 / 700 ≈ 2.057). */
+.beallsStage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, calc(100cqh * 1440 / 700));
+  aspect-ratio: 1440 / 700;
+  transform: translate(-50%, -50%);
+}
+
+.glyph {
+  position: absolute;
+}
+
+.glyphImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: fill;
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+/* 1440×600 design stage, scaled up to cover the frame (2.4 = 1440 / 600). */
+.stage {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, calc(240cqh));
+  aspect-ratio: 1440 / 600;
+  transform: translate(-50%, -50%);
+}
+
+/* Lockup box from hero stage: left 347, top 246.67, 746 × 107.573 on 1440 × 600. */
+.lockup {
+  position: absolute;
+  left: 24.0972%;
+  top: 41.1117%;
+  width: 51.8056%;
+  height: 17.9288%;
+  overflow: hidden;
+}
+
+/* Explicit size: SVG intrinsic width is 1440-stage px, not lockup px. */
+.wordmark {
+  position: absolute;
+  left: 14.85%;
+  top: 0.18%;
+  width: 85.15%;
+  height: 99.82%;
+}
+
+.mark {
+  position: absolute;
+  left: 0.07%;
+  top: 0.52%;
+  width: 11.22%;
+  height: 77.82%;
+}
+
+.asset {
+  display: block;
+  max-width: none;
+  object-fit: fill;
+}

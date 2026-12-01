@@ -11,6 +11,7 @@ import {
   type RefObject,
 } from "react";
 import { useReducedMotion } from "motion/react";
+import { usePanelRest } from "@/lib/motion/panelRest";
 import {
   BEALLS_V2_HOME_CENTRIC_SOCIAL_PANEL,
   BEALLS_V2_HOME_CENTRIC_SOCIAL_PANEL_ASPECT,
@@ -83,6 +84,8 @@ const SocialSvg = memo(function SocialSvg({
 /** Bealls Home Centric Applications Social (782:50588) — green fades in, then SVG plays once. */
 export function BeallsV2HomeCentricSocialPanel() {
   const reducedMotion = useReducedMotion();
+  // Neighbouring Archive frames mount at rest (no entrance); fixed for this mount.
+  const rest = useRef(usePanelRest()).current;
   const vectorRef = useRef<HTMLDivElement>(null);
   const phaseRef = useRef<"armed" | "playing" | "held">("armed");
   const holdTimerRef = useRef<number | undefined>(undefined);
@@ -158,6 +161,7 @@ export function BeallsV2HomeCentricSocialPanel() {
 
       phaseRef.current = "playing";
       playSvgFromArmed(vector, PLAYBACK_CLASSES);
+      if (rest) holdSvgAtEnd(vector, PLAYBACK_CLASSES);
 
       const commitHold = () => {
         if (cancelled || phaseRef.current !== "playing") return;

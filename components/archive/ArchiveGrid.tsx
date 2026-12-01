@@ -1,6 +1,9 @@
-import { archiveRows } from "@/lib/archive/content";
+import { archiveRows, type ArchiveRow } from "@/lib/archive/content";
+import { ArchiveArtTile } from "./ArchiveArtTile";
 import { ArchiveMarqueeTile } from "./ArchiveMarqueeTile";
 import { ArchiveTile } from "./ArchiveTile";
+import { ArchiveVideoTile } from "./ArchiveVideoTile";
+import distort from "@/components/home/ScrollDistortText.module.css";
 import styles from "./ArchiveGrid.module.css";
 
 const rowClass = {
@@ -10,18 +13,28 @@ const rowClass = {
   quarter: styles.rowQuarter,
 } as const;
 
-export function ArchiveGrid() {
+export function ArchiveGrid({
+  rows = archiveRows,
+  label = "Archive",
+}: {
+  rows?: readonly ArchiveRow[];
+  label?: string;
+} = {}) {
   return (
-    <section className={styles.page} aria-label="Archive">
+    <section className={styles.page} aria-label={label}>
       <div className={styles.stack}>
-        {archiveRows.map((row) => (
+        {rows.map((row) => (
           <div
             className={`${styles.row} ${rowClass[row.variant]}`}
             key={row.id}
           >
             {row.tiles.map((tile) => (
-              <div className={styles.tile} key={tile.id}>
-                {tile.motion ? (
+              <div className={`${styles.tile} ${distort.block}`} key={tile.id}>
+                {tile.art ? (
+                  <ArchiveArtTile tile={tile} />
+                ) : tile.video ? (
+                  <ArchiveVideoTile tile={tile} />
+                ) : tile.motion ? (
                   <ArchiveMarqueeTile tile={tile} />
                 ) : (
                   <ArchiveTile tile={tile} variant={row.variant} />

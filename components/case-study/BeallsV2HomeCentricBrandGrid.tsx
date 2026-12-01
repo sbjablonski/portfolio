@@ -11,6 +11,7 @@ import {
   type RefObject,
 } from "react";
 import { useReducedMotion } from "motion/react";
+import { usePanelRest } from "@/lib/motion/panelRest";
 import {
   BEALLS_V2_HOME_CENTRIC_BRAND_GRID_PANEL,
   BEALLS_V2_HOME_CENTRIC_BRAND_GRID_CELL_SIZE,
@@ -80,6 +81,8 @@ const BrandGridSvg = memo(function BrandGridSvg({
 /** Home Centric KOP brand grid (782:48713) — load SVG and play once when frame mounts. */
 export function BeallsV2HomeCentricBrandGrid() {
   const reducedMotion = useReducedMotion();
+  // Neighbouring Archive frames mount at rest (no entrance); fixed for this mount.
+  const rest = useRef(usePanelRest()).current;
   const vectorRef = useRef<HTMLDivElement>(null);
   const phaseRef = useRef<"armed" | "playing" | "held">("armed");
   const holdTimerRef = useRef<number | undefined>(undefined);
@@ -132,6 +135,7 @@ export function BeallsV2HomeCentricBrandGrid() {
 
       phaseRef.current = "playing";
       playSvgFromArmed(vector, PLAYBACK_CLASSES);
+      if (rest) holdSvgAtEnd(vector, PLAYBACK_CLASSES);
 
       const commitHold = () => {
         if (cancelled || phaseRef.current !== "playing") return;
