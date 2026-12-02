@@ -179,10 +179,30 @@ export function ArchiveStory({
             const offset = offsets[frameIndex];
             const step = Math.max(-2, Math.min(2, offset));
             const active = frameIndex === index;
+            const frameStyle = {
+              "--frame-step": step,
+              ...(frame.fit === "kop" && frame.plate
+                ? frame.plate.startsWith("/")
+                  ? {
+                      "--frame-kop-plate": `url("${frame.plate}")`,
+                      // Avoid Brightspeed yellow flashing through under an image plate.
+                      "--frame-kop-bg": "transparent",
+                    }
+                  : { "--frame-kop-bg": frame.plate }
+                : null),
+              ...(frame.fit === "kop" && frame.kopBox
+                ? {
+                    "--frame-kop-left": frame.kopBox.left,
+                    "--frame-kop-top": frame.kopBox.top,
+                    "--frame-kop-width": frame.kopBox.width,
+                    "--frame-kop-height": frame.kopBox.height,
+                  }
+                : null),
+            } as unknown as React.CSSProperties;
             return (
               <div
-                className={`${styles.frame}${active ? ` ${styles.frameActive}` : ""}${Math.abs(offset) === 1 ? ` ${styles.framePeek}` : ""}${Math.abs(offset) > 2 ? ` ${styles.frameFar}` : ""}`}
-                style={{ "--frame-step": step } as React.CSSProperties}
+                className={`${styles.frame}${frame.fit === "kop" ? ` ${styles.frameKop}` : ""}${active ? ` ${styles.frameActive}` : ""}${Math.abs(offset) === 1 ? ` ${styles.framePeek}` : ""}${Math.abs(offset) > 2 ? ` ${styles.frameFar}` : ""}`}
+                style={frameStyle}
                 key={frame.src}
                 aria-hidden={!active}
               >

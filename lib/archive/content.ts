@@ -5,12 +5,6 @@ export type ArchiveMotion = "divvy" | "kings-road";
 /** Hover-to-play panel art shared with the v2 expand grid. */
 export type ArchiveArt = "brightspeed" | "said-differently" | "bealls";
 
-export type ArchiveSlide = {
-  src: string;
-  width: number;
-  height: number;
-};
-
 /** Case-study motion panel rendered live in a story frame (see `ArchiveLiveFrame`). */
 export type ArchiveLiveKind =
   | "bealls-kop"
@@ -30,6 +24,23 @@ export type ArchiveStoryFrame = {
   src: string;
   /** Replaces the still with the animated case-study panel while active. */
   live?: ArchiveLiveKind;
+  /**
+   * `kop` places the grid in the Figma slide's grid box instead of stretching
+   * it to the carousel frame. Brightspeed: 1282:31343. Said Differently: 1282:23563.
+   */
+  fit?: "kop";
+  /**
+   * Plate behind a `kop` grid — CSS color (`#ffc800`) or absolute image path
+   * (`/archive/…/kop-plate.jpg`). Defaults to Brightspeed yellow.
+   */
+  plate?: string;
+  /** Percent inset for `fit: "kop"`. Defaults match Brightspeed 1282:31343. */
+  kopBox?: {
+    left: string;
+    top: string;
+    width: string;
+    height: string;
+  };
   width: number;
   height: number;
   description: string;
@@ -54,14 +65,26 @@ export type ArchiveTile = {
   video?: string;
   /** Live panel art (`image` is only a static stand-in). */
   art?: ArchiveArt;
-  slides?: readonly ArchiveSlide[];
-  /** Fade-on-scroll overlay (Corona, Pizza Hut); distinct from the horizontal carousel. */
+  /** Fade-on-scroll overlay (Corona, Pizza Hut, Divvy, Kings Road, …). */
   story?: readonly ArchiveStoryFrame[];
   storyMeta?: ArchiveStoryMeta;
 };
 
 export function archiveTileHasOverlay(tile: ArchiveTile) {
-  return Boolean(tile.slides?.length || tile.story?.length);
+  return Boolean(tile.story?.length);
+}
+
+/** "Client · Agency · Year · Role" line for a tile with story metadata. */
+export function archiveStoryByline(meta: ArchiveStoryMeta) {
+  return [meta.client, meta.agency, meta.date, meta.role]
+    .filter(Boolean)
+    .join(" · ");
+}
+
+/** Alt text for a tile image: the piece name plus agency and year when known. */
+export function archiveTileAlt(tile: ArchiveTile) {
+  const meta = tile.storyMeta;
+  return meta ? `${tile.label}, ${meta.agency}, ${meta.date}` : tile.label;
 }
 
 export type ArchiveRow = {
@@ -69,16 +92,6 @@ export type ArchiveRow = {
   variant: "full" | "half" | "third" | "quarter";
   tiles: readonly ArchiveTile[];
 };
-
-const divvySlides = [
-  { src: "/archive/slides/divvy/01.png", width: 624, height: 388 },
-  { src: "/archive/slides/divvy/02.png", width: 152, height: 254 },
-] as const;
-
-const kingsRoadSlides = [
-  { src: "/archive/slides/kings-road/01.png", width: 410, height: 254 },
-  { src: "/archive/slides/kings-road/02.png", width: 408, height: 408 },
-] as const;
 
 const coronaPlaceholder =
   "Bealls' identity is built on eclecticism—two palettes, two typefaces, textiles, and holding shapes that flex from brand message to promotional shout without losing the thread.";
@@ -176,7 +189,78 @@ export const divvyStory = [
   },
 ] as const;
 
-/** Brightspeed case study art frames (KOP + applications). Captions are placeholders. */
+/** Kings Road Coffee frames (two images from the former slide carousel). Captions are placeholders. */
+export const kingsRoadStory = [
+  {
+    src: "/archive/slides/kings-road/01.png",
+    width: 410,
+    height: 254,
+    description: coronaPlaceholder,
+  },
+  {
+    src: "/archive/slides/kings-road/02.png",
+    width: 408,
+    height: 408,
+    description: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.",
+  },
+] as const;
+
+/** Said Differently frames (Figma "Said Differently 1–7", 960 × 540). Captions are placeholders. */
+export const saidDifferentlyStory = [
+  {
+    src: "/archive/slides/said-differently/kop-grid.jpg",
+    fit: "kop",
+    plate: "/archive/slides/said-differently/kop-plate.jpg",
+    // Figma Grid Gallery 1282:23563 on Said Differently 1 (960×540)
+    kopBox: {
+      left: "12.5%",
+      top: "13.799%",
+      width: "75%",
+      height: "72.402%",
+    },
+    width: 1440,
+    height: 782,
+    description: coronaPlaceholder,
+  },
+  {
+    src: "/archive/slides/said-differently/02.png",
+    width: 960,
+    height: 540,
+    description: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.",
+  },
+  {
+    src: "/archive/slides/said-differently/03.png",
+    width: 960,
+    height: 540,
+    description: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.",
+  },
+  {
+    src: "/archive/slides/said-differently/04.png",
+    width: 960,
+    height: 540,
+    description: "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam.",
+  },
+  {
+    src: "/archive/slides/said-differently/05.png",
+    width: 960,
+    height: 540,
+    description: "Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea.",
+  },
+  {
+    src: "/archive/slides/said-differently/06.svg",
+    width: 960,
+    height: 540,
+    description: coronaPlaceholder,
+  },
+  {
+    src: "/archive/slides/said-differently/07.png",
+    width: 960,
+    height: 540,
+    description: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.",
+  },
+] as const;
+
+/** Brightspeed case study art frames (Figma slides 1–10, 1920 × 1080). Captions are placeholders. */
 export const brightspeedStory = [
   {
     src: "/archive/slides/brightspeed/01.jpg",
@@ -185,9 +269,10 @@ export const brightspeedStory = [
     description: coronaPlaceholder,
   },
   {
-    src: "/archive/slides/brightspeed/02.jpg",
-    width: 1920,
-    height: 1080,
+    src: "/archive/slides/brightspeed/kop.jpg",
+    fit: "kop",
+    width: 1438,
+    height: 766,
     description: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.",
   },
   {
@@ -225,6 +310,18 @@ export const brightspeedStory = [
     width: 1920,
     height: 1080,
     description: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.",
+  },
+  {
+    src: "/archive/slides/brightspeed/09.jpg",
+    width: 1920,
+    height: 1080,
+    description: "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam.",
+  },
+  {
+    src: "/archive/slides/brightspeed/10.jpg",
+    width: 1920,
+    height: 1080,
+    description: "Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea.",
   },
 ] as const;
 
@@ -375,6 +472,13 @@ export const archiveFeatureRows: readonly ArchiveRow[] = [
         label: "Said Differently",
         image: "/home/landing-alt/said-differently.png",
         art: "said-differently",
+        story: saidDifferentlyStory,
+        storyMeta: {
+          client: "Said Differently",
+          agency: "Said Differently",
+          date: "2026",
+          role: "Design Director",
+        },
       },
     ],
   },
@@ -458,7 +562,7 @@ export const archiveRows: readonly ArchiveRow[] = [
         background: "#d0f85c",
         motion: "divvy",
         marqueeSrc: "/archive/marquees/divvy-box.png",
-        slides: divvySlides,
+        story: divvyStory,
       },
       {
         id: "jcae",
@@ -488,7 +592,7 @@ export const archiveRows: readonly ArchiveRow[] = [
         background: "#d7bdab",
         motion: "kings-road",
         marqueeSrc: "/archive/marquees/kings-road-bags.png",
-        slides: kingsRoadSlides,
+        story: kingsRoadStory,
       },
     ],
   },

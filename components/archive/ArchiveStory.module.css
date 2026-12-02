@@ -123,6 +123,26 @@
   pointer-events: none;
 }
 
+/*
+ * KOP slides — grid inset on a plate. Defaults: Brightspeed 1282:31343 (yellow).
+ * Said Differently overrides plate + box via --frame-kop-* on the frame.
+ * Shorthand here so it fully overrides `.frame`'s `background` reset.
+ */
+.frameKop {
+  background:
+    var(--frame-kop-plate, none) center / cover no-repeat,
+    var(--frame-kop-bg, #ffc800);
+}
+
+.frameKop .image {
+  position: absolute;
+  left: var(--frame-kop-left, 12.5%);
+  top: var(--frame-kop-top, 14.444%);
+  width: var(--frame-kop-width, 74.896%);
+  height: var(--frame-kop-height, 70.926%);
+  object-fit: cover;
+}
+
 .caption {
   position: relative;
   width: var(--grid-width-narrow);
