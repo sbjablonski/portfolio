@@ -217,8 +217,8 @@ export const saidDifferentlyStory = [
   },
   {
     src: "/archive/slides/said-differently/02.png",
-    width: 960,
-    height: 540,
+    width: 1920,
+    height: 1080,
     description: "Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam.",
   },
   {
@@ -229,8 +229,8 @@ export const saidDifferentlyStory = [
   },
   {
     src: "/archive/slides/said-differently/04.png",
-    width: 960,
-    height: 540,
+    width: 1920,
+    height: 1080,
     description: "Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam.",
   },
   {
