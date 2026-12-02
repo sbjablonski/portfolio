@@ -208,18 +208,11 @@ export const kingsRoadStory = [
 /** Said Differently frames (Figma "Said Differently 1–7", 960 × 540). Captions are placeholders. */
 export const saidDifferentlyStory = [
   {
-    src: "/archive/slides/said-differently/kop-grid.jpg",
-    fit: "kop",
-    plate: "/archive/slides/said-differently/kop-plate.jpg",
-    // Figma Grid Gallery 1282:23563 on Said Differently 1 (960×540)
-    kopBox: {
-      left: "12.5%",
-      top: "13.799%",
-      width: "75%",
-      height: "72.402%",
-    },
-    width: 1440,
-    height: 782,
+    // Full slide export (1282:20317) — texture plate + grid with open gutters.
+    // Do not use fit:"kop" + kop-grid.jpg: the grid-only export bakes a gray mat.
+    src: "/archive/slides/said-differently/01.png",
+    width: 1920,
+    height: 1080,
     description: coronaPlaceholder,
   },
   {
