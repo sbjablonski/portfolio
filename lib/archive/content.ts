@@ -230,8 +230,8 @@ export const saidDifferentlyStory = [
   },
   {
     src: "/archive/slides/said-differently/03.png",
-    width: 960,
-    height: 540,
+    width: 1920,
+    height: 1080,
     description: "Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores.",
   },
   {
