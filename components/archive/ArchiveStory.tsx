@@ -219,7 +219,8 @@ export function ArchiveStory({
                     alt={active ? label : ""}
                     width={frame.width}
                     height={frame.height}
-                    sizes="52vw"
+                    sizes="(max-width: 1024px) 90vw, min(960px, 70vw)"
+                    quality={90}
                     draggable={false}
                     priority={frameIndex === 0}
                   />
