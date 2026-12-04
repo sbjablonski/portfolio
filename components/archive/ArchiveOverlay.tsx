@@ -2,8 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "motion/react";
-import { ShowcaseCarousel } from "@/components/case-study/ShowcaseCarousel";
-import type { ArchiveSlide, ArchiveStoryFrame, ArchiveStoryMeta } from "@/lib/archive/content";
+import type { ArchiveStoryFrame, ArchiveStoryMeta } from "@/lib/archive/content";
 import { ArchiveStory } from "./ArchiveStory";
 import styles from "./ArchiveOverlay.module.css";
 
@@ -14,14 +13,12 @@ const CAROUSEL_DELAY_S = 0.35;
 
 export function ArchiveOverlay({
   label,
-  slides,
   story,
   storyMeta,
   onClose,
 }: {
   label: string;
-  slides?: readonly ArchiveSlide[];
-  story?: readonly ArchiveStoryFrame[];
+  story: readonly ArchiveStoryFrame[];
   storyMeta?: ArchiveStoryMeta;
   onClose: () => void;
 }) {
@@ -97,52 +94,29 @@ export function ArchiveOverlay({
         aria-label={label}
         tabIndex={-1}
       >
-        {story ? null : (
-          <motion.button
-            type="button"
-            className={`${styles.close} ${styles.closeDocked}`}
-            onClick={onClose}
-            initial={{ opacity: reducedMotion ? 1 : 0 }}
-            animate={{ opacity: 1, transition: fadeIn }}
-            exit={{ opacity: 0, transition: fadeOut }}
-          >
-            Close
-          </motion.button>
-        )}
         <motion.div
-          className={
-            story ? styles.story : styles.carousel
-          }
+          className={styles.story}
           initial={{ opacity: reducedMotion ? 1 : 0 }}
           animate={{ opacity: 1, transition: fadeIn }}
           exit={{ opacity: 0, transition: fadeOut }}
         >
-          {story ? (
-            <ArchiveStory
-              label={label}
-              frames={story}
-              meta={storyMeta}
-              close={
-                <motion.button
-                  type="button"
-                  className={`${styles.close} ${styles.closeStory}`}
-                  onClick={onClose}
-                  initial={{ opacity: reducedMotion ? 1 : 0 }}
-                  animate={{ opacity: 1, transition: fadeIn }}
-                  exit={{ opacity: 0, transition: fadeOut }}
-                >
-                  Close
-                </motion.button>
-              }
-            />
-          ) : slides ? (
-            <ShowcaseCarousel
-              slides={slides}
-              alt={label}
-              framed={false}
-              autoScrollOnHover
-            />
-          ) : null}
+          <ArchiveStory
+            label={label}
+            frames={story}
+            meta={storyMeta}
+            close={
+              <motion.button
+                type="button"
+                className={`${styles.close} ${styles.closeStory}`}
+                onClick={onClose}
+                initial={{ opacity: reducedMotion ? 1 : 0 }}
+                animate={{ opacity: 1, transition: fadeIn }}
+                exit={{ opacity: 0, transition: fadeOut }}
+              >
+                Close
+              </motion.button>
+            }
+          />
         </motion.div>
       </div>
     </motion.div>

@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useLayoutEffect,
   useMemo,
   useRef,
@@ -15,6 +16,8 @@ import {
   ARCHIVE_PROJECT_PARAM,
   archiveTilesById,
 } from "@/lib/archive/content";
+import { preloadOverlayImages } from "@/lib/archive/preloadOverlayImages";
+import { archiveLiveSvgs } from "./ArchiveLiveFrame";
 import { ArchiveOverlay } from "./ArchiveOverlay";
 import styles from "./ArchiveShell.module.css";
 
@@ -44,6 +47,14 @@ function clearArchiveProjectParam() {
   );
 }
 
+async function warmProjectOverlay(id: string) {
+  const project = archiveTilesById[id];
+  const story = project?.story;
+  if (!story?.length) return false;
+  await preloadOverlayImages(story, archiveLiveSvgs);
+  return true;
+}
+
 export function ArchiveShell({
   children,
   initialProject,
@@ -51,25 +62,50 @@ export function ArchiveShell({
   children: React.ReactNode;
   initialProject?: string;
 }) {
-  const [openId, setOpenId] = useState<string | null>(initialProject ?? null);
-  const [visible, setVisible] = useState(Boolean(initialProject));
+  const [openId, setOpenId] = useState<string | null>(null);
+  const [visible, setVisible] = useState(false);
   const [mounted, setMounted] = useState(false);
   const openerRef = useRef<HTMLElement | null>(null);
+  /** Ignore stale preload results when the user opens another project quickly. */
+  const openGenerationRef = useRef(0);
 
   useLayoutEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (!initialProject) return;
+
+    const generation = ++openGenerationRef.current;
+    let cancelled = false;
+
+    void warmProjectOverlay(initialProject).then((ok) => {
+      if (cancelled || !ok || generation !== openGenerationRef.current) return;
+      setOpenId(initialProject);
+      setVisible(true);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [initialProject]);
 
   const open = useCallback((id: string) => {
     openerRef.current =
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null;
-    setOpenId(id);
-    setVisible(true);
+
+    const generation = ++openGenerationRef.current;
+    void warmProjectOverlay(id).then((ok) => {
+      if (!ok || generation !== openGenerationRef.current) return;
+      setOpenId(id);
+      setVisible(true);
+    });
   }, []);
 
   const requestClose = useCallback(() => {
+    openGenerationRef.current += 1;
     setVisible(false);
     clearArchiveProjectParam();
   }, []);
@@ -92,11 +128,10 @@ export function ArchiveShell({
       {mounted
         ? createPortal(
             <AnimatePresence onExitComplete={handleExitComplete}>
-              {visible && (project?.slides || project?.story) ? (
+              {visible && project?.story ? (
                 <ArchiveOverlay
                   key={openId}
                   label={project.label}
-                  slides={project.slides}
                   story={project.story}
                   storyMeta={project.storyMeta}
                   onClose={requestClose}
