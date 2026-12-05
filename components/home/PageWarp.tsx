@@ -10,7 +10,7 @@ import styles from "./PageWarp.module.css";
 const BAND_TOP = 0.75;
 const BAND = 1 - BAND_TOP;
 /** Edge rise of the arc at full bend, as a fraction of viewport height. */
-const EDGE_RISE = 0.13 * BAND;
+const EDGE_RISE = 0.3 * BAND;
 /** Downward lag of content at the bottom edge, as a fraction of viewport height. */
 const DROP = 0.08 * BAND;
 
@@ -18,6 +18,8 @@ const DROP = 0.08 * BAND;
 const SMOOTHING = 0.7;
 /** Device-pixel density cap for the generated map. */
 const MAX_DPR = 2;
+/** Bottom-edge dim toward the page background. Set false to keep content fully opaque. */
+const FADE = true;
 
 /**
  * Per-row terms of the displacement field. A pixel in row `j` at normalized x
@@ -224,7 +226,9 @@ export function PageWarp() {
       </svg>
       <div className={`${styles.warp}${ready ? ` ${styles.ready}` : ""}`} aria-hidden />
       <div className={`${styles.soften}${ready ? ` ${styles.ready}` : ""}`} aria-hidden />
-      <div className={`${styles.fade}${ready ? ` ${styles.ready}` : ""}`} aria-hidden />
+      {FADE ? (
+        <div className={`${styles.fade}${ready ? ` ${styles.ready}` : ""}`} aria-hidden />
+      ) : null}
     </>,
     document.body,
   );
