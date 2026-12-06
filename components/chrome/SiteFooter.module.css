@@ -1,28 +1,81 @@
 .footer {
+  position: relative;
+  z-index: var(--z-index-footer);
   background: var(--color-background);
   margin-top: var(--spacing-section-gap);
 }
 
+:global(html:has([data-ambient-fluid])) .footer {
+  background: transparent;
+}
+
+/* About — dock under the bio; no section gap (page is locked to one viewport). */
+:global(html:has([data-page="about"])) .footer {
+  margin-top: 0;
+  flex-shrink: 0;
+}
+
 /*
- * Home — one screen tall, content centered. At the end of the page the footer
- * fills the viewport, so the content block sits at the screen's center. The
- * block's own padding is dropped (it is 80 top / 56 bottom) so the centering
- * is exact.
+ * Home — full-viewport runway after the logo grid. Sentinel owns --site-footer
+ * for the nav fade and the plate opacity scrub. Fade starts late in entry so
+ * the logo clears first; scroll back fades the plate out.
  */
-.centered {
-  /* The nav fades out ahead of this footer entering (see SiteNav `.inner`). */
+.sentinel {
   view-timeline-name: --site-footer;
   view-timeline-axis: block;
+  height: 100svh;
+  margin: 0;
+  pointer-events: none;
+}
+
+.plate {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-index-footer);
+  margin: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 100svh;
-  margin-top: 0;
+  background: var(--color-background);
+  opacity: 0;
+  pointer-events: none;
 }
 
-.centered .inner {
+.plateInteractive {
+  pointer-events: auto;
+}
+
+/* Snap fallback when view timelines are off or reduced-motion is on. */
+.plateFallbackVisible {
+  opacity: 1;
+}
+
+.plate .inner {
   min-height: 0;
   padding-block: 0;
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .plate {
+      animation-name: footer-plate-in;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: --site-footer;
+      /* Midway between immediate (0%) and late (70%) start. */
+      animation-range: entry 35% entry 100%;
+    }
+  }
+}
+
+@keyframes footer-plate-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 /* Bealls frame story — no footer at ≥1025; tablet/mobile keep landing chrome */
@@ -83,11 +136,8 @@
   grid-column: 4 / span 3;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  align-self: stretch;
-  min-height: calc(
-    var(--size-footer-height) - var(--space-10) - var(--space-7)
-  );
+  gap: var(--space-1);
+  align-self: start;
 }
 
 .wordmark {
@@ -107,10 +157,12 @@
 
 .nav {
   grid-column: 7 / span 3;
+  /* Sit in the nameplate band so the link row centers on the wordmark. */
+  align-self: start;
   display: grid;
   grid-template-columns: subgrid;
-  grid-template-rows: auto auto;
-  row-gap: var(--spacing-tile-gap);
+  align-items: center;
+  min-height: calc(var(--type-size-lg) * var(--line-height-tight));
 }
 
 .linkGrid {
@@ -129,27 +181,14 @@
 
 .linkGridItem:nth-child(1) {
   grid-column: 1;
-  grid-row: 1;
 }
 
 .linkGridItem:nth-child(2) {
   grid-column: 2;
-  grid-row: 1;
 }
 
 .linkGridItem:nth-child(3) {
   grid-column: 3;
-  grid-row: 1;
-}
-
-.linkGridItem:nth-child(4) {
-  grid-column: 1;
-  grid-row: 2;
-}
-
-.linkGridItem:nth-child(5) {
-  grid-column: 2;
-  grid-row: 2;
 }
 
 @media (max-width: 1024px) {
@@ -169,7 +208,6 @@
   .identity {
     grid-column: auto;
     min-height: 0;
-    gap: var(--spacing-tile-gap);
   }
 
   .nav {

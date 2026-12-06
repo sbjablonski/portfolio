@@ -73,10 +73,10 @@
 }
 
 /*
- * Home: the bar is fully faded by the time the footer enters the screen. It fades
- * over --spacing-nav-footer-fade of scroll, ending when the footer's top edge
- * reaches the bottom of the viewport. Pages without a named footer timeline are
- * unaffected. (On the inner element so it doesn't fight the header's load fade-in.)
+ * Home: the bar is fully faded by the time the footer sentinel enters. It fades
+ * over --spacing-nav-footer-fade of scroll, ending when the sentinel's top edge
+ * reaches the bottom of the viewport — ahead of the locked plate fade-in.
+ * Pages without a named footer timeline are unaffected.
  */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
